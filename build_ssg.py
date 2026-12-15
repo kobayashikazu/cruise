@@ -192,13 +192,27 @@ def evaluate_ports_quality(ports: list[dict]) -> dict:
     return {"ports": report, "pairwise_warnings": warnings}
 
 
+INTERNAL_JARGON_PATTERNS = [
+    re.compile(r"Editorial Firewall F[1-4]", re.IGNORECASE),
+    re.compile(r"\bP[2-5]\s*[x×]\s*F[1-4]\b", re.IGNORECASE),
+    re.compile(r"\bP4\s+(?:WAV|Neutral|Accessibility)\b", re.IGNORECASE),
+    re.compile(r"\bP5\s+(?:B2B|Travel)\b", re.IGNORECASE),
+]
+
+
 def audit_forbidden_copy(dist_dir: Path) -> list[str]:
     hits = []
     for html_file in dist_dir.rglob("*.html"):
+        rel = str(html_file.relative_to(dist_dir))
         text = html_file.read_text(encoding="utf-8", errors="ignore")
         for pat in FORBIDDEN_COPY_PATTERNS:
             if pat.search(text):
-                hits.append(f"{html_file.relative_to(dist_dir)} matched {pat.pattern}")
+                hits.append(f"{rel} matched {pat.pattern}")
+        # Allow internal code definitions only inside /methodology/
+        if not rel.startswith("methodology"):
+            for pat in INTERNAL_JARGON_PATTERNS:
+                if pat.search(text):
+                    hits.append(f"{rel} leaked internal code: {pat.pattern}")
     return hits
 
 
@@ -239,12 +253,13 @@ def render_shell(*, site: dict, base_path: str, title: str, desc: str, canonical
     <div class="links">
       <a href="{esc(rel_url(base_path))}">Calculator</a>
       <a href="{esc(rel_url(base_path, 'ports'))}">6 Ports</a>
+      <a href="{esc(rel_url(base_path, 'changes', '2027'))}">2027 Changes</a>
+      <a href="{esc(rel_url(base_path, 'conflicts'))}">Source Conflicts</a>
       <a href="{esc(rel_url(base_path, 'luggage-valet'))}">Luggage Valet</a>
-      <a href="{esc(rel_url(base_path, 'accessibility'))}">Accessibility (WAV)</a>
-      <a href="{esc(rel_url(base_path, 'for-travel-agents'))}">Travel Agents</a>
-      <a href="{esc(rel_url(base_path, 'research', 'us-cruise-port-benchmark-2026'))}">2026 Data Study</a>
-      <a href="{esc(rel_url(base_path, 'dossiers'))}">PDF Dossiers ($9)</a>
-      <a href="{esc(rel_url(base_path, 'data-export'))}">CDS Data</a>
+      <a href="{esc(rel_url(base_path, 'accessibility'))}">Accessibility</a>
+      <a href="{esc(rel_url(base_path, 'for-travel-agents'))}">Travel Advisors</a>
+      <a href="{esc(rel_url(base_path, 'research', 'us-cruise-port-benchmark-2026'))}">Data Study</a>
+      <a href="{esc(rel_url(base_path, 'dossiers'))}">PDF Dossiers</a>
       <a href="{esc(rel_url(base_path, 'methodology'))}">Methodology</a>
     </div>
   </nav>
@@ -253,8 +268,8 @@ def render_shell(*, site: dict, base_path: str, title: str, desc: str, canonical
 {body}
 </main>
 <footer>
-  <p><strong>Reader-Funded Editorial Firewall:</strong> {esc(site['methodology_note'])} <a href="{esc(rel_url(base_path, 'methodology'))}">Read F1-F4 &amp; G1-G5 Rules &rarr;</a></p>
-  <p>Audited <time datetime="{esc(site['updated_date'])}">{esc(site['updated_date'])}</time> &middot; Sister audit: <a href="{esc(site['sister_site_url'])}" target="_blank" rel="noopener noreferrer">{esc(site['sister_site_name'])} &nearr;</a> &middot; <a href="{esc(rel_url(base_path, 'about'))}">About</a> &middot; <a href="{esc(rel_url(base_path, 'sitemap.xml', trailing_slash=False))}">Sitemap</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+  <p><strong>Independent &amp; Reader-Funded:</strong> {esc(site['methodology_note'])} <a href="{esc(rel_url(base_path, 'methodology'))}">Read Methodology &amp; Editorial Standards &rarr;</a></p>
+  <p>Audited <time datetime="{esc(site['updated_date'])}">{esc(site['updated_date'])}</time> &middot; Next review: {esc(site.get('next_review_date', '2027-03-16'))} &middot; <a href="{esc(rel_url(base_path, 'data-export'))}">Open Data (CDS 1.1)</a> &middot; Sister audit: <a href="{esc(site['sister_site_url'])}" target="_blank" rel="noopener noreferrer">{esc(site['sister_site_name'])} &nearr;</a> &middot; <a href="{esc(rel_url(base_path, 'about'))}">About</a> &middot; <a href="{esc(rel_url(base_path, 'sitemap.xml', trailing_slash=False))}">Sitemap</a> &middot; <a href="/llms.txt">llms.txt</a></p>
 </footer>
 </body>
 </html>
@@ -292,7 +307,7 @@ def render_port_map_embed(port: dict) -> str:
       ? "https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png"
       : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{{z}}/{{y}}/{{x}}";
     var a = tileMode==="osm" ? "&copy; OpenStreetMap contributors" : "Tiles &copy; Esri";
-    tile = L.tileLayer(u,{{maxZoom:19,attribution:a}}).addTo(map);
+    tile = L.tileLayer(u,{{maxZoom:19,attribution:a,alt:"Cruise terminal map tile"}}).addTo(map);
   }}
   function initMap(){{
     if(map||!window.L) return;
@@ -346,11 +361,11 @@ def render_port_map_embed(port: dict) -> str:
 """
 
 
-def render_ports_hub(site: dict, base_path: str, ports: list[dict], report: dict) -> str:
+def render_ports_hub(site: dict, base_path: str, ports: list[dict], report: dict, tariff_log: list[dict] | None = None) -> str:
     domain = site["domain"].rstrip("/")
     url = abs_url(domain, base_path, "ports")
-    title = f"6 Major US Cruise Port Exit & Parking Audits (Dec 2026) | {site['name']}"
-    desc = "Compare 8-day garage billing, same-day airport drive times, Luggage Valet status & WAV rules across Port Canaveral, Port Everglades, PortMiami, Seattle, Galveston & LA."
+    title = f"6 US Cruise Ports Compared (2027): Parking, Valet & Airports"
+    desc = "Compare 2027 8-day garage billing, same-day airport drive times, Luggage Valet status & accessibility rules across Port Canaveral, Port Everglades, PortMiami, Seattle, Galveston & LA."
 
     rows = []
     cards = []
@@ -379,10 +394,28 @@ def render_ports_hub(site: dict, base_path: str, ports: list[dict], report: dict
             f'</article>'
         )
 
+    tariff_section = ""
+    if tariff_log:
+        trows = "\n".join(
+            f"<tr><td><strong>{esc(t['effective_date'])}</strong></td>"
+            f"<td><a href=\"{esc(rel_url(base_path, 'ports', t['slug']))}\">{esc(t['port'])}</a></td>"
+            f"<td><span class=\"badge tier-{esc(t['tier'].lower())}\">{esc(t['tier_label'])}</span></td>"
+            f"<td>{esc(t['change'])}</td></tr>"
+            for t in tariff_log
+        )
+        tariff_section = f"""
+<h2>US Cruise Port Parking Tariff Change Log (2025–2027)</h2>
+<p>Verified timeline of official port garage rate hikes and terminal parking expansions so cruisers can spot outdated blog prices instantly:</p>
+<table>
+  <thead><tr><th>Effective Date</th><th>Cruise Port</th><th>Verification</th><th>Tariff / Garage Change</th></tr></thead>
+  <tbody>{trows}</tbody>
+</table>
+"""
+
     body = f"""
 <div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; 6 US Cruise Ports</div>
-<h1>Audited US Cruise Port Disembarkation Matrix (Dec 2026)</h1>
-<div class="meta">6 major US homeports audited {esc(site['updated_date'])} &middot; Arrival + departure day parking math (7 nights = 8 billable days)</div>
+<h1>6 US Cruise Ports Compared for 2027: Parking, Valet &amp; Airport Times</h1>
+<div class="meta">Audited <time datetime="{esc(site['updated_date'])}">{esc(site['updated_date'])}</time> &middot; Next review: {esc(site.get('next_review_date', '2027-03-16'))} &middot; Arrival + departure day parking math (7 nights = 8 billable days)</div>
 
 <table>
   <thead>
@@ -390,8 +423,11 @@ def render_ports_hub(site: dict, base_path: str, ports: list[dict], report: dict
   </thead>
   <tbody>{''.join(rows)}</tbody>
 </table>
+<p><small>Planning a 2027 sailing? Check our <a href="{esc(rel_url(base_path, 'changes', '2027'))}" style="color:var(--accent);font-weight:700">2027 Cruise Port Changes Tracker &rarr;</a> and <a href="{esc(rel_url(base_path, 'conflicts'))}" style="color:var(--accent);font-weight:700">Source Conflict Ledger &rarr;</a>.</small></p>
 
-<h2>Detailed Port-by-Port Audits</h2>
+{tariff_section}
+
+<h2>Detailed Port-by-Port Audits (One Permanent URL per Port)</h2>
 <div class="grid">{''.join(cards)}</div>
 """
     json_ld = {
@@ -400,16 +436,25 @@ def render_ports_hub(site: dict, base_path: str, ports: list[dict], report: dict
             {"@type": "CollectionPage", "name": title, "url": url, "dateModified": site["updated_date"]},
             {
                 "@type": "Dataset",
-                "name": "US Cruise Port Disembarkation, 8-Day Parking & Luggage Valet Audit (Dec 2026)",
+                "name": "US Cruise Port Disembarkation, 8-Day Parking & Luggage Valet Audit (2027 Season)",
                 "description": desc,
                 "url": url,
                 "dateModified": site["updated_date"],
-                "variableMeasured": ["Airport Distance", "8-Day Parking Cost", "Luggage Valet Status", "Three Disembarkation Clocks"]
+                "temporalCoverage": "2025/2027",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": {"@type": "Organization", "name": site["name"]},
+                "variableMeasured": ["Airport Distance", "8-Day Parking Cost", "Luggage Valet Status", "Disembarkation Timing"]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                    {"@type": "ListItem", "position": 2, "name": "6 US Cruise Ports", "item": url},
+                ]
             }
         ]
     }
     return render_shell(site=site, base_path=base_path, title=title, desc=desc, canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
-
 
 def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dict], products_by_id: dict, other_ports: list[dict], passed: bool) -> str:
     domain = site["domain"].rstrip("/")
@@ -440,6 +485,45 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
         f"</tr>"
         for sc in scenarios
     )
+    sc_rows = "\n".join(
+        f"<tr>"
+        f"<td><strong>{esc(r['item'])}</strong></td>"
+        f"<td>{esc(r['app_web'])}</td>"
+        f"<td>{esc(r['port_auth'])}</td>"
+        f"<td>{esc(r['onboard_rider'])}</td>"
+        f"<td>{status_badge(r['status'])}</td>"
+        f"</tr>"
+        for r in port.get("source_check", [])
+    )
+    source_check_html = (
+        f'<h2 id="source-check">Source-by-Source Check: Cruise App vs. Port Authority vs. Onboard</h2>'
+        f'<p>When booking websites, port authorities, and rider reports show different details, compare each source neutrally below. <strong>Final authority is always the ship\'s gangway sign and onboard daily program.</strong></p>'
+        f'<table><thead><tr><th>Detail</th><th>Cruise App / Website</th><th>Port Authority</th><th>Onboard / Cruiser Reality</th><th>Status</th></tr></thead>'
+        f'<tbody>{sc_rows}</tbody></table>'
+        f'<p><small>See more cross-port discrepancies in our <a href="{esc(rel_url(base_path, "conflicts"))}" style="color:var(--accent);font-weight:700">Cruise Port Source Conflict Ledger &rarr;</a>.</small></p>'
+        if sc_rows else ""
+    )
+
+    one_way_html = ""
+    if port.get("one_way_note"):
+        one_way_html = (
+            f'<section id="one-way" class="card" style="margin:16px 0;border-left:4px solid #1d4ed8;background:#eff6ff">'
+            f'<span class="badge tier-b">One-Way / Repositioning Cruises (2027)</span>'
+            f'<h3 style="margin:4px 0">Ending or Starting a One-Way Cruise at {esc(port["name"])}?</h3>'
+            f'<p style="margin:0;font-size:13.5px">{esc(port["one_way_note"])}</p>'
+            f'</section>'
+        )
+
+    what_changed_html = ""
+    if port.get("what_changed_2027"):
+        what_changed_html = (
+            f'<section class="card" style="margin:14px 0;border-left:4px solid #0b5d7a;background:#f8fafc">'
+            f'<span class="badge tier-a">What Changed for 2027</span>'
+            f'<span class="badge tier-b">Checked {esc(port["verified_date"])} &middot; Next review: {esc(site.get("next_review_date", "2027-03-16"))}</span>'
+            f'<p style="margin:6px 0 0;font-size:13.5px">{esc(port["what_changed_2027"])}</p>'
+            f'</section>'
+        )
+
     dossier = products_by_id.get(port.get("dossier_ref", ""), products_by_id["us-6port-bundle"])
     sister_html = ""
     sr = port.get("sister_robotaxi_link")
@@ -466,21 +550,23 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
 <h1>{esc(port['h1'])}</h1>
 <div class="meta">
   <span class="badge tier-a">Audited {esc(port['verified_date'])}</span>
+  <span class="badge tier-b">Next review: {esc(site.get('next_review_date', '2027-03-16'))}</span>
   Primary Airport: <strong>{esc(port['airport_name'])}</strong> ({esc(port['airport_distance_mi'])} mi · {esc(port['airport_drive_min'])})
 </div>
 
 <div class="answer-box"><strong>Quick Disembarkation Verdict</strong>{esc(port['quick_answer'])}</div>
+{what_changed_html}
 
 <section class="quick-check" aria-label="At-a-Glance Port Summary">
-  <div class="qc-item"><strong>1. Same-Day Flight &amp; 3 Clocks</strong>{esc(qc['same_day_flight'])}</div>
-  <div class="qc-item"><strong>2. Parking &amp; 8-Day Billing</strong>{esc(qc['parking_billing'])}</div>
-  <div class="qc-item"><strong>3. Luggage Valet Status</strong>{esc(qc['luggage_valet'])} <a href="{esc(rel_url(base_path, 'luggage-valet'))}" style="color:var(--accent);font-weight:700">6-Port Audit &rarr;</a></div>
-  <div class="qc-item"><strong>4. Accessibility / WAV Note</strong>{esc(qc['ada_wav_note'])} <a href="{esc(rel_url(base_path, 'accessibility'))}" style="color:var(--accent);font-weight:700">P4 Audit &rarr;</a></div>
+  <div class="qc-item"><strong>1. Same-Day Flight Timing</strong>{esc(qc['same_day_flight'])}</div>
+  <div class="qc-item"><strong>2. Parking &amp; 8-Day Math</strong>{esc(qc['parking_billing'])}</div>
+  <div class="qc-item"><strong>3. Luggage Valet Status</strong>{esc(qc['luggage_valet'])} <a href="{esc(rel_url(base_path, 'luggage-valet'))}" style="color:var(--accent);font-weight:700">6-Port Valet Audit &rarr;</a></div>
+  <div class="qc-item"><strong>4. Wheelchair &amp; WAV Access</strong>{esc(qc['ada_wav_note'])} <a href="{esc(rel_url(base_path, 'accessibility'))}" style="color:var(--accent);font-weight:700">Accessibility Audit &rarr;</a></div>
 </section>
 
 {render_port_map_embed(port)}
 
-<h2>Objective Transfer &amp; Parking Comparison (Official vs. Observed vs. Estimate)</h2>
+<h2>Parking, Shuttle &amp; Transfer Comparison (Why a 7-Night Cruise Costs 8 Parking Days)</h2>
 <table>
   <thead><tr><th>Option</th><th>Provenance Tier</th><th>Cost Range (Observed / Official)</th><th>Wait / Walk Note</th><th>Best For</th></tr></thead>
   <tbody>{opt_rows}</tbody>
@@ -488,21 +574,24 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
 <p><small><strong>Official Port Source ({esc(port['verified_date'])}):</strong> <a href="{esc(port['official_source_url'])}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600">{esc(port['official_source_name'])} &nearr;</a> &middot; <strong>Lost-Ticket Policy:</strong> {esc(port['lost_ticket_max'])}</small></p>
 
 <section class="firewall-box" aria-label="Optional Printable Dossier (Strictly Below Objective Table)">
-  <div><span class="badge tier-c">Editorial Firewall F2 · Optional Reader-Funded PDF</span></div>
+  <div><span class="badge tier-c">Independent &amp; Reader-Funded · Optional Printable PDF</span></div>
   <h3 style="margin:6px 0 4px">Need a Printable 1-Page Sheet for {esc(port['name'])}? — {esc(dossier['title'])} ({esc(dossier['price'])})</h3>
-  <p style="margin:0;font-size:13px;color:#92400e">Not a generic planner: a concise, dated audit with the three disembarkation clocks, 8-day garage billing math, same-day flight back-calculation, and a 1-page offline terminal checklist. All core facts on this page remain free to read.</p>
+  <p style="margin:0;font-size:13px;color:#92400e">Not a generic planner: a concise, dated audit with disembarkation timing, 8-day garage billing math, same-day flight back-calculation, and a 1-page offline terminal checklist. All core facts on this page remain free to read.</p>
   <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px">
-    <a class="cta" style="margin:0" href="{esc(dossier['payhip_url'])}" target="_blank" rel="noopener noreferrer">{esc(dossier['cta_label'])} &nearr;</a>
+    <a class="cta" style="margin:0" href="{esc(dossier['payhip_url'])}" target="_blank" rel="sponsored noopener noreferrer">{esc(dossier['cta_label'])} &nearr;</a>
     <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers', port['slug'] + '-dossier-2026-12.html', trailing_slash=False))}">Preview Printable PDF Sheet</a>
     <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">All 4 Payhip Dossiers &rarr;</a>
   </div>
 </section>
 
-<h2>Disembarkation Morning Timeline: The Three Clocks ({esc(port['name'])})</h2>
+<h2>Disembarkation Morning Timeline: When Can You Reach {esc(port['airport_code'])}?</h2>
 <table>
-  <thead><tr><th>Clock / Window</th><th>Milestone</th><th>Operational Reality</th></tr></thead>
+  <thead><tr><th>Window</th><th>Milestone</th><th>Operational Reality</th></tr></thead>
   <tbody>{timeline_rows}</tbody>
 </table>
+
+{source_check_html}
+{one_way_html}
 
 <h2>Terminal Layout, Garages, Shuttles &amp; Luggage Deep Dive</h2>
 <div class="grid">
@@ -512,9 +601,9 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
   <section class="card"><h3>Luggage &amp; Debarkation Timing</h3><p>{esc(port['luggage_and_debarkation_tips'])}</p></section>
 </div>
 
-<h2>Cruiser-Condition Suitability Matrix (6 Scenarios)</h2>
+<h2>Which Exit Option Fits Your Situation? (6 Scenarios)</h2>
 <table>
-  <thead><tr><th>Cruiser Condition</th><th>Verified Status &amp; Fit</th><th>Port-Specific Guidance</th></tr></thead>
+  <thead><tr><th>Situation</th><th>Verified Status &amp; Fit</th><th>Port-Specific Guidance</th></tr></thead>
   <tbody>{suit_rows}</tbody>
 </table>
 
@@ -532,7 +621,16 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
     json_ld = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "Article", "headline": title, "description": desc, "url": url, "dateModified": site["updated_date"]},
+            {
+                "@type": "Article",
+                "headline": port["h1"],
+                "description": desc,
+                "url": url,
+                "datePublished": port["verified_date"],
+                "dateModified": site["updated_date"],
+                "author": {"@type": "Organization", "name": site["name"], "url": abs_url(domain, base_path)},
+                "publisher": {"@type": "Organization", "name": site["name"], "url": abs_url(domain, base_path)},
+            },
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
@@ -548,7 +646,6 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
         ]
     }
     return render_shell(site=site, base_path=base_path, title=title, desc=desc, canonical=url, robots=ROBOTS_INDEX if passed else ROBOTS_NOINDEX, json_ld=json_ld, body=body)
-
 
 def render_luggage_valet_page(site: dict, base_path: str, lv: dict) -> str:
     domain = site["domain"].rstrip("/")
@@ -567,9 +664,9 @@ def render_luggage_valet_page(site: dict, base_path: str, lv: dict) -> str:
     body = f"""
 <div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Luggage Valet Audit</div>
 <h1>{esc(lv['h1'])}</h1>
-<div class="meta"><span class="badge tier-a">Audited {esc(site['updated_date'])}</span> <span class="badge tier-c">Guardrail G3: Official / Reported / Unverified</span></div>
+<div class="meta"><span class="badge tier-a">Audited {esc(site['updated_date'])}</span> <span class="badge tier-c">Official / Reported / Unverified Side-by-Side</span></div>
 <div class="answer-box"><strong>Bottom Line</strong>{esc(lv['quick_answer'])}</div>
-<div class="firewall-box"><strong>Why Phone Answers &amp; FAQs Contradict (Guardrail G3):</strong> {esc(lv['contradiction_note'])}</div>
+<div class="firewall-box"><strong>Why Phone Answers &amp; FAQs Contradict:</strong> {esc(lv['contradiction_note'])}</div>
 <table>
   <thead><tr><th>Cruise Port</th><th>Official Status</th><th>Cruiser-Reported Reality</th><th>Unverified Gap / Conflict</th><th>Fee &amp; Flight Cutoff</th></tr></thead>
   <tbody>{rows}</tbody>
@@ -581,6 +678,7 @@ def render_luggage_valet_page(site: dict, base_path: str, lv: dict) -> str:
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "WebPage", "name": lv["page_title"], "url": url, "dateModified": site["updated_date"]},
+            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)}, {"@type": "ListItem", "position": 2, "name": "Luggage Valet Audit", "item": url}]},
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in lv["faqs"]]}
         ]
     }
@@ -602,9 +700,9 @@ def render_accessibility_page(site: dict, base_path: str, acc: dict) -> str:
     checks = "".join(f"<li>{esc(x)}</li>" for x in acc["prep_checklist"])
     faqs = "\n".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in acc["faqs"])
     body = f"""
-<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Accessibility &amp; WAV Audit (P4)</div>
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Wheelchair &amp; Accessible Transfers</div>
 <h1>{esc(acc['h1'])}</h1>
-<div class="meta"><span class="badge tier-a">Audited {esc(site['updated_date'])}</span> <span class="badge tier-b">Guardrail G2: Strictly Neutral · Zero Provider Rankings</span></div>
+<div class="meta"><span class="badge tier-a">Audited {esc(site['updated_date'])}</span> <span class="badge tier-b">Strictly Neutral · Zero Provider Rankings or Commissions</span></div>
 <div class="answer-box"><strong>Key Findings for Wheelchair &amp; Scooter Cruisers</strong>{esc(acc['quick_answer'])}</div>
 <div class="firewall-box">{esc(acc['neutrality_notice'])}</div>
 
@@ -618,7 +716,7 @@ def render_accessibility_page(site: dict, base_path: str, acc: dict) -> str:
 <div class="card"><ol style="margin:4px 0 0;padding-left:20px">{checks}</ol></div>
 
 <div class="card" style="background:#f8fafc;margin-top:16px">
-  <strong>Optional Printable Worksheet:</strong> All verification tables above are free. If you prefer a printable offline verification log (with 60-day mobility dimension fields and carrier-confirmation checkboxes), get the <a href="{esc(site.get('payhip_urls', {}).get('accessible-wav-worksheet', rel_url(base_path, 'dossiers')))}" target="_blank" rel="noopener noreferrer">Accessible Cruise Port &amp; WAV Transfer Worksheet ($12 on Payhip) &nearr;</a> or <a href="{esc(rel_url(base_path, 'dossiers'))}">compare all 4 PDF dossiers &rarr;</a>.
+  <strong>Optional Printable Worksheet:</strong> All verification tables above are free. If you prefer a printable offline verification log (with 60-day mobility dimension fields and carrier-confirmation checkboxes), get the <a href="{esc(site.get('payhip_urls', {}).get('accessible-wav-worksheet', rel_url(base_path, 'dossiers')))}" target="_blank" rel="sponsored noopener noreferrer">Accessible Cruise Port &amp; WAV Transfer Worksheet ($12 on Payhip) &nearr;</a> or <a href="{esc(rel_url(base_path, 'dossiers'))}">compare all 4 PDF dossiers &rarr;</a>.
 </div>
 
 <h2>Frequently Asked Questions</h2>
@@ -628,6 +726,7 @@ def render_accessibility_page(site: dict, base_path: str, acc: dict) -> str:
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "WebPage", "name": acc["page_title"], "url": url, "dateModified": site["updated_date"]},
+            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)}, {"@type": "ListItem", "position": 2, "name": "Accessibility & WAV", "item": url}]},
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in acc["faqs"]]}
         ]
     }
@@ -643,7 +742,7 @@ def render_travel_agents_page(site: dict, base_path: str, ta: dict) -> str:
     )
     faqs = "\n".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in ta["faqs"])
     body = f"""
-<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; For Travel Advisors (B2B)</div>
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; For Travel Advisors</div>
 <h1>{esc(ta['h1'])}</h1>
 <div class="meta"><span class="badge tier-a">Updated {esc(site['updated_date'])}</span> Client-Ready Embarkation &amp; Disembarkation Handouts (6 US Ports)</div>
 <div class="answer-box"><strong>Built for Advisors Who Charge Planning Fees</strong>{esc(ta['quick_answer'])}</div>
@@ -653,9 +752,9 @@ def render_travel_agents_page(site: dict, base_path: str, ta: dict) -> str:
 
 <div class="firewall-box">
   <h3 style="margin-top:0">Instant Digital License via Payhip (Direct Delivery)</h3>
-  <p style="margin:0;font-size:13.5px">Single-Advisor License: <strong>$49</strong> (unlimited booked clients, quarterly tariff refreshes). Multi-Advisor Agency License: <strong>$99</strong>. Custom port audits or agency-branded PDFs available via <a href="https://webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">webmaster-kazu.com &nearr;</a>.</p>
+  <p style="margin:0;font-size:13.5px">Single-Advisor License: <strong>$49</strong> (unlimited booked clients, quarterly tariff refreshes). Multi-Advisor Agency License: <strong>$99</strong>. <strong>White-Label Agency Briefs &amp; Quarterly CDS Data Feed ($199/yr):</strong> co-branded port sheets with your agency logo plus quarterly tariff updates—inquire via <a href="https://webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">webmaster-kazu.com &nearr;</a>.</p>
   <p style="margin:10px 0 0">
-    <a class="cta" style="margin:0 8px 0 0" href="{esc(site.get('payhip_urls', {}).get('travel-agent-license', site['payhip_store_url']))}" target="_blank" rel="noopener noreferrer">Get Single-Advisor License on Payhip ($49) &nearr;</a>
+    <a class="cta" style="margin:0 8px 0 0" href="{esc(site.get('payhip_urls', {}).get('travel-agent-license', site['payhip_store_url']))}" target="_blank" rel="sponsored noopener noreferrer">Get Single-Advisor License on Payhip ($49) &nearr;</a>
     <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect Single-Port Sample &rarr;</a>
   </p>
 </div>
@@ -667,6 +766,7 @@ def render_travel_agents_page(site: dict, base_path: str, ta: dict) -> str:
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "WebPage", "name": ta["page_title"], "url": url, "dateModified": site["updated_date"]},
+            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)}, {"@type": "ListItem", "position": 2, "name": "For Travel Advisors", "item": url}]},
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in ta["faqs"]]}
         ]
     }
@@ -689,7 +789,7 @@ def render_dossiers_page(site: dict, base_path: str, doss: dict) -> str:
             f'<ul style="padding-left:18px;font-size:13px;margin:0 0 12px">{ch_list}</ul>'
             f'</div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:8px">'
-            f'<a class="cta" style="margin:0" href="{esc(p["payhip_url"])}" target="_blank" rel="noopener noreferrer">{esc(p["cta_label"])} &nearr;</a>'
+            f'<a class="cta" style="margin:0" href="{esc(p["payhip_url"])}" target="_blank" rel="sponsored noopener noreferrer">{esc(p["cta_label"])} &nearr;</a>'
             f'<a class="cta-sec" style="margin:0" href="{esc(p["preview_url"])}">Preview Contents</a>'
             f'</div>'
             f'</article>'
@@ -703,8 +803,13 @@ def render_dossiers_page(site: dict, base_path: str, doss: dict) -> str:
 
 <div class="grid">{''.join(cards)}</div>
 
+<section class="card" style="margin:18px 0;border-left:4px solid #0b5d7a;background:#f8fafc">
+  <span class="badge tier-b">Recurring Option · Quarterly Tariff Updates ($29/yr)</span>
+  <h3 style="margin:4px 0">Sailing Multiple Times in 2027? Quarterly Audit Updates</h3>
+  <p style="margin:0;font-size:13.5px">Port garage rates, Luggage Valet airlines, and terminal openings shift every quarter. All 6-port bundle buyers receive free v1.x minor refreshes; frequent cruisers and agencies wanting scheduled quarterly diff briefs &amp; white-label editions ($199/yr) can inquire via <a href="https://webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">webmaster-kazu.com &nearr;</a>.</p>
+</section>
 <div class="firewall-box">
-  <strong>Transparency &amp; Non-Fear-Mongering Pledge (Guardrails F1-F4 &amp; G4):</strong> {esc(site['commercial_disclosure'])}
+  <strong>Editorial Independence &amp; Disclosure:</strong> {esc(site['commercial_disclosure'])}
 </div>
 
 <h2>Frequently Asked Questions</h2>
@@ -714,6 +819,7 @@ def render_dossiers_page(site: dict, base_path: str, doss: dict) -> str:
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "WebPage", "name": doss["page_title"], "url": url, "dateModified": site["updated_date"]},
+            {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)}, {"@type": "ListItem", "position": 2, "name": "PDF Dossiers", "item": url}]},
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in doss["faqs"]]}
         ]
     }
@@ -740,6 +846,7 @@ def render_printable_port_dossier(site: dict, port: dict) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(port['name'])} Disembarkation Dossier — {esc(site['updated_date'])} Edition (Printable PDF)</title>
 <meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{esc(site['domain'].rstrip('/'))}/ports/{esc(port['slug'])}/">
 <style>
 *{{box-sizing:border-box}}
 body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;line-height:1.55;margin:0 auto;padding:28px;max-width:860px;font-size:13.5px}}
@@ -790,7 +897,7 @@ th{{background:#f1f5f9}}
 
 <h2>Chapter 4: Observed Transfer Cost Ranges &amp; Accessibility / WAV Status</h2>
 <table><thead><tr><th>Mode</th><th>Provenance</th><th>Observed / Official Range</th><th>Wait / Walk</th></tr></thead><tbody>{opt_rows}</tbody></table>
-<p><strong>Accessibility / WAV Note (Guardrail G2 Neutral):</strong> {esc(qc['ada_wav_note'])}</p>
+<p><strong>Accessibility / WAV Note (Strictly Neutral · No Provider Rankings):</strong> {esc(qc['ada_wav_note'])}</p>
 
 <h2>Chapter 5: Same-Day Flight &amp; Curb Timing Notes</h2>
 <div class="box">
@@ -974,10 +1081,10 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
 </div>
 
 <section class="firewall-box" aria-label="Optional Printable Port Exit Dossiers">
-  <div><span class="badge tier-c">Editorial Firewall F2 · Optional Reader-Funded PDFs</span></div>
+  <div><span class="badge tier-c">Independent &amp; Reader-Funded · Optional Printable PDFs</span></div>
   <h3 style="margin:6px 0 4px">Want Printable 1-Page Checklists &amp; Same-Day Flight Worksheets for These 6 Ports?</h3>
   <p style="margin:0;font-size:13px;color:#92400e">This benchmark study and CSV remain 100% free. Optional printable PDF dossiers ($9 single port / $19 6-port bundle / $49 travel advisor license) fund independent port audits with zero sponsored rankings.</p>
-  <p style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:10px"><a class="cta" style="margin:0" href="{esc(site.get('payhip_urls', {}).get('us-6port-bundle', rel_url(base_path, 'dossiers')))}" target="_blank" rel="noopener noreferrer">Get 6-Port Bundle PDF on Payhip ($19) &nearr;</a><a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect All 4 Dossiers ($9–$49) &rarr;</a></p>
+  <p style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:10px"><a class="cta" style="margin:0" href="{esc(site.get('payhip_urls', {}).get('us-6port-bundle', rel_url(base_path, 'dossiers')))}" target="_blank" rel="sponsored noopener noreferrer">Get 6-Port Bundle PDF on Payhip ($19) &nearr;</a><a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect All 4 Dossiers ($9–$49) &rarr;</a></p>
 </section>
 
 <h2>Frequently Asked Questions</h2>
@@ -1026,6 +1133,8 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
                 "url": url,
                 "dateModified": study["published_date"],
                 "license": "https://creativecommons.org/licenses/by/4.0/",
+                "temporalCoverage": "2025/2026",
+                "creator": {"@type": "Organization", "name": site["name"]},
                 "distribution": [
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-ports-benchmark-2026.csv", trailing_slash=False)}
                 ],
@@ -1051,15 +1160,207 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
     return render_shell(site=site, base_path=base_path, title=study["seo_title"], desc=study["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
 
 
+def export_conflicts_csv(dist_dir: Path, ledger: dict) -> None:
+    out_dir = dist_dir / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        "port", "conflict_type", "cruise_app_o1", "cruise_website_o2",
+        "port_authority_or_aggregators_o4_o5", "cruiser_reports_o6",
+        "binding_final_authority", "checked_date"
+    ]
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=fieldnames)
+    w.writeheader()
+    for r in ledger["rows"]:
+        w.writerow({
+            "port": r["port"],
+            "conflict_type": r["conflict_type"],
+            "cruise_app_o1": r["o1_app"],
+            "cruise_website_o2": r["o2_web"],
+            "port_authority_or_aggregators_o4_o5": r["o4_port_o5_agg"],
+            "cruiser_reports_o6": r["o6_rider"],
+            "binding_final_authority": r["final_authority"],
+            "checked_date": r["checked"],
+        })
+    (out_dir / "source-conflict-ledger-2027.csv").write_text(buf.getvalue(), encoding="utf-8")
+
+
+def render_changes_2027_page(site: dict, base_path: str, hub: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "changes", "2027")
+    us_cards = "\n".join(
+        f'<section class="card">{status_badge(it["status"])}'
+        f'<h3><a href="{esc(rel_url(base_path, "ports", it["slug"]))}">{esc(it["port"])} &rarr;</a></h3>'
+        f'<p style="margin:0;font-size:13.5px">{esc(it["summary"])}</p></section>'
+        for it in hub["us_2027_changes"]
+    )
+    global_rows = "\n".join(
+        f"<tr>"
+        f"<td><strong>{esc(g['port'])}</strong><br><small>{esc(g['region'])}<br>{esc(g['mode'])}</small></td>"
+        f"<td>{esc(g['what_changed'])}</td>"
+        f"<td><span class=\"badge tier-{esc(g['tier'].lower())}\">Tier {esc(g['tier'])}</span><br>{esc(g['conflict_or_gap'])}<br><small>Checked: {esc(g['checked'])}</small></td>"
+        f"</tr>"
+        for g in hub["global_2027_watch"]
+    )
+    faqs = "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in hub["faqs"])
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; 2027 Cruise Port Changes</div>
+<h1>{esc(hub['h1'])}</h1>
+<div class="meta">
+  <span class="badge tier-a">Checked {esc(site['updated_date'])}</span>
+  <span class="badge tier-b">Next review: {esc(site.get('next_review_date', '2027-03-16'))}</span>
+  Wave Season 2027 Tracker
+</div>
+<div class="answer-box"><strong>Why This 2027 Tracker Exists</strong>{esc(hub['quick_answer'])}</div>
+
+<h2>US Homeport Changes Carrying Into 2027</h2>
+<div class="grid">{us_cards}</div>
+
+<h2>Global 2027 Port Rule &amp; Terminal Watchlist (5 High-Change Ports)</h2>
+<p>Focused strictly on ports with confirmed 2027 rule shifts, new terminals, or unresolved source contradictions—never bloated into thin generic port lists:</p>
+<table>
+  <thead><tr><th style="width:20%">Port / Season / Mode</th><th style="width:42%">What Changed for 2027</th><th>Open Conflict / Dynamic Timing Note</th></tr></thead>
+  <tbody>{global_rows}</tbody>
+</table>
+
+<p><small>Seeing conflicting times or pier numbers for your 2027 sailing? Check our <a href="{esc(rel_url(base_path, 'conflicts'))}" style="color:var(--accent);font-weight:700">Cruise Port Source Conflict Ledger &rarr;</a>.</small></p>
+
+<h2>Frequently Asked Questions</h2>
+{faqs}
+"""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": hub["h1"],
+                "description": hub["meta_description"],
+                "url": url,
+                "datePublished": site["updated_date"],
+                "dateModified": site["updated_date"],
+                "author": {"@type": "Organization", "name": site["name"]},
+                "publisher": {"@type": "Organization", "name": site["name"]},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                    {"@type": "ListItem", "position": 2, "name": "2027 Port Changes", "item": url},
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in hub["faqs"]]
+            }
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=hub["page_title"], desc=hub["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_conflicts_ledger_page(site: dict, base_path: str, ledger: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "conflicts")
+    csv_href = rel_url(base_path, "data", "source-conflict-ledger-2027.csv", trailing_slash=False)
+    rows = "\n".join(
+        f"<tr>"
+        f"<td><strong>{esc(r['port'])}</strong><br><small>{esc(r['conflict_type'])}<br>Checked: {esc(r['checked'])}</small></td>"
+        f"<td><strong>App:</strong> {esc(r['o1_app'])}<br><strong>Web:</strong> {esc(r['o2_web'])}</td>"
+        f"<td>{esc(r['o4_port_o5_agg'])}</td>"
+        f"<td>{esc(r['o6_rider'])}</td>"
+        f"<td><span class=\"badge tier-d\">Tier D Conflict</span><br><strong>{esc(r['final_authority'])}</strong></td>"
+        f"</tr>"
+        for r in ledger["rows"]
+    )
+    tie_items = "".join(f"<li>{esc(x)}</li>" for x in ledger["tie_breaker_order"])
+    faqs = "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in ledger["faqs"])
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Source Conflict Ledger</div>
+<h1>{esc(ledger['h1'])}</h1>
+<div class="meta">
+  <span class="badge tier-a">Checked {esc(site['updated_date'])}</span>
+  <span class="badge tier-b">Neutral Source Comparison · Free CSV</span>
+  <a href="{esc(csv_href)}" download style="color:var(--accent);font-weight:700">Download Conflict Ledger CSV &darr;</a>
+</div>
+<div class="answer-box"><strong>Why Sources Disagree (And Which One Wins)</strong>{esc(ledger['quick_answer'])}</div>
+<div class="firewall-box">{esc(ledger['neutrality_rule'])}</div>
+
+<h2>Source-by-Source Discrepancy Table (App vs. Web vs. Port vs. Onboard)</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:16%">Port &amp; Conflict</th>
+      <th style="width:22%">Cruise App (O1) &amp; Web (O2)</th>
+      <th style="width:20%">Port Authority / Aggregators (O4–O5)</th>
+      <th style="width:20%">Cruiser Reports (O6)</th>
+      <th>Binding Tie-Breaker</th>
+    </tr>
+  </thead>
+  <tbody>{rows}</tbody>
+</table>
+<p><a class="cta" href="{esc(csv_href)}" download>Download source-conflict-ledger-2027.csv</a></p>
+
+<h2>Source Priority Order (When Schedules Conflict)</h2>
+<div class="card"><ol style="margin:4px 0 0;padding-left:20px">{tie_items}</ol></div>
+
+<h2>Frequently Asked Questions</h2>
+{faqs}
+"""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": ledger["h1"],
+                "description": ledger["meta_description"],
+                "url": url,
+                "datePublished": site["updated_date"],
+                "dateModified": site["updated_date"],
+                "author": {"@type": "Organization", "name": site["name"]},
+                "publisher": {"@type": "Organization", "name": site["name"]},
+            },
+            {
+                "@type": "Dataset",
+                "name": "Cruise Port Source Conflict Ledger (2027)",
+                "description": ledger["meta_description"],
+                "url": url,
+                "dateModified": site["updated_date"],
+                "temporalCoverage": "2026/2027",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": {"@type": "Organization", "name": site["name"]},
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "source-conflict-ledger-2027.csv", trailing_slash=False)}
+                ],
+                "variableMeasured": ["Cruise App Value", "Website Value", "Port Authority Value", "Final Onboard Authority"]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                    {"@type": "ListItem", "position": 2, "name": "Source Conflict Ledger", "item": url},
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in ledger["faqs"]]
+            }
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=ledger["page_title"], desc=ledger["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
 def render_data_export_page(site: dict, base_path: str, de: dict, ports: list[dict]) -> str:
     domain = site["domain"].rstrip("/")
     url = abs_url(domain, base_path, "data-export")
     csv_href = rel_url(base_path, "data", "curb-audit-cds-v1.csv", trailing_slash=False)
     json_href = rel_url(base_path, "data", "curb-audit-cds-v1.json", trailing_slash=False)
+    uc_cards = "".join(
+        f'<section class="card"><h3 style="margin-top:0">{esc(u["role"])}</h3><p style="margin:0;font-size:13.5px">{esc(u["use"])}</p></section>'
+        for u in de.get("use_cases", [])
+    )
     body = f"""
 <div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Open Curb Data Export (CDS 1.1)</div>
 <h1>{esc(de['h1'])}</h1>
-<div class="meta"><span class="badge tier-a">Open Mobility Foundation CDS 1.1 Aligned</span> Updated {esc(site['updated_date'])}</div>
+<div class="meta"><span class="badge tier-a">Open Mobility Foundation CDS 1.1 Aligned</span> Updated {esc(site['updated_date'])} &middot; Next review: {esc(site.get('next_review_date', '2027-03-16'))}</div>
 <div class="answer-box"><strong>Overview (Open Data &amp; B2B Inbound)</strong>{esc(de['quick_answer'])}</div>
 
 <div class="grid">
@@ -1078,30 +1379,58 @@ def render_data_export_page(site: dict, base_path: str, de: dict, ports: list[di
     <p>Normalized 8-day parking math, FY25/CY25 movements per terminal-month, and moves per ship call (CC-BY 4.0 with attribution link).</p>
     <a class="cta" href="/data/us-cruise-ports-benchmark-2026.csv" download>Download us-cruise-ports-benchmark-2026.csv</a>
   </section>
+  <section class="card">
+    <h3>2027 Source Conflict Ledger (CSV)</h3>
+    <p>Neutral side-by-side log of schedule &amp; pier conflicts across Cruise Apps, Websites, Port Authorities, and Aggregators.</p>
+    <a class="cta" href="/data/source-conflict-ledger-2027.csv" download>Download source-conflict-ledger-2027.csv</a>
+  </section>
+</div>
+
+<h2>Who Uses These Open Datasets? (3 Examples)</h2>
+<div class="grid">{uc_cards}</div>
+
+<div class="card" style="margin-top:16px;background:#f8fafc">
+  <strong>Custom Port Data Feeds &amp; White-Label Briefs ($199/yr):</strong> Free CC-BY 4.0 datasets above remain permanently open. For scheduled quarterly feeds or co-branded agency handouts, contact <a href="https://webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">webmaster-kazu.com &nearr;</a>.
 </div>
 """
     json_ld = {
         "@context": "https://schema.org",
-        "@type": "Dataset",
-        "name": de["page_title"],
-        "description": de["meta_description"],
-        "url": url,
-        "dateModified": site["updated_date"],
-        "distribution": [
-            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.csv", trailing_slash=False)},
-            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.json", trailing_slash=False)}
+        "@graph": [
+            {
+                "@type": "Dataset",
+                "name": de["page_title"],
+                "description": de["meta_description"],
+                "url": url,
+                "dateModified": site["updated_date"],
+                "temporalCoverage": "2025/2027",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": {"@type": "Organization", "name": site["name"]},
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.csv", trailing_slash=False)},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.json", trailing_slash=False)},
+                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-ports-benchmark-2026.csv", trailing_slash=False)},
+                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "source-conflict-ledger-2027.csv", trailing_slash=False)}
+                ]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                    {"@type": "ListItem", "position": 2, "name": "Open Data (CDS 1.1)", "item": url},
+                ]
+            }
         ]
     }
     return render_shell(site=site, base_path=base_path, title=de["page_title"], desc=de["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
 
-
-def render_methodology_page(site: dict, base_path: str, firewall: list[str], guardrails: list[str]) -> str:
+def render_methodology_page(site: dict, base_path: str, firewall: list[str], guardrails: list[str], seo_guardrails: list[str] | None = None) -> str:
     domain = site["domain"].rstrip("/")
     url = abs_url(domain, base_path, "methodology")
     title = f"Methodology, Editorial Firewall (F1-F4) & Guardrails (G1-G5) | {site['name']}"
     desc = "Transparent Tier A/B/C/D provenance standards, 3-timestamp P50/P90 wait stats (n>=5 guardrail), Editorial Firewall F1-F4 & Community Guardrails G1-G5."
     fw_items = "".join(f"<li>{esc(x)}</li>" for x in firewall)
     g_items = "".join(f"<li>{esc(x)}</li>" for x in guardrails)
+    h_items = "".join(f"<li>{esc(x)}</li>" for x in (seo_guardrails or []))
     body = f"""
 <div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Methodology &amp; Guardrails</div>
 <h1>Methodology, Provenance Tiers &amp; Editorial Guardrails</h1>
@@ -1133,6 +1462,9 @@ def render_methodology_page(site: dict, base_path: str, firewall: list[str], gua
 
 <h2>4. Community &amp; Accessibility Guardrails (G1 - G5)</h2>
 <div class="card"><ol style="margin:4px 0 0;padding-left:20px">{g_items}</ol></div>
+
+<h2>5. Global SEO &amp; Source Neutrality Rules (H1 - H3)</h2>
+<div class="card"><ol style="margin:4px 0 0;padding-left:20px">{h_items}</ol></div>
 """
     json_ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "dateModified": site["updated_date"]}
     return render_shell(site=site, base_path=base_path, title=title, desc=desc, canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
@@ -1203,11 +1535,37 @@ def export_cds_files(dist_dir: Path, site: dict, ports: list[dict]) -> None:
 
 def build_sitemap_xml(site: dict, urls: list[str]) -> str:
     lastmod = site["updated_date"]
-    entries = "\n".join(f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{esc(lastmod)}</lastmod>\n  </url>" for u in urls)
+    domain = site["domain"].rstrip("/")
+    entry_blocks = []
+    for u in urls:
+        path = u.replace(domain, "", 1) or "/"
+        if path == "/":
+            cf, prio = "weekly", "1.0"
+        elif path.startswith("/ports/") or path in ("/ports/", "/changes/2027/", "/conflicts/"):
+            cf, prio = "weekly", "0.9"
+        elif path in ("/luggage-valet/", "/accessibility/") or path.startswith("/research/"):
+            cf, prio = "monthly", "0.8"
+        elif path in ("/for-travel-agents/", "/dossiers/"):
+            cf, prio = "monthly", "0.7"
+        elif path == "/data-export/":
+            cf, prio = "monthly", "0.6"
+        elif path == "/methodology/":
+            cf, prio = "monthly", "0.5"
+        else:
+            cf, prio = "yearly", "0.4"
+        entry_blocks.append(
+            f"  <url>\n"
+            f"    <loc>{esc(u)}</loc>\n"
+            f"    <lastmod>{esc(lastmod)}</lastmod>\n"
+            f"    <changefreq>{cf}</changefreq>\n"
+            f"    <priority>{prio}</priority>\n"
+            f"  </url>"
+        )
+    entries_xml = "\n".join(entry_blocks)
     xml_text = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"{entries}\n"
+        f"{entries_xml}\n"
         "</urlset>\n"
     )
     root = ET.fromstring(xml_text)
@@ -1235,6 +1593,9 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: {domain}/sitemap.xml
 """
 
@@ -1249,7 +1610,9 @@ def build_llms_txt(data: dict, base_path: str, report: dict) -> str:
         "",
         "## Core Pages",
         f"- [Interactive Same-Day Flight & Port Exit Calculator]({abs_url(domain, base_path)})",
-        f"- [6 US Cruise Ports Matrix]({abs_url(domain, base_path, 'ports')})",
+        f"- [6 US Cruise Ports Matrix (2027 Season)]({abs_url(domain, base_path, 'ports')})",
+        f"- [2027 Cruise Port Changes Tracker]({abs_url(domain, base_path, 'changes', '2027')}): Wave Season 2027 rule & terminal updates (US + Santorini, Geiranger, Japan, Toronto, Grand Cayman).",
+        f"- [Cruise Port Source Conflict Ledger]({abs_url(domain, base_path, 'conflicts')}): Neutral side-by-side comparison when Cruise App, Website, Port Authority & Aggregators disagree.",
         f"- [Luggage Valet Audit (Official vs. Reported vs. Contradictions)]({abs_url(domain, base_path, 'luggage-valet')})",
         f"- [Accessible Cruise Port Transfers & WAV Audit (P4 Neutral)]({abs_url(domain, base_path, 'accessibility')})",
         f"- [For Travel Advisors: Client-Ready Port Handouts (P5 B2B)]({abs_url(domain, base_path, 'for-travel-agents')})",
@@ -1317,13 +1680,13 @@ def main() -> None:
     failed = []
 
     for folder, html_out in [
-        ("ports", render_ports_hub(site, base_path, data["ports"], report)),
+        ("ports", render_ports_hub(site, base_path, data["ports"], report, tariff_log=data.get("tariff_change_log"))),
         ("luggage-valet", render_luggage_valet_page(site, base_path, data["luggage_valet_guide"])),
         ("accessibility", render_accessibility_page(site, base_path, data["accessibility_page"])),
         ("for-travel-agents", render_travel_agents_page(site, base_path, data["travel_agents_page"])),
         ("dossiers", render_dossiers_page(site, base_path, data["dossiers"])),
         ("data-export", render_data_export_page(site, base_path, data["data_export_page"], data["ports"])),
-        ("methodology", render_methodology_page(site, base_path, data["editorial_firewall"], data["community_guardrails"])),
+        ("methodology", render_methodology_page(site, base_path, data["editorial_firewall"], data["community_guardrails"], seo_guardrails=data.get("global_seo_guardrails"))),
         ("about", render_about_page(site, base_path, data["about"])),
     ]:
         (DIST_DIR / folder).mkdir(parents=True, exist_ok=True)
@@ -1367,6 +1730,23 @@ def main() -> None:
         )
         export_benchmark_csv(DIST_DIR, rs)
         urls.append(abs_url(domain, base_path, "research", rs["slug"]))
+
+    if "changes_2027_hub" in data:
+        c27_dir = DIST_DIR / "changes" / "2027"
+        c27_dir.mkdir(parents=True, exist_ok=True)
+        (c27_dir / "index.html").write_text(
+            render_changes_2027_page(site, base_path, data["changes_2027_hub"]), encoding="utf-8"
+        )
+        urls.append(abs_url(domain, base_path, "changes", "2027"))
+
+    if "conflicts_ledger" in data:
+        cf_dir = DIST_DIR / "conflicts"
+        cf_dir.mkdir(parents=True, exist_ok=True)
+        (cf_dir / "index.html").write_text(
+            render_conflicts_ledger_page(site, base_path, data["conflicts_ledger"]), encoding="utf-8"
+        )
+        export_conflicts_csv(DIST_DIR, data["conflicts_ledger"])
+        urls.append(abs_url(domain, base_path, "conflicts"))
 
     export_cds_files(DIST_DIR, site, data["ports"])
     (DIST_DIR / "sitemap.xml").write_text(build_sitemap_xml(site, urls), encoding="utf-8")

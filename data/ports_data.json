@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Port Exit Atlas",
-    "tagline": "Dated, Sourced US Cruise Port Disembarkation, Same-Day Flight & Parking Audits",
+    "tagline": "US Cruise Port Parking, Same-Day Flight & Disembarkation Audits (2027 Season)",
     "domain": "https://cruise.webmaster-kazu.com",
     "base_path": "",
     "updated_date": "2026-12-16",
@@ -10,13 +10,14 @@
     "sister_site_url": "https://robotaxi.webmaster-kazu.com/",
     "payhip_store_url": "https://payhip.com/b/MS0oX",
     "methodology_note": "Independent US cruise port logistics audit separating official port authority rules (Tier A), cruiser-reported timestamps (Tier B: P50/P90 once n>=5), independent cost ranges (Tier C), and unverified gaps (Tier D). Funded directly by reader PDF dossiers—zero sponsored rankings.",
-    "commercial_disclosure": "Transparency Note: Port Exit Atlas is reader-funded via optional printable Port Exit Dossiers sold directly on Payhip (no affiliate links inside comparison tables). Per our Editorial Firewall (F1-F4) and Community Guardrails (G1-G5), commercial products never alter Tier A/B/C/D audit labels or accessibility neutrality.",
+    "commercial_disclosure": "Transparency Note: Port Exit Atlas is independent and reader-funded via optional printable PDF dossiers sold directly on Payhip (no affiliate links inside comparison tables). Commercial products never alter Tier A/B/C/D provenance ratings, official port prices, or accessibility neutrality.",
     "payhip_urls": {
       "port-canaveral-dossier": "https://payhip.com/b/dHWSc",
       "us-6port-bundle": "https://payhip.com/b/MS0oX",
       "accessible-wav-worksheet": "https://payhip.com/b/z1HdM",
       "travel-agent-license": "https://payhip.com/b/3sQ5q"
-    }
+    },
+    "next_review_date": "2027-03-16"
   },
   "editorial_firewall": [
     "F1: Tier A (Official Confirmed) rules and tariffs are never altered by commercial products, sponsors, or operators.",
@@ -40,10 +41,10 @@
       {
         "id": "port-canaveral-dossier",
         "badge_cls": "tier-a",
-        "badge_label": "Flagship Single-Port Audit · Edition 2026-12",
+        "badge_label": "Single-Port Audit · 2027 Season Edition",
         "title": "Port Canaveral Disembarkation Dossier (PDF)",
         "price": "$9",
-        "audience": "P1 / P2 Cruisers sailing from CT1, CT3, CT5, CT6, CT8, or CT10",
+        "audience": "Solo cruisers, couples & families sailing from CT1, CT3, CT5, CT6, CT8, or CT10",
         "chapters": [
           "1. Disembarkation Timeline (Self-Assist 6:30-7:00 AM / Standard Tag / Suite Priority)",
           "2. Tier A/B/C/D Luggage Valet Status & MCO Backup Matrix",
@@ -51,7 +52,7 @@
           "4. Transfer Real-World Cost Ranges (Shared $25-$30/pp, 4-pax SUV ~$250, WAV status marked Unverified)",
           "5. Same-Day MCO Flight Reverse-Timing Worksheet (accounting for full-bus shuttle holds & MCO TSA)",
           "6. One-Page Printable Embarkation & Disembarkation Checklist (carry-on friendly)",
-          "7. Audit Date (2026-12-16), Primary Source URLs, Change Log & Unverified Gap List"
+          "7. Audit Date (2026-12-16), Next Review (2027-03-16), Primary Source URLs & Unverified Gaps"
         ],
         "cta_label": "Get Single-Port PDF on Payhip ($9)",
         "payhip_url": "https://payhip.com/b/dHWSc",
@@ -60,7 +61,7 @@
       {
         "id": "us-6port-bundle",
         "badge_cls": "tier-b",
-        "badge_label": "Best Value · All 6 Audited US Ports",
+        "badge_label": "Best Value · All 6 Audited US Homeports",
         "title": "US 6-Port Disembarkation Bundle (PDF + Free v1.x Updates)",
         "price": "$19",
         "audience": "Frequent cruisers & families comparing Florida, Seattle, Texas & California ports",
@@ -68,7 +69,7 @@
           "All 6 audited port dossiers: Port Canaveral, Port Everglades, PortMiami, Seattle (Pier 91/66), Galveston & Long Beach/San Pedro",
           "PortMiami Oct 2026 rate-hike breakdown ($28/day, Garage AA/B $35/day, lost ticket up to $275, no debit cards)",
           "6-Port Luggage Valet Audit Table (Seattle FREE Port Valet vs. Port Everglades paid vendor vs. contradiction notes)",
-          "Group Cost-Split & Post-Cruise Dispute Settlement Worksheet (P2 x F4)"
+          "Group Cost-Split & Post-Cruise Expense Settlement Worksheet (3–8 travelers)"
         ],
         "cta_label": "Get 6-Port Bundle on Payhip ($19)",
         "payhip_url": "https://payhip.com/b/MS0oX",
@@ -77,14 +78,14 @@
       {
         "id": "accessible-wav-worksheet",
         "badge_cls": "tier-c",
-        "badge_label": "P4 Accessibility · Neutral Audit",
+        "badge_label": "Accessibility & WAV · Strictly Neutral",
         "title": "Accessible Cruise Port & WAV Transfer Worksheet (PDF)",
         "price": "$12",
-        "audience": "Wheelchair, power-chair & mobility-scooter travelers and companions (P4)",
+        "audience": "Wheelchair, power-chair & mobility-scooter travelers and companions",
         "chapters": [
           "Strict Disability Parking Waiver Rules by Port (e.g., Port Canaveral adapted vehicle / FL Toll Exemption / FL DV plate rules—standard placard alone not listed)",
           "60-Day Pre-Cruise Mobility Questionnaire & Equipment Dimension Prep Sheet",
-          "Neutral Port-by-Port Accessible Taxi / WAV Contact Verification Log (no rankings or endorsements per G2)",
+          "Neutral Port-by-Port Accessible Taxi & WAV Verification Log (zero provider rankings or commissions)",
           "Curb-to-Cabin Porter & Terminal Assistance Checklist (explicitly flags unverified WAV price ranges)"
         ],
         "cta_label": "Get Accessibility Worksheet on Payhip ($12)",
@@ -94,14 +95,14 @@
       {
         "id": "travel-agent-license",
         "badge_cls": "tier-a",
-        "badge_label": "P5 B2B · Client-Ready Handout License",
+        "badge_label": "Travel Advisors · Client Handout License",
         "title": "Travel Agent 6-Port Client Handout License (PDF + Editable Sheet)",
         "price": "$49 - $99",
-        "audience": "Independent travel advisors & group cruise planners charging planning fees (P5)",
+        "audience": "Independent travel advisors & group cruise planners",
         "chapters": [
-          "Commercial license to distribute dated 1-page Embarkation & Disembarkation Briefs to booked clients (P5 x F2)",
+          "Commercial license to distribute dated 1-page Embarkation & Disembarkation Handouts to booked clients",
           "Same-Day Flight Cutoff Reference Card to reduce post-cruise client escalations",
-          "Suite / Concierge Escalation & Post-Cruise Billing Note Template (P3 x F4)",
+          "Suite & Concierge Priority Escalation and Post-Cruise Billing Checklist",
           "Quarterly tariff & port-rule audit update notifications (6 US homeports)"
         ],
         "cta_label": "License for Your Agency on Payhip ($49+)",
@@ -121,11 +122,11 @@
     ]
   },
   "accessibility_page": {
-    "page_title": "Accessible Cruise Port Transfers & WAV Audit (2026) | Port Exit Atlas",
-    "h1": "Accessible Cruise Port Transfers, WAV & Disability Parking Audit",
+    "page_title": "Wheelchair & Accessible Cruise Port Transfer Audit (2027)",
+    "h1": "Wheelchair, Power-Chair & Accessible Cruise Port Transfer Audit (2027)",
     "meta_description": "Neutral US cruise port accessibility audit: strict disability parking fee-waiver criteria, accessible taxis vs. WAV shuttles, 60-day mobility forms & unverified pricing gaps.",
-    "quick_answer": "Wheelchair and mobility-scooter cruisers face two hidden traps at US ports: (1) disability parking fee waivers are far stricter than a standard placard (for example, Port Canaveral requires an adapted vehicle with ramp/lift, a Florida Toll Exemption Permit, or a Florida DV plate), and (2) wheelchair-accessible vehicle (WAV) transfer pricing rarely appears online. In accordance with Guardrail G2, this page presents neutral, sourced facts without ranking or recommending providers.",
-    "neutrality_notice": "Guardrail G2 (Accessibility Neutrality): We never rank, endorse, or accept referral commissions for accessibility services. Where live WAV transfer prices have not been independently verified with >=5 reports, cells are marked Tier D: Unverified—always confirm vehicle lift dimensions (door height, ramp capacity, tie-downs) directly with the carrier before booking.",
+    "quick_answer": "Wheelchair and mobility-scooter cruisers face two hidden traps at US ports: (1) disability parking fee waivers are far stricter than a standard placard (for example, Port Canaveral requires an adapted vehicle with ramp/lift, a Florida Toll Exemption Permit, or a Florida DV plate), and (2) wheelchair-accessible vehicle (WAV) transfer pricing rarely appears online. This page presents neutral, sourced facts without ranking, endorsing, or accepting commissions from any provider.",
+    "neutrality_notice": "Accessibility Neutrality Pledge: We never rank, endorse, or accept referral commissions from any accessible transport provider. Where live WAV transfer prices have not been independently verified with >=5 reports, cells are marked Tier D: Unverified—always confirm vehicle lift dimensions (door height, ramp capacity, tie-downs) directly with the carrier before booking.",
     "port_rows": [
       {
         "port": "Port Canaveral, FL",
@@ -200,28 +201,28 @@
     ]
   },
   "travel_agents_page": {
-    "page_title": "Cruise Port Briefs for Travel Advisors (B2B Client License)",
-    "h1": "For Travel Advisors: Client-Ready Cruise Port Handouts (6 US Homeports)",
+    "page_title": "Cruise Port Client Handouts for Travel Advisors (2027 License)",
+    "h1": "For Travel Advisors: Client-Ready Cruise Port Handouts (6 US Ports)",
     "meta_description": "Save planning hours and prevent embarkation-day client escalations: licensed 1-page dated port briefs covering 8-day garage billing, Luggage Valet rules & same-day flight cutoffs.",
     "quick_answer": "Travel advisors earn $438+ average commission per ocean cruise booking—and over half now charge separate planning fees ($50-$500+, up to $2,500 for complex groups). Yet port-morning surprises (garage rate hikes, card-only gates, full shared shuttles, or missed flights) still trigger client calls. Our licensed 1-page Client Handouts give your clients dated, sourced terminal logistics without building each port sheet from scratch.",
     "included_sheets": [
       {
-        "code": "P5 x F2",
+        "code": "Client Handout",
         "title": "Embarkation-Day Client Instruction Sheet (1 Page per Port)",
         "desc": "Exact terminal ramp/side, gate opening times (e.g. Port Canaveral 10 AM), card-only / no-debit rules, and porter drop-off sequence."
       },
       {
-        "code": "P5 x F3",
+        "code": "Flight Briefing Card",
         "title": "Same-Day Flight & Three-Clock Briefing Card",
         "desc": "Clear visual separation of Self-Assist (6:30-7:00 AM), Standard Tag waves, Suite Priority, and Luggage Valet cutoffs (e.g. 11:20 AM FLL / 11:00 AM SEA) so clients stop booking risky 9:45 AM flights."
       },
       {
-        "code": "P2 x F4",
+        "code": "Group Cost-Split Sheet",
         "title": "Group Transfer & Post-Cruise Cost-Split Worksheet",
         "desc": "Helps 3-8 person family leaders compare 1 van vs. 2 taxis vs. per-person shuttles and settle shared parking/tip expenses cleanly."
       },
       {
-        "code": "P3 x F4",
+        "code": "Suite Escalation Checklist",
         "title": "Suite / Concierge Priority Escalation Checklist",
         "desc": "Structured checklist for suite guests coordinating butler/concierge luggage drop, priority elevator exit, and post-cruise billing disputes."
       }
@@ -260,7 +261,7 @@
     },
     {
       "id": "wheelchair_wav",
-      "label": "Wheelchair / Power-Chair (P4 Neutral)",
+      "label": "Wheelchair & Power-Chair Access (Neutral)",
       "question": "ADA parking waiver conditions & WAV transport verification status?"
     },
     {
@@ -285,9 +286,9 @@
       "verified_date": "2026-12-16",
       "official_source_name": "Port Canaveral Official Directions & Parking",
       "official_source_url": "https://www.portcanaveral.com/cruise/directions-parking",
-      "seo_title": "Port Canaveral Exit Guide (2026): $20 Parking, MCO & Clocks",
-      "h1": "Port Canaveral Disembarkation, $20/Day Parking & MCO Timing Audit",
-      "meta_description": "Audited Dec 2026 Port Canaveral guide: $20/day (8-day = $160+ tax) card-only garages, strict ADA waiver rules, MCO shuttle vs SUV costs & same-day flight clocks.",
+      "seo_title": "Port Canaveral Parking & Exit Guide (2027): $20/Day & MCO",
+      "h1": "Port Canaveral Parking & Disembarkation Guide (2027 Season)",
+      "meta_description": "2027 Port Canaveral audit (checked Dec 16, 2026): $20/day (8-day = $160+) card-only garages, CT6 East expansion watch, MCO flight timing & ADA waiver rules.",
       "quick_answer": "Port Canaveral sits 45 miles east of Orlando International Airport (MCO) along SR 528. Official terminal garages cost $20/day + tax billed for BOTH arrival and departure days (so a 7-night cruise bills 8 days = $160 + tax), card-only with no reservations and gates opening at 10:00 AM. Port Canaveral has NO ship-to-airport Luggage Valet, and shared MCO shuttles often wait until full before departing.",
       "quick_check": {
         "same_day_flight": "3 clocks govern MCO flights: Self-Assist (~6:30-7:00 AM), Standard Tags (8:15-10:00 AM), and shared shuttles that hold until full. Budget 45-60 min on SR 528 + 30-45 min MCO TSA.",
@@ -325,7 +326,7 @@
         {
           "option": "Shared Shuttle (Cortrans / Go Port)",
           "tier": "B",
-          "tier_label": "Tier B/A Observed",
+          "tier_label": "Official + Rider-Reported",
           "cost_range": "$25-$29.99/person one-way",
           "wait_est": "15-35m (may wait till full)",
           "best_for": "1-2 cruisers heading to MCO with afternoon flights"
@@ -349,7 +350,7 @@
         {
           "option": "UberX / UberXL / Lyft",
           "tier": "C",
-          "tier_label": "Tier C Dynamic Est.",
+          "tier_label": "Model Estimate",
           "cost_range": "$75-$140+ (debark surge)",
           "wait_est": "12-30m curb wait",
           "best_for": "Flexible parties when surge is mild"
@@ -458,7 +459,39 @@
           "q": "Do shared shuttles from Port Canaveral to MCO leave on a fixed timetable?",
           "a": "Cruiser reports note that shared shuttles (such as Go Port or Cortrans) often wait at the curb until the bus fills up before departing for MCO. If you have a tight flight near noon, self-assist walk-off with a private car or early rideshare offers more predictable timing."
         }
-      ]
+      ],
+      "what_changed_2027": "Heading into 2027 Wave Season: (1) Official garage pricing remains $20/day + tax following the Oct 1, 2025 increase from $17/day (7-night = 8 billable days = $160 + tax, card-only, 10:00 AM gates); (2) Trade reports cite a new ~3,732-space CT6 East garage targeting late 2026—marked Tier D: Unverified until Port Canaveral confirms public opening; (3) No port-wide Luggage Valet.",
+      "source_check": [
+        {
+          "item": "Official Garage Rate & 8-Day Billing",
+          "app_web": "Sometimes shows 7 days",
+          "port_auth": "$20/day + tax · Arrival + Departure day (Tier A)",
+          "onboard_rider": "Cruisers confirm $160+ card-only, no cash",
+          "status": "official"
+        },
+        {
+          "item": "CT6 East Garage Opening (~3,732 spaces)",
+          "app_web": "Not listed in cruise apps",
+          "port_auth": "Await live port status confirmation",
+          "onboard_rider": "Trade press reported late-2026 target",
+          "status": "unverified"
+        },
+        {
+          "item": "Exact Terminal Assignment (North vs. South)",
+          "app_web": "Listed on final e-ticket",
+          "port_auth": "Published on Port Canaveral cruise schedule",
+          "onboard_rider": "Can shift before embarkation—verify 48h prior",
+          "status": "rider"
+        },
+        {
+          "item": "Shared MCO Shuttle Departure Clock",
+          "app_web": "Shows general morning window",
+          "port_auth": "N/A (private operators)",
+          "onboard_rider": "Often holds at curb until bus is full",
+          "status": "rider"
+        }
+      ],
+      "one_way_note": ""
     },
     {
       "slug": "port-everglades",
@@ -475,9 +508,9 @@
       "verified_date": "2026-12-16",
       "official_source_name": "Port Everglades Official Cruise Parking & Directions",
       "official_source_url": "https://www.porteverglades.net/cruise/",
-      "seo_title": "Port Everglades Exit Guide (2026): FLL Curb, Valet & Parking",
-      "h1": "Port Everglades (Fort Lauderdale) Disembarkation & FLL Guide",
-      "meta_description": "Audited Port Everglades guide: 10-min FLL taxis, ~$29 Luggage Valet (11:20 AM+ flights), 45-60m rental shuttle gaps, Midport vs Northport & ID checks.",
+      "seo_title": "Port Everglades Parking & FLL Guide (2027): Valet & Taxis",
+      "h1": "Port Everglades (Fort Lauderdale) Parking & FLL Exit Guide (2027)",
+      "meta_description": "2027 Port Everglades audit (checked Dec 16, 2026): 10-min FLL taxis, ~$29 Luggage Valet (11:20 AM+), Midport vs Northport berth splits & one-way rules.",
       "quick_answer": "Port Everglades sits just 3.2 miles (10-18 minutes) from Fort Lauderdale Airport (FLL), making metered taxis faster and cheaper than cruise-line buses for 2+ travelers. It is one of only TWO major US cruise ports offering ship-to-airport Luggage Valet (paid vendor, ~$29/person for flights after ~11:20 AM on participating lines/airlines; sometimes complimentary for suite guests).",
       "quick_check": {
         "same_day_flight": "10-18 min to FLL makes 10:45-11:30 AM FLL flights realistic with Self-Assist walk-off. Paid Luggage Valet requires flights after ~11:20 AM on participating carriers.",
@@ -523,7 +556,7 @@
         {
           "option": "UberX / UberXL / Lyft (FLL)",
           "tier": "C",
-          "tier_label": "Tier C Dynamic Est.",
+          "tier_label": "Model Estimate",
           "cost_range": "$18-$42+ (peak surge)",
           "wait_est": "10-25m curb wait",
           "best_for": "Direct ride to MIA Airport or Fort Lauderdale hotels"
@@ -640,7 +673,32 @@
           "q": "Should I wait for the free rental car shuttle at Port Everglades?",
           "a": "Cruiser reports cite 45-60 minute intervals on off-port rental shuttles such as Avis. Because FLL's Consolidated Rental Car Center is only 3 miles away, a ~$16-$20 taxi often saves 30-45 minutes."
         }
-      ]
+      ],
+      "what_changed_2027": "Heading into 2027: Port Everglades handles 5.38M+ annual movements and 63 scheduled 2027 repositioning sailings. Paid vendor Luggage Valet (~$29/pp, 11:20 AM+ domestic flights) remains one of only two confirmed US port valet programs, while 8-ship Saturday turnarounds keep metered taxis faster than surging rideshares for the 3.2-mile FLL run.",
+      "source_check": [
+        {
+          "item": "Departure vs. Return Terminal (Berth Split)",
+          "app_web": "App may show embark berth only",
+          "port_auth": "Port Everglades 7-day vessel schedule (Tier A)",
+          "onboard_rider": "Ships sometimes return to a different berth (Midport/T29)",
+          "status": "rider"
+        },
+        {
+          "item": "Paid Luggage Valet Eligibility (~$29/pp)",
+          "app_web": "Call centers & FAQs often conflict",
+          "port_auth": "Vendor-run (not port-funded)",
+          "onboard_rider": "Confirmed onboard mid-cruise for >=11:20 AM FLL/MIA flights",
+          "status": "rider"
+        },
+        {
+          "item": "Port Security Gate ID Requirement",
+          "app_web": "Rarely highlighted in booking flow",
+          "port_auth": "Government photo ID required for every adult (Tier A)",
+          "onboard_rider": "Keep passports/IDs ready inside Uber or rental car",
+          "status": "official"
+        }
+      ],
+      "one_way_note": "2027 One-Way / Repositioning Hub (63 scheduled sailings): Unlike closed-loop US cruises, one-way transatlantic or Panama Canal voyages ending/starting at Port Everglades strictly require a valid passport (birth certificates are NOT accepted). Verify whether your outbound and return airports differ (FLL vs. MIA) before booking garage parking."
     },
     {
       "slug": "portmiami",
@@ -657,9 +715,9 @@
       "verified_date": "2026-12-16",
       "official_source_name": "Miami-Dade County PortMiami Parking & Transportation",
       "official_source_url": "https://www.miamidade.gov/portmiami/parking-transportation.asp",
-      "seo_title": "PortMiami Exit Guide (2026): $28-$35 Garages, $275 Fine & MIA",
-      "h1": "PortMiami Disembarkation, $28-$35 Garage Audit & MIA/FLL Guide",
-      "meta_description": "PortMiami Dec 2026 audit: Oct 2026 parking hike ($28/day, Garage AA/B $35/day, no debit cards, $275 lost-ticket max), off-site $6-$13 lots & WAV taxi rules.",
+      "seo_title": "PortMiami Parking & Exit Guide (2027): $28-$35 Garages & MIA",
+      "h1": "PortMiami Parking & Disembarkation Guide (2027 Season)",
+      "meta_description": "2027 PortMiami audit (checked Dec 16, 2026): Oct 2026 hike ($28/day, Garage AA/B $35/day, no debit cards, $275 lost ticket), MIA/FLL transfers & one-way rules.",
       "quick_answer": "PortMiami raised official cruise parking on October 1, 2026 to $28/day ($35/day at Garage AA and Terminal B)—making a 7-night (8-day billed) cruise $224-$280 and a 14-night (15-day) cruise $420, with NO debit cards accepted and a lost-ticket charge up to $275. PortMiami has NO official Luggage Valet; off-site Miami lots ($6-$13/day) and Park & Cruise hotels now beat port garages sharply.",
       "quick_check": {
         "same_day_flight": "MIA Airport is 8.5 mi (20-38 min): 11:30 AM+ realistic with Self-Assist. FLL is 26 mi north (45-70 min, or Brightline rail from MiamiCentral): keep FLL flights >=1:00 PM.",
@@ -713,7 +771,7 @@
         {
           "option": "UberX / UberXL / Lyft",
           "tier": "C",
-          "tier_label": "Tier C Dynamic Est.",
+          "tier_label": "Model Estimate",
           "cost_range": "$25-$58 (MIA) / $55-$95 (FLL)",
           "wait_est": "12-30m peak wait",
           "best_for": "Families heading to Brickell/South Beach hotels"
@@ -721,7 +779,7 @@
         {
           "option": "Official PortMiami Garages (Oct 2026)",
           "tier": "B",
-          "tier_label": "Tier B/A Oct 2026 Hike",
+          "tier_label": "Official + Rider-Reported",
           "cost_range": "$28-$35/day (7nt=$224-$280)",
           "wait_est": "3-6m walk · No debit",
           "best_for": "Short 3-4 night trips prioritizing speed over cost"
@@ -835,7 +893,32 @@
         "label": "Miami Robotaxi Audit: PortMiami Cybercab (2 Carry-On Limit) vs. Waymo SUV",
         "url": "https://robotaxi.webmaster-kazu.com/coverage/portmiami-cruise-terminal/",
         "note": "Thinking of riding a $5 Tesla Cybercab or Waymo One from Dodge Island? Check our sister audit for live Miami wait stats, 2-carry-on Cybercab trunk limits, and MIA Airport median rules."
-      }
+      },
+      "what_changed_2027": "Major change carrying into 2027: Following the October 1, 2026 tariff increase, PortMiami county garages cost $28/day and Garage AA/B cost $35/day (7-night/8-day = $224–$280; 14-night = $420), with NO debit cards accepted and a lost-ticket penalty up to $275. PortMiami also hosts 70 scheduled 2027 repositioning sailings—the highest in the US.",
+      "source_check": [
+        {
+          "item": "Garage Daily Rate & Debit Card Ban",
+          "app_web": "Third-party blogs still list old $22-$25 rates",
+          "port_auth": "$28/day county / $35/day AA & B since Oct 1, 2026",
+          "onboard_rider": "No debit cards; lost ticket up to $275 reported",
+          "status": "rider"
+        },
+        {
+          "item": "Luggage Valet Availability",
+          "app_web": "Occasionally confused with nearby FLL Port Everglades",
+          "port_auth": "Not offered at PortMiami (Tier A)",
+          "onboard_rider": "Use Bayside/MiamiCentral storage or excursion",
+          "status": "official"
+        },
+        {
+          "item": "Exact Terminal Letter (A–V) & Rideshare Bay",
+          "app_web": "Check final e-ticket 48h prior",
+          "port_auth": "PortMiami berthing schedule",
+          "onboard_rider": "Dodge Island terminals are too far apart to walk",
+          "status": "rider"
+        }
+      ],
+      "one_way_note": "2027 #1 US Repositioning Hub (70 scheduled one-way sailings): One-way transatlantic and Panama Canal cruises strictly require a valid passport (no closed-loop birth-certificate exception). Do not park a personal car at Dodge Island ($28–$35/day) for a one-way itinerary—use MIA/FLL flights or Brightline rail."
     },
     {
       "slug": "seattle-pier-91",
@@ -852,9 +935,9 @@
       "verified_date": "2026-12-16",
       "official_source_name": "Port of Seattle Official Free Port Valet & Cruise Parking",
       "official_source_url": "https://www.portseattle.org/page/port-valet-enjoy-seattle-luggage-free",
-      "seo_title": "Seattle Pier 91 & 66 Exit Guide (2026): Free Port Valet & SEA",
-      "h1": "Seattle Cruise Port (Pier 91 & 66): Free Port Valet & SEA Audit",
-      "meta_description": "Seattle Pier 91 vs Pier 66 audit: FREE Port Valet to SEA (11:00 AM+ flights), Pier 91 5-8m rideshare walk, Link Light Rail ($3) & seasonal parking.",
+      "seo_title": "Seattle Pier 91 & 66 Guide (2027): Free Port Valet & SEA",
+      "h1": "Seattle Cruise Port (Pier 91 & 66) Disembarkation Guide (2027)",
+      "meta_description": "2027 Seattle Alaska cruise audit (checked Dec 16, 2026): FREE Port Valet (11 AM+ SEA flights), Pier 91 5-8m rideshare walk, Link Rail ($3) & seasonal parking.",
       "quick_answer": "Seattle is the ONLY major US cruise port with a FREE, port-funded Luggage Valet program (Port Valet) sending checked bags straight from your ship cabin to participating domestic SEA flights (typically 11:00 AM or later; standard airline bag fees still apply). Always verify whether you sail from Pier 91 (Smith Cove, 3 miles north of downtown) or Pier 66 (Bell Street waterfront).",
       "quick_check": {
         "same_day_flight": "30-55 min to SEA-TAC + heavy summer cruise-day TSA lines: keep SEA flights >=11:30 AM (Port Valet typically requires flights >=11:00 AM on participating airlines).",
@@ -908,7 +991,7 @@
         {
           "option": "Shared Pier-to-SEA Shuttle",
           "tier": "C",
-          "tier_label": "Tier C Est.",
+          "tier_label": "Model Estimate",
           "cost_range": "$25-$35/person",
           "wait_est": "15-30m boarding",
           "best_for": "1-2 travelers from Pier 91 avoiding rideshare surge"
@@ -916,7 +999,7 @@
         {
           "option": "UberX / Lyft / Taxi (to SEA)",
           "tier": "C",
-          "tier_label": "Tier C Dynamic Est.",
+          "tier_label": "Model Estimate",
           "cost_range": "$55-$115+ (surge)",
           "wait_est": "15-35m at Pier 91",
           "best_for": "Groups of 3-4 heading straight to SEA or hotels"
@@ -1008,7 +1091,32 @@
           "q": "Is Pier 91 walkable to downtown Seattle or Link Light Rail?",
           "a": "No—Pier 91 sits 3 miles northwest across the Magnolia Bridge. Only Pier 66 (Bell Street) is walkable to downtown Seattle, Pike Place Market, and Westlake Link Station."
         }
-      ]
+      ],
+      "what_changed_2027": "Heading into the 2027 Alaska season (April–October): Seattle remains America's #1 port for normalized seasonal terminal pressure (146.2k movements per terminal per operating month across Pier 91 & Pier 66). Port of Seattle's FREE Port Valet remains the best bag-check perk in the US for participating domestic SEA flights (>=11:00 AM).",
+      "source_check": [
+        {
+          "item": "FREE Port Valet Airline & Flight Cutoffs",
+          "app_web": "General program listed pre-cruise",
+          "port_auth": "Port of Seattle funds handling fee (Tier A)",
+          "onboard_rider": "Exact flight cutoff (>=11:00 AM) confirmed on cabin form",
+          "status": "official"
+        },
+        {
+          "item": "Pier 91 vs. Pier 66 Assignment",
+          "app_web": "Shown on cruise e-ticket",
+          "port_auth": "Port of Seattle 2027 Cruise Schedule (Tier A)",
+          "onboard_rider": "Pier 91 = 3 mi north (not walkable); Pier 66 = waterfront",
+          "status": "official"
+        },
+        {
+          "item": "Pier 91 Rideshare Lot Walk & Surge",
+          "app_web": "Not detailed in cruise apps",
+          "port_auth": "Designated rideshare lot + free mobility carts",
+          "onboard_rider": "5–8 min uncovered walk; 15–35m wait 8:30–10 AM",
+          "status": "rider"
+        }
+      ],
+      "one_way_note": ""
     },
     {
       "slug": "port-of-galveston",
@@ -1025,9 +1133,9 @@
       "verified_date": "2026-12-16",
       "official_source_name": "Port of Galveston Official Cruise Parking",
       "official_source_url": "https://www.portofgalveston.com/91/Cruise-Parking-General-Information",
-      "seo_title": "Galveston Cruise Port Exit Guide (2026): HOU/IAH & Fog Risks",
-      "h1": "Port of Galveston Disembarkation, HOU/IAH Shuttles & Parking Audit",
-      "meta_description": "Galveston cruise exit audit: HOU (45-60m) vs IAH (70-95m) transfer costs, Terminals 10/25/28 parking, Nov-Mar sea fog risks & TABC exit checks.",
+      "seo_title": "Galveston Cruise Port Guide (2027): HOU/IAH, Fog & Parking",
+      "h1": "Port of Galveston Parking, HOU/IAH Shuttles & Fog Guide (2027)",
+      "meta_description": "2027 Galveston cruise audit (checked Dec 16, 2026): HOU (43 mi) vs IAH (70 mi) transfers, 4-terminal parking lots, winter fog buffers & TABC exit checks.",
       "quick_answer": "Galveston sits 43 miles from Houston Hobby (HOU, 45-60 min) and 70 miles from Bush Intercontinental (IAH, 70-95 min) across a single causeway (I-45). Between November and March, Gulf sea fog occasionally delays ship docking by 2-6 hours—book afternoon flights, choose HOU over IAH whenever possible, and note Galveston has NO official Luggage Valet.",
       "quick_check": {
         "same_day_flight": "Keep HOU flights >=12:00 PM and IAH flights >=1:30 PM (add wider buffers Nov-Mar for Galveston Bay fog delays and ongoing I-45 Gulf Freeway roadwork).",
@@ -1065,7 +1173,7 @@
         {
           "option": "Shared Shuttle (HOU / IAH)",
           "tier": "C",
-          "tier_label": "Tier C Operator Ref",
+          "tier_label": "Model Estimate",
           "cost_range": "$30-$55/person",
           "wait_est": "15-35m scheduled",
           "best_for": "1-2 flyers avoiding 70-mi IAH rideshare cancels"
@@ -1073,7 +1181,7 @@
         {
           "option": "UberX / UberXL / Lyft",
           "tier": "C",
-          "tier_label": "Tier C Dynamic Est.",
+          "tier_label": "Model Estimate",
           "cost_range": "$65-$115 (HOU) / $110-$170 (IAH)",
           "wait_est": "12-30m curb wait",
           "best_for": "Groups of 3-4 flying from closer HOU Hobby"
@@ -1173,7 +1281,32 @@
           "q": "Why should winter Galveston cruisers avoid morning return flights?",
           "a": "Between November and March, dense Gulf sea fog occasionally closes the Galveston ship channel for several hours, pushing disembarkation into late morning or afternoon."
         }
-      ]
+      ],
+      "what_changed_2027": "Heading into 2027: Now operating 4 cruise terminals after its late-2025 expansion, Galveston averages the heaviest single-ship turnaround wave in our 6-port benchmark (8,561 movements/call). Pre-book parking online ahead of Texas weekend peaks and maintain wide afternoon flight buffers during November–March Gulf sea fog season.",
+      "source_check": [
+        {
+          "item": "Terminal 10 vs. 25/28/16 Assignment",
+          "app_web": "Confirmed on final cruise boarding pass",
+          "port_auth": "Port of Galveston cruise calendar (Tier A)",
+          "onboard_rider": "T10 sits 1.3 mi east of T25/28 along Harborside Dr",
+          "status": "official"
+        },
+        {
+          "item": "Winter Sea Fog Docking Delays (Nov–Mar)",
+          "app_web": "Push alerts sent day-of only",
+          "port_auth": "USCG channel closures dictate docking (T-3)",
+          "onboard_rider": "2–6 hour delays happen; avoid pre-noon HOU / pre-1:30 PM IAH flights",
+          "status": "rider"
+        },
+        {
+          "item": "TABC Liquor/Tobacco Tax Check",
+          "app_web": "Rarely highlighted pre-cruise",
+          "port_auth": "Texas Alcoholic Beverage Commission at CBP exit",
+          "onboard_rider": "Enforced directly outside customs doors",
+          "status": "official"
+        }
+      ],
+      "one_way_note": ""
     },
     {
       "slug": "long-beach-los-angeles",
@@ -1190,9 +1323,9 @@
       "verified_date": "2026-12-16",
       "official_source_name": "Port of Los Angeles World Cruise Center",
       "official_source_url": "https://www.portoflosangeles.org/recreation/cruise-center",
-      "seo_title": "Long Beach vs LA Cruise Port (2026): Terminals, LAX & Parking",
-      "h1": "Long Beach & Port of LA (San Pedro) Disembarkation & LAX Audit",
-      "meta_description": "Avoid mixing up Long Beach (Carnival ONLY) and San Pedro World Cruise Center (all other lines): LAX vs LGB timing, ~$22-$23 parking & no-Waymo notice.",
+      "seo_title": "Long Beach vs LA Cruise Port (2027): Terminals, LAX & Parking",
+      "h1": "Long Beach & Port of LA (San Pedro) Disembarkation Guide (2027)",
+      "meta_description": "2027 SoCal cruise port audit (checked Dec 16, 2026): Long Beach (Carnival only) vs San Pedro (all other lines), LAX vs LGB buffers, ~$22-$23 parking & one-way rules.",
       "quick_answer": "Southern California's #1 port-day mistake is driving to the wrong terminal across the harbor: Long Beach Cruise Terminal (beside the Queen Mary) serves Carnival Cruise Line EXCLUSIVELY, while Port of Los Angeles World Cruise Center in San Pedro (Berths 91-93, 6 miles west) serves Princess, NCL, Royal Caribbean, Viking, and Holland America. Neither port has Luggage Valet.",
       "quick_check": {
         "same_day_flight": "Long Beach Airport (LGB) is 20-30 min (11:00 AM+ workable). LAX is 35-65 min via I-110/I-405 + congested horseshoe loop: keep LAX flights >=12:30 PM.",
@@ -1230,7 +1363,7 @@
         {
           "option": "UberX / UberXL / Lyft",
           "tier": "C",
-          "tier_label": "Tier C Dynamic Est.",
+          "tier_label": "Model Estimate",
           "cost_range": "$30-$48 (LGB) / $48-$90+ (LAX)",
           "wait_est": "10-25m curb wait",
           "best_for": "Direct door-to-door rides to LGB, LAX, or Anaheim"
@@ -1246,7 +1379,7 @@
         {
           "option": "Cruise Line LAX Coach",
           "tier": "C",
-          "tier_label": "Tier C Est.",
+          "tier_label": "Model Estimate",
           "cost_range": "$30-$45/person",
           "wait_est": "20-40m coach fill",
           "best_for": "Solo travelers going straight to LAX terminals"
@@ -1343,15 +1476,40 @@
         "label": "Los Angeles Robotaxi Audit: Why Waymo Does Not Serve LAX, San Pedro, or Long Beach",
         "url": "https://robotaxi.webmaster-kazu.com/coverage/los-angeles-airport-lax/",
         "note": "Check our sister LA audit for current CPUC/LAWA LAX boundaries, FlyAway bus transfers, and where Waymo's Westside geofence actually starts."
-      }
+      },
+      "what_changed_2027": "Heading into 2027: Los Angeles handles 57 scheduled 2027 repositioning sailings (3rd highest in the US). The #1 error remains confusing Long Beach Cruise Terminal (Carnival ONLY) with Port of Los Angeles World Cruise Center in San Pedro (all other lines, 6 miles west). Waymo still does not serve LAX, San Pedro, or Long Beach.",
+      "source_check": [
+        {
+          "item": "Long Beach (Carnival) vs. San Pedro (Other Lines)",
+          "app_web": "Generic 'Los Angeles' label causes GPS mistakes",
+          "port_auth": "Separate harbor authorities 6 mi apart (Tier A)",
+          "onboard_rider": "Wrong port adds 15–25 min across harbor bridges",
+          "status": "official"
+        },
+        {
+          "item": "Waymo Autonomous Coverage at LAX / Ports",
+          "app_web": "Check Waymo app geofence live",
+          "port_auth": "CPUC/LAWA authorization required for LAX (Tier A)",
+          "onboard_rider": "Not served at LAX, Long Beach, or San Pedro",
+          "status": "official"
+        },
+        {
+          "item": "LAX Morning Drive & Horseshoe Delay",
+          "app_web": "Static maps show 30–35 min",
+          "port_auth": "LAWA Automated People Mover / loop detours",
+          "onboard_rider": "Real morning transit runs 40–65 min; keep LAX >=12:30 PM",
+          "status": "rider"
+        }
+      ],
+      "one_way_note": "2027 Repositioning Hub (57 scheduled one-way sailings, incl. Pacific Coastal & Tokyo-LA): One-way voyages strictly require a valid passport. Confirm whether your ship arrives at Long Beach Dome (Carnival) or San Pedro Berths 91–93 before booking LAX or LGB airport transfers."
     }
   ],
   "luggage_valet_guide": {
-    "page_title": "US Cruise Port Luggage Valet Audit (2026): Official vs Reported",
-    "h1": "US Cruise Port Luggage Valet Audit: Official Rules vs. Contradictory Reports",
+    "page_title": "Which Cruise Ports Offer Luggage Valet in 2027? Official vs Reported",
+    "h1": "Which US Cruise Ports Offer Luggage Valet in 2027? Official vs. Reported Rules",
     "meta_description": "Only 2 of the top 6 US cruise ports confirm Luggage Valet: Seattle (FREE Port Valet, 11 AM+) and Port Everglades (paid ~$29/pp, 11:20 AM+). Plus contradiction warnings.",
-    "quick_answer": "Among America's six busiest cruise homeports audited on December 16, 2026, only TWO confirm ship-to-airport Luggage Valet: Seattle (FREE Port Valet funded by the Port of Seattle for participating 11:00 AM+ SEA flights) and Port Everglades / Fort Lauderdale (paid vendor ~$29/pp for participating 11:20 AM+ flights; suite waivers reported). Elsewhere—including Cape Liberty—phone-agent answers and official FAQs frequently contradict each other (Guardrail G3).",
-    "contradiction_note": "Guardrail G3 Warning (Official FAQ vs. Phone Agent Contradictions): Cruisers regularly report phone agents quoting '$29 Luggage Valet' at ports whose official FAQs exclude it (for example, Cape Liberty / NY Metro port authority restrictions). Never plan an early tour or flight assuming Luggage Valet exists until onboard Guest Services confirms your specific sailing and airline.",
+    "quick_answer": "Among America's six busiest cruise homeports audited on December 16, 2026, only TWO confirm ship-to-airport Luggage Valet: Seattle (FREE Port Valet funded by the Port of Seattle for participating 11:00 AM+ SEA flights) and Port Everglades / Fort Lauderdale (paid vendor ~$29/pp for participating 11:20 AM+ flights; suite waivers reported). Elsewhere—including Cape Liberty—phone-agent answers and official FAQs frequently contradict each other.",
+    "contradiction_note": "Official FAQ vs. Phone Agent Contradictions: Cruisers regularly report call-center agents quoting '$29 Luggage Valet' at ports whose official FAQs exclude it (for example, Cape Liberty / NY Metro port authority restrictions). Never plan an early tour or flight assuming Luggage Valet exists until onboard Guest Services confirms your specific sailing and airline.",
     "comparison_rows": [
       {
         "port": "Seattle (Pier 91 & 66)",
@@ -1417,7 +1575,21 @@
     "page_title": "Open Curb & Disembarkation Data Export (CDS 1.1 CSV / JSON)",
     "h1": "Open Cruise Curb & Transfer Data Export (CDS 1.1 Format)",
     "meta_description": "Download free Curb Data Specification (CDS 1.1)-aligned CSV & JSON datasets of audited US cruise port terminals, 8-day parking math, Luggage Valet flags & walk notes.",
-    "quick_answer": "Port Exit Atlas publishes audited cruise-terminal curb coordinates, airport transfer distances, daily parking tariffs, Luggage Valet status, and verification dates as free open CSV and JSON exports structured to align with the Open Mobility Foundation's Curb Data Specification (CDS 1.1)."
+    "quick_answer": "Port Exit Atlas publishes audited cruise-terminal curb coordinates, airport transfer distances, daily parking tariffs, Luggage Valet status, and verification dates as free open CSV and JSON exports structured to align with the Open Mobility Foundation's Curb Data Specification (CDS 1.1).",
+    "use_cases": [
+      {
+        "role": "Shuttle & Transfer Operators",
+        "use": "Benchmark terminal-to-airport distances, 8-day official garage price ceilings, and seasonal peak load (e.g., Seattle 146.2k/terminal/mo) to size fleet staffing."
+      },
+      {
+        "role": "Travel Advisors & Host Agencies",
+        "use": "Import audited parking tariffs, N+1 day billing math, and Luggage Valet flags into internal CRM pre-cruise checklists (or license our $49–$99 client-ready handouts)."
+      },
+      {
+        "role": "Mobility & Port Researchers",
+        "use": "Map audited cruise curb coordinates directly into Open Mobility Foundation CDS 1.1 Curb Objects schemas alongside our CC-BY 4.0 benchmark & conflict CSVs."
+      }
+    ]
   },
   "about": {
     "page_title": "About & Editorial Independence | Port Exit Atlas",
@@ -1605,6 +1777,229 @@
       {
         "q": "Can journalists, cruise bloggers, or researchers republish these charts?",
         "a": "Yes. All three charts and the cleaned benchmark CSV are free to embed, quote, or republish with a visible attribution link to https://cruise.webmaster-kazu.com/research/us-cruise-port-benchmark-2026/."
+      }
+    ]
+  },
+  "global_seo_guardrails": [
+    "H1 (One Port = One URL): Never create duplicate year-specific URLs (e.g., /ports/port-canaveral-2027/) or split Homeport/Port-of-Call/One-Way into competing URLs. Keep one canonical URL per port and update the season year inside the title and H1.",
+    "H2 (Neutral Source Comparison): Never publicly attack third-party schedules as 'wrong'; display values neutrally by source type (Cruise App, Website, Onboard Sign, Port Authority, Aggregators, Cruiser Reports) and always name the onboard daily program and gangway sign as final authority.",
+    "H3 (No Fake Certainty on Dynamic Info): Information decided the night before (berth/SeaWalk) or day of (last tender, wave cancellations) is explicitly tagged 'Confirmed onboard only'—never promoted to Tier A."
+  ],
+  "tariff_change_log": [
+    {
+      "effective_date": "2026-10-01",
+      "port": "PortMiami, FL",
+      "slug": "portmiami",
+      "change": "County garages increased from $25/day to $28/day; Garage AA & Terminal B at $35/day (7-night/8-day now $224–$280; debit cards not accepted; lost ticket up to $275).",
+      "tier": "B",
+      "tier_label": "Official + Rider-Reported"
+    },
+    {
+      "effective_date": "2025-10-01",
+      "port": "Port Canaveral, FL",
+      "slug": "port-canaveral",
+      "change": "Official terminal garages rose from $17/day to $20/day + tax, billed arrival + departure day (7-night/8-day = $160 + tax; card-only, no reservations, gates open 10:00 AM).",
+      "tier": "A",
+      "tier_label": "Tier A Official"
+    },
+    {
+      "effective_date": "Late 2026 (Watch)",
+      "port": "Port Canaveral, FL (CT6 East Garage)",
+      "slug": "port-canaveral",
+      "change": "Reported ~3,732-space CT6 East parking garage expansion targeted for late 2026; public opening date and final rate confirmation remain Tier D: Unverified until Port Canaveral posts live status.",
+      "tier": "D",
+      "tier_label": "Tier D: Unverified"
+    },
+    {
+      "effective_date": "2025-11",
+      "port": "Port of Galveston, TX",
+      "slug": "port-of-galveston",
+      "change": "Expanded to 4 active cruise terminals (supporting 416 ship calls and 226,533 parked vehicles in CY2025); official pre-paid lots span $15–$24/day.",
+      "tier": "A",
+      "tier_label": "Tier A Official"
+    },
+    {
+      "effective_date": "2026–2027 Season",
+      "port": "Seattle (Pier 91 & Pier 66), WA",
+      "slug": "seattle-pier-91",
+      "change": "Seasonal pre-booked rates ~$30–$38/day across Pier 91 surface lot and Bell St Garage; FREE Port Valet continues for participating domestic SEA flights (>=11:00 AM).",
+      "tier": "A",
+      "tier_label": "Tier A Official"
+    },
+    {
+      "effective_date": "2026 Audited",
+      "port": "Port Everglades & Port of LA / Long Beach",
+      "slug": "port-everglades",
+      "change": "Port Everglades Midport/Northport ~$20/day (paid Luggage Valet ~$29/pp >=11:20 AM); Port of LA San Pedro ~$22/day and Long Beach Dome ~$23/day.",
+      "tier": "A",
+      "tier_label": "Tier A Official Ref"
+    }
+  ],
+  "changes_2027_hub": {
+    "page_title": "2027 Cruise Port Rule & Terminal Changes Tracker (Checked Dec 2026)",
+    "h1": "What Changes at Major Cruise Ports for 2027? (Dated Audit Tracker)",
+    "meta_description": "2027 Wave Season cruise port changes audited Dec 16, 2026: Santorini 70/30 & steps conflict, Geiranger SeaWalk & zero-emission rules, Japan 2027 & Naha terminal, Toronto & US garages.",
+    "quick_answer": "Wave Season 2027 sales opened in December 2026, while most static port guides remain frozen on 2026 rules. This tracker consolidates confirmed 2027 terminal openings, emission caps, tariff hikes, and unresolved source contradictions—separating Official (Tier A), Rider-Reported (Tier B), and Unverified (Tier D) items without duplicating port URLs.",
+    "us_2027_changes": [
+      {
+        "port": "Port Canaveral, FL",
+        "slug": "port-canaveral",
+        "status": "unverified",
+        "summary": "$20/day + tax (8-day = $160+) card-only garages remain in effect; reported ~3,732-space CT6 East garage expansion is tracked as Tier D: Unverified until Port Canaveral confirms public opening."
+      },
+      {
+        "port": "PortMiami, FL",
+        "slug": "portmiami",
+        "status": "rider",
+        "summary": "Oct 1, 2026 garage hike ($28/day county, $35/day Garage AA/B, no debit cards, up to $275 lost ticket) applies across all 2027 sailings, plus 70 scheduled 2027 one-way repositioning voyages."
+      },
+      {
+        "port": "Seattle (Pier 91 & 66), WA",
+        "slug": "seattle-pier-91",
+        "status": "official",
+        "summary": "2027 Alaska season (Apr–Oct) retains FREE Port Valet for eligible SEA flights (>=11:00 AM) while maintaining the highest normalized seasonal terminal load in our 6-port benchmark (146.2k/terminal/mo)."
+      }
+    ],
+    "global_2027_watch": [
+      {
+        "port": "Santorini (Thira), Greece",
+        "region": "Mediterranean (May–Sep)",
+        "mode": "Tender Call (T)",
+        "what_changed": "8,000 daily passenger cap + 70/30 Fira Old Port vs. Athinios split introduced June 2026; 588-step Karavolades path closed by landslide July 28, 2026, pushing cable car (€10 one-way / ~€66 priority lane, 600 pax/hr) waits to 60–90+ min (worst 9:30 AM–12:00 PM).",
+        "conflict_or_gap": "Tier D Contradiction: One Oct 2026 guide reports steps reopened Aug 3, 2026, while a Sep 2026 local operator report states reopening remained unconfirmed and the 30% Athinios cap was paused. Last tender reported at both 60 min and 90 min prior—verify on gangway sign.",
+        "tier": "D",
+        "checked": "2026-12-16"
+      },
+      {
+        "port": "Geiranger, Norway",
+        "region": "Northern Europe (May–Sep)",
+        "mode": "SeaWalk Floating Pier (S) or Tender (T)",
+        "what_changed": "Norwegian world-heritage fjord zero-emission rules phase in starting 2026 for vessels under 10,000 GT (2032 for larger cruise ships). Only ONE ship at a time receives the SeaWalk floating pier; all other ships tender (20–30 min round-trip), and tender runs pause 30–45 min while SeaWalk docks/undocks.",
+        "conflict_or_gap": "Tier D Dynamic (T-2): Exact SeaWalk vs. tender berth assignment is finalized shortly before arrival—confirm on onboard daily program rather than early aggregator guesses.",
+        "tier": "D",
+        "checked": "2026-12-16"
+      },
+      {
+        "port": "Yokohama & Naha, Japan",
+        "region": "Asia-Pacific (Mar–Dec)",
+        "mode": "Homeport (H) / Docked Call (D)",
+        "what_changed": "2027 marks Princess's largest Japan season (78 sailings across 35 destinations) plus 21+ Tokyo/Yokohama repositioning ends. Naha's new cruise terminal is scheduled to open in November 2027. Yokohama splits ships across Osanbashi (~72%), Shinko (~24%), and remote Daikoku (~4%)—berth name matters far more than city name.",
+        "conflict_or_gap": "Tier B/D Dynamic (T-2): Exact Yokohama pier and whether port shuttles are free vs. paid vary by cruise line and sailing—verify on final e-ticket and onboard daily sheet.",
+        "tier": "B",
+        "checked": "2026-12-16"
+      },
+      {
+        "port": "Toronto, Canada",
+        "region": "Great Lakes / North America (May–Oct)",
+        "mode": "Docked Call (D) / Turnaround (H)",
+        "what_changed": "Port of Toronto has booked 47 cruise calls for the 2027 season opening May 1, 2027. Local TTC Route 202 Cherry Beach bus operates seasonally only—verify transit vs. taxi availability on early-May and late-October calls.",
+        "conflict_or_gap": "Tier A/B Schedule: Early-season transit schedules confirm closer to May 2027.",
+        "tier": "A",
+        "checked": "2026-12-16"
+      },
+      {
+        "port": "Grand Cayman (George Town)",
+        "region": "Caribbean (Year-Round)",
+        "mode": "Tender Call (T)",
+        "what_changed": "Following the April 30, 2025 referendum rejecting cruise piers (64% opposed), Grand Cayman remains 100% tender-only into 2027 across 3 downtown tender terminals (plus Spotts Bay during rough western swells).",
+        "conflict_or_gap": "Tier A Confirmed Tender + T-3 Weather Shift: Multi-ship days (up to 20,000+ passengers) create 45+ min tender queues; Spotts Bay switch is decided morning-of by captains.",
+        "tier": "A",
+        "checked": "2026-12-16"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Why don't you create separate '/2027/' URLs for every single port?",
+        "a": "Creating separate year URLs (like /ports/port-canaveral-2027/) causes pages to compete against themselves every season. We enforce a strict One Port = One URL architecture, keeping each port's permanent URL while updating 2027 rule changes and audit dates inside the page."
+      },
+      {
+        "q": "When are SeaWalk, berth number, and last-tender times actually finalized?",
+        "a": "Berth and SeaWalk assignments (T-2) are typically finalized the evening before arrival, while last-tender times and weather diversions like Spotts Bay (T-3) are decided the morning of arrival. Always treat the ship's gangway sign and onboard daily program as final authority."
+      }
+    ]
+  },
+  "conflicts_ledger": {
+    "page_title": "Cruise Port Source Conflict Ledger (2027): App vs Web vs Port",
+    "h1": "Cruise Port Source Conflict Ledger: When App, Website & Port Schedules Disagree",
+    "meta_description": "Neutral comparison of real cruise port schedule conflicts (La Spezia, San Juan, Quebec, Santorini, Luggage Valet & date drift) plus which source wins onboard.",
+    "quick_answer": "Most cruise port confusion happens because six different sources publish conflicting details—the cruise line app (O1), website (O2), onboard daily program (O3), port authority schedule (O4), third-party schedule aggregators (O5), and cruiser forum reports (O6). Instead of guessing one 'right' answer, this ledger lists each source neutrally and documents the binding tie-breaker: the onboard daily program and gangway sign.",
+    "neutrality_rule": "Neutrality Standard: We do not declare third-party schedules 'wrong' or rank aggregator sites. When sources disagree, we display each source's stated value side-by-side as Tier D (Unresolved Conflict) until verified by the ship's final e-ticket or onboard gangway sign.",
+    "rows": [
+      {
+        "port": "La Spezia, Italy",
+        "conflict_type": "Departure Time & Tender vs. Dock Flag",
+        "o1_app": "18:00 departure",
+        "o2_web": "16:30 departure ('Explore' tab also listed 'Tendered')",
+        "o4_port_o5_agg": "Port schedule vs. scraped listings diverged",
+        "o6_rider": "Cruisers noted ship class cannot tender there; 3 conflicting times in 1 sailing",
+        "final_authority": "Final e-ticket pre-cruise; gangway sign & daily program onboard (Tier D until confirmed)",
+        "checked": "2026-12-16"
+      },
+      {
+        "port": "San Juan, Puerto Rico",
+        "conflict_type": "Pier Assignment (Old San Juan Pier 3E vs. Pan American) & GPS Address",
+        "o1_app": "Often omits exact pier until close to sailing",
+        "o2_web": "Published street address routed Google Maps to wrong pier (extra taxi fare)",
+        "o4_port_o5_agg": "Port-of-call ships typically use Old San Juan Pier 3E; turnaround uses Pan American (construction shifts occur)",
+        "o6_rider": "Forum answers repeatedly contradicted each other across Reddit & cruise boards",
+        "final_authority": "Confirm Pier 3E vs. Pan American on final boarding pass & verify map pin visually",
+        "checked": "2026-12-16"
+      },
+      {
+        "port": "Quebec City, Canada",
+        "conflict_type": "Dual Berth Listing (Pier 22 vs. Pier 93)",
+        "o1_app": "Listed one pier on pre-cruise docs",
+        "o2_web": "Cruise line guidance conflicted with port listing",
+        "o4_port_o5_agg": "Port authority schedule simultaneously listed Pier 22 and Pier 93 for the same vessel",
+        "o6_rider": "Passengers cross-checked satellite imagery to locate pier gate",
+        "final_authority": "Confirm terminal gate on final e-ticket & Port of Quebec day-of schedule",
+        "checked": "2026-12-16"
+      },
+      {
+        "port": "Santorini (Thira), Greece",
+        "conflict_type": "588-Step Path Reopening, 30% Athinios Cap & Last Tender Buffer",
+        "o1_app": "Lists general port hours; ship excursions get priority tender",
+        "o2_web": "General tender advisory (no live cable-car wait)",
+        "o4_port_o5_agg": "June 2026 70/30 Fira/Athinios cap & 8,000-pax daily limit",
+        "o6_rider": "Conflicting reports on Aug 3 step reopening, suspension of 30% cap, and 60m vs. 90m last tender",
+        "final_authority": "Onboard daily program & morning tender desk announcement (T-3)",
+        "checked": "2026-12-16"
+      },
+      {
+        "port": "Cape Liberty (NJ) & Non-Valet US Ports",
+        "conflict_type": "Luggage Valet Eligibility (Phone Agent vs. Official FAQ)",
+        "o1_app": "No pre-cruise enrollment button",
+        "o2_web": "Official FAQ lists Seattle / Port Everglades only",
+        "o4_port_o5_agg": "Local port authority security restrictions apply",
+        "o6_rider": "Call-center agents quoted '$29 Luggage Valet' despite regulars confirming unavailability",
+        "final_authority": "Mid-cruise Guest Services enrollment form onboard (never rely on call-center quotes)",
+        "checked": "2026-12-16"
+      },
+      {
+        "port": "Multi-Port Date Drift (Aggregator vs. Line)",
+        "conflict_type": "Port Arrival Date Off by 1 Day (e.g. Feb 22 vs. Feb 23)",
+        "o1_app": "Feb 22 (cruise line live itinerary)",
+        "o2_web": "Feb 22 (matches cruise line e-ticket)",
+        "o4_port_o5_agg": "Port authority & one aggregator showed Feb 23; other aggregators showed Feb 22",
+        "o6_rider": "Scraped schedules lag behind mid-season itinerary swaps",
+        "final_authority": "Cruise line e-ticket issued weeks prior; onboard daily sheet overrides all external sites",
+        "checked": "2026-12-16"
+      }
+    ],
+    "tie_breaker_order": [
+      "1. Onboard Gangway Sign & Daily Program (O3) — Absolute final authority for all-aboard, last tender, and ship time vs. local time.",
+      "2. Final Cruise E-Ticket / Boarding Pass (O1/O2, issued 2–4 weeks prior) — Overrides early booking confirmation emails and third-party calendars.",
+      "3. Official Port Authority Berth Schedule (O4) — Best external check for terminal/pier numbers (e.g., CT1 vs. CT8, Pier 3E vs. Pan American).",
+      "4. Schedule Aggregators (O5) & Forum Posts (O6) — Useful for estimating multi-ship crowd size and spotting conflicts, never binding for arrival dates or flight cutoffs."
+    ],
+    "faqs": [
+      {
+        "q": "My cruise app, website, and a port-schedule site show three different departure times. Which one is binding?",
+        "a": "Before sailing, rely on the final e-ticket issued 2–4 weeks before embarkation rather than third-party scraped calendars. Once onboard, the ship's daily printed/app program and the physical sign at the gangway are always the sole binding authority."
+      },
+      {
+        "q": "Why do schedule aggregator sites sometimes show the wrong cruise port date?",
+        "a": "Third-party aggregators pull early port-authority berth reservations that may not refresh immediately when a cruise line swaps port days or adjusts an itinerary months later."
       }
     ]
   }
