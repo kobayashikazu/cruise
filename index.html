@@ -342,7 +342,12 @@ footer a{color:var(--accent);text-decoration:none}
   "use strict";
 
   var AUDITED_DATE = "2026-12-16";
-  var PAYHIP_URL = "https://payhip.com/cruisewin";
+  var PAYHIP_URLS = {
+    portCanaveral: "https://payhip.com/b/dHWSc",
+    sixPortBundle: "https://payhip.com/b/MS0oX",
+    accessibleWav: "https://payhip.com/b/z1HdM",
+    travelAdvisor: "https://payhip.com/b/3sQ5q"
+  };
   var LOCAL_RIDER_KEY = "port_exit_v2_rider";
   var LOCAL_FAC_KEY = "port_exit_v2_facility";
 
@@ -779,14 +784,19 @@ footer a{color:var(--accent);text-decoration:none}
     }).join("");
 
     // Render Strictly Separated T0 Payhip Direct PDF Dossier Box (BELOW objective cards per Firewall F2)
+    var isCanaveral = state.port === "port-canaveral";
+    var primaryPayhip = isCanaveral ? PAYHIP_URLS.portCanaveral : PAYHIP_URLS.sixPortBundle;
+    var primaryBadge = isCanaveral ? "$9 · Single-Port PDF" : "$19 · 6-Port Bundle PDF";
+    var primaryBtn = isCanaveral ? "Buy $9 PDF &nearr;" : "Buy $19 Bundle &nearr;";
+
     document.getElementById("dossierBox").innerHTML =
       '<div><span class="badge tier-c">Editorial Firewall F2 · Direct Reader-Funded PDFs (Zero Sponsored Rankings)</span></div>' +
       '<h3 style="margin:5px 0 3px">Printable Port Exit Dossiers — Not a Planner. A Dated, Sourced Port Audit.</h3>' +
       '<p style="margin:0;font-size:12.5px;color:#92400e">Every audit table on this site is free. If you want an offline 1-page terminal checklist, exact 8-day garage rules &amp; same-day flight back-calculation for your carry-on or clients, grab our Payhip PDFs:</p>' +
       '<div class="dossier-strip">' +
-        '<div class="dossier-mini"><span class="badge tier-a">$9 · Instant PDF</span><div style="font-weight:700">' + escHtml(p.dossierTitle) + '</div><div style="color:var(--muted);margin-top:2px">7 concise chapters + 1-page printable carry-on checklist.</div><a href="' + PAYHIP_URL + '" target="_blank" rel="noopener noreferrer">Get on Payhip &nearr;</a> <a href="' + p.dossierPreview + '" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Preview</a></div>' +
-        '<div class="dossier-mini"><span class="badge tier-b">$12 · P4 Neutral</span><div style="font-weight:700">Accessible Port &amp; WAV Transfer Worksheet</div><div style="color:var(--muted);margin-top:2px">60-day mobility prep + strict disability parking waiver rules (no provider rankings).</div><a href="/accessibility/" style="background:#0b5d7a">Read Free Audit &rarr;</a></div>' +
-        '<div class="dossier-mini"><span class="badge tier-c">$49-$99 · P5 B2B</span><div style="font-weight:700">Travel Advisor 6-Port Client Handout License</div><div style="color:var(--muted);margin-top:2px">Licensed 1-page Embarkation &amp; Same-Day Flight sheets for booked cruise clients.</div><a href="/for-travel-agents/" style="background:#0b5d7a">Advisor Details &rarr;</a></div>' +
+        '<div class="dossier-mini"><span class="badge tier-a">' + primaryBadge + '</span><div style="font-weight:700">' + escHtml(p.dossierTitle) + '</div><div style="color:var(--muted);margin-top:2px">7 concise chapters + 1-page printable carry-on checklist.</div><a href="' + primaryPayhip + '" target="_blank" rel="noopener noreferrer">' + primaryBtn + '</a> <a href="' + p.dossierPreview + '" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Preview</a></div>' +
+        '<div class="dossier-mini"><span class="badge tier-b">$12 · P4 Neutral</span><div style="font-weight:700">Accessible Port &amp; WAV Transfer Worksheet</div><div style="color:var(--muted);margin-top:2px">60-day mobility prep + strict disability parking waiver rules (no provider rankings).</div><a href="' + PAYHIP_URLS.accessibleWav + '" target="_blank" rel="noopener noreferrer">Buy $12 PDF &nearr;</a> <a href="/accessibility/" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Free Audit</a></div>' +
+        '<div class="dossier-mini"><span class="badge tier-c">$49 · P5 B2B License</span><div style="font-weight:700">Travel Advisor 6-Port Client Handout License</div><div style="color:var(--muted);margin-top:2px">Licensed 1-page Embarkation &amp; Same-Day Flight sheets for booked cruise clients.</div><a href="' + PAYHIP_URLS.travelAdvisor + '" target="_blank" rel="noopener noreferrer">Buy $49 License &nearr;</a> <a href="/for-travel-agents/" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Details</a></div>' +
       '</div>';
 
     renderFacilitySummary();

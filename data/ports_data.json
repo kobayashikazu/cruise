@@ -8,9 +8,15 @@
     "review_cycle_days": 30,
     "sister_site_name": "Self-Driving Cars Near Me",
     "sister_site_url": "https://robotaxi.webmaster-kazu.com/",
-    "payhip_store_url": "https://payhip.com/cruisewin",
+    "payhip_store_url": "https://payhip.com/b/MS0oX",
     "methodology_note": "Independent US cruise port logistics audit separating official port authority rules (Tier A), cruiser-reported timestamps (Tier B: P50/P90 once n>=5), independent cost ranges (Tier C), and unverified gaps (Tier D). Funded directly by reader PDF dossiers—zero sponsored rankings.",
-    "commercial_disclosure": "Transparency Note: Port Exit Atlas is reader-funded via optional printable Port Exit Dossiers sold directly on Payhip (no affiliate links inside comparison tables). Per our Editorial Firewall (F1-F4) and Community Guardrails (G1-G5), commercial products never alter Tier A/B/C/D audit labels or accessibility neutrality."
+    "commercial_disclosure": "Transparency Note: Port Exit Atlas is reader-funded via optional printable Port Exit Dossiers sold directly on Payhip (no affiliate links inside comparison tables). Per our Editorial Firewall (F1-F4) and Community Guardrails (G1-G5), commercial products never alter Tier A/B/C/D audit labels or accessibility neutrality.",
+    "payhip_urls": {
+      "port-canaveral-dossier": "https://payhip.com/b/dHWSc",
+      "us-6port-bundle": "https://payhip.com/b/MS0oX",
+      "accessible-wav-worksheet": "https://payhip.com/b/z1HdM",
+      "travel-agent-license": "https://payhip.com/b/3sQ5q"
+    }
   },
   "editorial_firewall": [
     "F1: Tier A (Official Confirmed) rules and tariffs are never altered by commercial products, sponsors, or operators.",
@@ -48,7 +54,7 @@
           "7. Audit Date (2026-12-16), Primary Source URLs, Change Log & Unverified Gap List"
         ],
         "cta_label": "Get Single-Port PDF on Payhip ($9)",
-        "payhip_url": "https://payhip.com/portexitatlas",
+        "payhip_url": "https://payhip.com/b/dHWSc",
         "preview_url": "/dossiers/port-canaveral-dossier-2026-12.html"
       },
       {
@@ -65,7 +71,7 @@
           "Group Cost-Split & Post-Cruise Dispute Settlement Worksheet (P2 x F4)"
         ],
         "cta_label": "Get 6-Port Bundle on Payhip ($19)",
-        "payhip_url": "https://payhip.com/portexitatlas",
+        "payhip_url": "https://payhip.com/b/MS0oX",
         "preview_url": "/dossiers/portmiami-dossier-2026-12.html"
       },
       {
@@ -82,7 +88,7 @@
           "Curb-to-Cabin Porter & Terminal Assistance Checklist (explicitly flags unverified WAV price ranges)"
         ],
         "cta_label": "Get Accessibility Worksheet on Payhip ($12)",
-        "payhip_url": "https://payhip.com/portexitatlas",
+        "payhip_url": "https://payhip.com/b/z1HdM",
         "preview_url": "/accessibility/"
       },
       {
@@ -99,7 +105,7 @@
           "Quarterly tariff & port-rule audit update notifications (6 US homeports)"
         ],
         "cta_label": "License for Your Agency on Payhip ($49+)",
-        "payhip_url": "https://payhip.com/portexitatlas",
+        "payhip_url": "https://payhip.com/b/3sQ5q",
         "preview_url": "/for-travel-agents/"
       }
     ],

@@ -23,7 +23,7 @@ Output lands in `dist/` (15 indexable URLs in `sitemap.xml` + `dist/dossiers/por
 
 ## First 7-Day Launch Checklist (T0 Fastest Dollar)
 
-1. **Day 1:** Domain is pre-configured to **`https://cruise.webmaster-kazu.com`**. Create your free Payhip account + connect Stripe/PayPal (5% fee, instant direct payout, $0 minimum), and update `payhip_store_url` / `payhip_url` in `data/ports_data.json` and `PAYHIP_URL` in `index.html`.
+1. **Day 1 (Done):** Domain is configured to **`https://cruise.webmaster-kazu.com`** and all 4 live Payhip URLs are wired (`dHWSc` $9, `MS0oX` $19, `z1HdM` $12, `3sQ5q` $49).
 2. **Day 2:** Create a **new, separate Cloudflare Pages project** (leaving `robotaxi.webmaster-kazu.com` untouched), set Build command `python3 build_ssg.py --strict` and Output directory `dist`, attach Custom Domain **`cruise.webmaster-kazu.com`**, and bind a new KV namespace (e.g. `port-exit-reports`) as **`PORT_REPORTS_KV`** in **Settings -> Functions -> KV namespace bindings**, then redeploy.
 3. **Day 3:** All 6 ports now build print-ready PDF sheets in `dist/dossiers/<port>-dossier-2026-12.html` (start with `port-canaveral-dossier-2026-12.html` and `portmiami-dossier-2026-12.html`). Open in Chrome -> **Print -> Save as PDF**, upload to Payhip at **$9** (single port) / **$19** (6-port bundle), and test with a 100% discount code.
 4. **Day 4-5:** Answer active Port Canaveral / PortMiami / Seattle questions on **Reddit** (`r/royalcaribbean`, `r/Cruise`) and **TripAdvisor** using complete self-contained answers + `Checked YYYY-MM-DD` + operator disclosure. **Do NOT post on Cruise Critic or Roll Calls (G1).**

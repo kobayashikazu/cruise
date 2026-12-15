@@ -618,7 +618,7 @@ def render_accessibility_page(site: dict, base_path: str, acc: dict) -> str:
 <div class="card"><ol style="margin:4px 0 0;padding-left:20px">{checks}</ol></div>
 
 <div class="card" style="background:#f8fafc;margin-top:16px">
-  <strong>Optional Printable Worksheet:</strong> All verification tables above are free. If you prefer a printable offline verification log (with 60-day mobility dimension fields and carrier-confirmation checkboxes), see our <a href="{esc(rel_url(base_path, 'dossiers'))}">Accessible Transfer Worksheet ($12 on Payhip) &rarr;</a>.
+  <strong>Optional Printable Worksheet:</strong> All verification tables above are free. If you prefer a printable offline verification log (with 60-day mobility dimension fields and carrier-confirmation checkboxes), get the <a href="{esc(site.get('payhip_urls', {}).get('accessible-wav-worksheet', rel_url(base_path, 'dossiers')))}" target="_blank" rel="noopener noreferrer">Accessible Cruise Port &amp; WAV Transfer Worksheet ($12 on Payhip) &nearr;</a> or <a href="{esc(rel_url(base_path, 'dossiers'))}">compare all 4 PDF dossiers &rarr;</a>.
 </div>
 
 <h2>Frequently Asked Questions</h2>
@@ -655,7 +655,7 @@ def render_travel_agents_page(site: dict, base_path: str, ta: dict) -> str:
   <h3 style="margin-top:0">Instant Digital License via Payhip (Direct Delivery)</h3>
   <p style="margin:0;font-size:13.5px">Single-Advisor License: <strong>$49</strong> (unlimited booked clients, quarterly tariff refreshes). Multi-Advisor Agency License: <strong>$99</strong>. Custom port audits or agency-branded PDFs available via <a href="https://webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">webmaster-kazu.com &nearr;</a>.</p>
   <p style="margin:10px 0 0">
-    <a class="cta" style="margin:0 8px 0 0" href="{esc(site['payhip_store_url'])}" target="_blank" rel="noopener noreferrer">Get Advisor License on Payhip &nearr;</a>
+    <a class="cta" style="margin:0 8px 0 0" href="{esc(site.get('payhip_urls', {}).get('travel-agent-license', site['payhip_store_url']))}" target="_blank" rel="noopener noreferrer">Get Single-Advisor License on Payhip ($49) &nearr;</a>
     <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect Single-Port Sample &rarr;</a>
   </p>
 </div>
@@ -977,7 +977,7 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
   <div><span class="badge tier-c">Editorial Firewall F2 · Optional Reader-Funded PDFs</span></div>
   <h3 style="margin:6px 0 4px">Want Printable 1-Page Checklists &amp; Same-Day Flight Worksheets for These 6 Ports?</h3>
   <p style="margin:0;font-size:13px;color:#92400e">This benchmark study and CSV remain 100% free. Optional printable PDF dossiers ($9 single port / $19 6-port bundle / $49 travel advisor license) fund independent port audits with zero sponsored rankings.</p>
-  <p style="margin:8px 0 0"><a class="cta" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect Printable PDF Dossiers &rarr;</a></p>
+  <p style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:10px"><a class="cta" style="margin:0" href="{esc(site.get('payhip_urls', {}).get('us-6port-bundle', rel_url(base_path, 'dossiers')))}" target="_blank" rel="noopener noreferrer">Get 6-Port Bundle PDF on Payhip ($19) &nearr;</a><a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect All 4 Dossiers ($9–$49) &rarr;</a></p>
 </section>
 
 <h2>Frequently Asked Questions</h2>
