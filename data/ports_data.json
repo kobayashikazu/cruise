@@ -1425,5 +1425,181 @@
       "bio": "Building zero-bloat, privacy-first static geographic tools and audited decision guides using Python, vanilla JS, Leaflet, and Cloudflare Pages/KV—reader-funded via direct printable dossiers rather than sponsored rankings.",
       "url": "https://webmaster-kazu.com/"
     }
+  },
+  "research_study": {
+    "slug": "us-cruise-port-benchmark-2026",
+    "seo_title": "US Cruise Port Costs & Congestion Benchmark (2026 Data)",
+    "h1": "2026 US Cruise Port Benchmark: 8-Day Parking Math & Normalized Congestion",
+    "meta_description": "Same-ruler comparison of 6 major US cruise ports using BTS & Port Authority 2025–2026 data: 8-day parking costs, seasonal terminal pressure & disembarkation wave size.",
+    "published_date": "2026-12-16",
+    "quick_answer": "Comparing America's six busiest cruise homeports on a single standardized ruler reveals three counterintuitive findings hidden by headline statistics: (1) Seattle ranks 5th in raw annual volume (1.9M) yet ranks #1 in peak terminal congestion pressure (146.2k movements per terminal per operating month) due to its compressed 6.5-month Alaska season; (2) Galveston and Port Canaveral generate the heaviest single-ship disembarkation waves (~8,300–8,560 movements/call); and (3) normalizing daily tariffs to real 7-night (8 billable days) parking totals exposes a $120+ gap between Galveston ($152) and PortMiami's post-October 2026 garages ($224–$280).",
+    "bts_context_note": "Federal Open-Data Context (BTS vs. Port Authorities): The U.S. Bureau of Transportation Statistics (BTS) publishes public-domain cruise statistics ('Top 25 Ports by Cruise Ship Passenger Arrivals' and 'Cruise Ship Calls and Passenger Counts' on data.bts.gov), which remain anchored on 2023 federal tallies (last data update August 2024; metadata refreshed September 2026). Because US cruise traffic surged sharply across 2025–2026—including PortMiami crossing 10.53M movements in FY2026 and Galveston opening its 4th terminal in November 2025—this benchmark pairs the BTS public-domain framework with audited FY2025 / CY2025 official port authority releases and December 2026 parking tariffs.",
+    "findings": [
+      {
+        "num": "Finding 1",
+        "title": "Seasonal Concentration Flips the Congestion Ranking: Seattle Ranks #1 per Terminal-Month",
+        "body": "Raw annual totals make Seattle (1.90M revenue passengers in 2025) look tiny next to Port Canaveral (8.60M) and PortMiami (8.56M FY2025; 10.53M FY2026). Once normalized by active operating months (~6.5 months for Seattle's April–October Alaska season vs. 12 months for year-round ports) and terminal count (2 cruise terminals at Pier 91/66 vs. 10 at PortMiami), Seattle's peak load hits 146.2k movements per terminal per operating month—surpassing Port Canaveral (119.4k), Galveston (74.2k across 4 terminals), and PortMiami (71.4k FY25 / 87.8k FY26)."
+      },
+      {
+        "num": "Finding 2",
+        "title": "Galveston & Port Canaveral Absorb the Heaviest Single-Ship Disembarkation Waves",
+        "body": "Dividing official passenger movements by official cruise ship calls reveals how heavily megaships load local curbs on turnaround mornings. Galveston averaged 8,561 movements per call across 416 ships (CY2025 ACFR, plus 226,533 parked cars), edging Port Canaveral (8,285/call across 1,038 calls) and PortMiami's October 2026 official sample (7,850/call across 106 calls)—well above Port of Los Angeles (6,711/call) and Seattle (6,376/call)."
+      },
+      {
+        "num": "Finding 3",
+        "title": "The 'N+1 Day' Parking Rule Exposes a $120–$152 Spread on 7-Night Cruises",
+        "body": "Port websites advertise per-day numbers ($19–$35/day), but US cruise garages bill BOTH arrival and departure days—meaning a 7-night cruise equals 8 billable calendar days. Standardized to 8 days (pre-tax), official parking spans $152 at Galveston and $160 at Port Canaveral / Port Everglades up to $224–$280 at PortMiami (post-Oct 1, 2026 hike, with no debit cards and up to a $275 lost-ticket charge) and ~$272–$304 seasonally at Seattle."
+      }
+    ],
+    "rows": [
+      {
+        "slug": "port-canaveral",
+        "port": "Port Canaveral, FL",
+        "period": "FY2025 (Oct 24–Sep 25)",
+        "annual_moves": 8600000,
+        "annual_calls": 1038,
+        "moves_per_call": 8285,
+        "op_months": 12.0,
+        "terminals": 6,
+        "moves_per_op_mo_k": 716.7,
+        "moves_per_term_op_mo_k": 119.4,
+        "daily_std": 20,
+        "daily_max": 20,
+        "eight_day_std": 160,
+        "eight_day_max": 160,
+        "offsite_8d": 88,
+        "airport": "MCO (45.0 mi)",
+        "valet": "Not Offered",
+        "source_name": "Port Canaveral FY2025 Official Release",
+        "source_url": "https://www.portcanaveral.com/media-center/latest-news/blog/2025/12/02/port-canaveral-officially-world-s-busiest-cruise-port"
+      },
+      {
+        "slug": "portmiami",
+        "port": "PortMiami, FL",
+        "period": "FY2025 (FY26: 10.53M)",
+        "annual_moves": 8564225,
+        "annual_calls": null,
+        "moves_per_call": 7850,
+        "moves_per_call_footnote": "Oct 2026 official sample (832,142 / 106 calls)",
+        "op_months": 12.0,
+        "terminals": 10,
+        "moves_per_op_mo_k": 713.7,
+        "moves_per_term_op_mo_k": 71.4,
+        "daily_std": 28,
+        "daily_max": 35,
+        "eight_day_std": 224,
+        "eight_day_max": 280,
+        "offsite_8d": 88,
+        "airport": "MIA (8.5 mi)",
+        "valet": "Not Offered",
+        "source_name": "Miami-Dade County PortMiami Releases & Tariff",
+        "source_url": "https://www.miamidade.gov/portmiami/parking-transportation.asp"
+      },
+      {
+        "slug": "port-everglades",
+        "port": "Port Everglades, FL",
+        "period": "FY2025 (FY26: 5.38M+)",
+        "annual_moves": 4773873,
+        "annual_calls": null,
+        "moves_per_call": null,
+        "op_months": 12.0,
+        "terminals": 8,
+        "moves_per_op_mo_k": 397.8,
+        "moves_per_term_op_mo_k": 49.7,
+        "daily_std": 20,
+        "daily_max": 20,
+        "eight_day_std": 160,
+        "eight_day_max": 160,
+        "offsite_8d": 104,
+        "airport": "FLL (3.2 mi)",
+        "valet": "Paid (~$29/pp)",
+        "source_name": "Port Everglades FY2025 Record Release",
+        "source_url": "https://www.porteverglades.net/articles/post/port-everglades-shatters-its-own-records/"
+      },
+      {
+        "slug": "port-of-galveston",
+        "port": "Port of Galveston, TX",
+        "period": "CY2025 Official ACFR",
+        "annual_moves": 3561353,
+        "annual_calls": 416,
+        "moves_per_call": 8561,
+        "op_months": 12.0,
+        "terminals": 4,
+        "moves_per_op_mo_k": 296.8,
+        "moves_per_term_op_mo_k": 74.2,
+        "daily_std": 19,
+        "daily_max": 24,
+        "eight_day_std": 152,
+        "eight_day_max": 192,
+        "offsite_8d": 120,
+        "airport": "HOU (43.0 mi)",
+        "valet": "Not Offered",
+        "source_name": "Port of Galveston 2025 ACFR",
+        "source_url": "https://www.portofgalveston.com/wp-content/uploads/2022/11/2025-ACFR-Final-Reduced.pdf"
+      },
+      {
+        "slug": "seattle-pier-91",
+        "port": "Seattle (Pier 91 & 66), WA",
+        "period": "2025 Season (~6.5 mo)",
+        "annual_moves": 1900000,
+        "annual_calls": 298,
+        "moves_per_call": 6376,
+        "op_months": 6.5,
+        "terminals": 2,
+        "moves_per_op_mo_k": 292.3,
+        "moves_per_term_op_mo_k": 146.2,
+        "daily_std": 34,
+        "daily_max": 38,
+        "eight_day_std": 272,
+        "eight_day_max": 304,
+        "offsite_8d": null,
+        "airport": "SEA (17.5 mi)",
+        "valet": "FREE (Port Valet)",
+        "source_name": "Port of Seattle 2025 Season Release",
+        "source_url": "https://www.portseattle.org/news/2025-cruise-season-ends-record-passenger-numbers"
+      },
+      {
+        "slug": "long-beach-los-angeles",
+        "port": "Port of Los Angeles (San Pedro), CA",
+        "period": "CY2025 Official",
+        "annual_moves": 1617320,
+        "annual_calls": 241,
+        "moves_per_call": 6711,
+        "op_months": 12.0,
+        "terminals": 2,
+        "moves_per_op_mo_k": 134.8,
+        "moves_per_term_op_mo_k": 67.4,
+        "daily_std": 23,
+        "daily_max": 23,
+        "eight_day_std": 184,
+        "eight_day_max": 184,
+        "offsite_8d": null,
+        "airport": "LAX (22.0 mi)",
+        "valet": "Not Offered",
+        "source_name": "Port of Los Angeles CY2025 Cruise Stats",
+        "source_url": "https://www.portoflosangeles.org/recreation/cruise-center"
+      }
+    ],
+    "methodology_caveats": [
+      "Same-Definition Rule (Passenger Movements): US homeports count 'passenger movements'—one round-trip cruiser counts twice (once embarking, once disembarking). Do not confuse movements with unique individuals.",
+      "Fiscal Year vs. Calendar Year Boundary: Florida ports (Port Canaveral, PortMiami, Port Everglades) report on an Oct 1–Sep 30 fiscal year (FY2025), while Galveston, Seattle, and Port of Los Angeles report on calendar year / 2025 operating season. We keep FY2025 as the cross-port baseline and note FY2026 updates (PortMiami 10.53M, Port Everglades 5.38M+) explicitly so years are never mixed.",
+      "Missing / Unpublished Denominators Are Never Faked: Port Everglades does not publish a cruise-only ship-call count alongside its 4,773,873 preliminary FY2025 guest count, so it is omitted from Chart 3's Moves-per-Call axis rather than estimated. PortMiami's Moves/Call uses its official October 2026 sample (832,142 moves / 106 calls = 7,850/call) and is labeled accordingly.",
+      "San Pedro vs. Long Beach Separation: Chart volume reflects Port of Los Angeles (San Pedro, 1.62M / 241 calls) only—Long Beach Cruise Terminal is a separate Carnival-operated facility and does not publish an equivalent public annual call count.",
+      "Federal BTS Reference Links: BTS 'Top 25 Ports by Cruise Ship Passenger Arrivals (2023 Data)' (https://data.bts.gov/Maritime-and-Waterways/Top-25-Ports-by-Cruise-Ship-Passenger-Arrivals-202/3z7h-xatu) and Data.gov 'Cruise Ship Calls and Passenger Counts' (https://catalog.data.gov/dataset/cruise-ship-calls-and-passenger-counts) are public-domain federal baselines (U.S. Government works, 17 U.S.C. § 105)."
+    ],
+    "faqs": [
+      {
+        "q": "Why does Seattle rank #1 in congestion pressure per terminal-month when Miami and Canaveral carry 4x more annual cruisers?",
+        "a": "Because Seattle's 1.90 million revenue passengers are compressed into roughly 6.5 active Alaska cruising months across only 2 cruise terminals (Pier 91 and Pier 66). Dividing 1.90M by 6.5 months and 2 terminals yields 146.2k movements per terminal per active month—higher than Port Canaveral (119.4k across 6 terminals/12 months) or PortMiami (71.4k FY25 / 87.8k FY26 across 10 terminals/12 months)."
+      },
+      {
+        "q": "Why do you calculate 7-night cruise parking as 8 days instead of 7?",
+        "a": "Major US cruise port garages—including Port Canaveral ($20/day + tax) and PortMiami ($28–$35/day)—bill for BOTH embarkation day and disembarkation day. A 7-night itinerary therefore costs 8 calendar days ($160+ at Canaveral; $224–$280 at PortMiami)."
+      },
+      {
+        "q": "Can journalists, cruise bloggers, or researchers republish these charts?",
+        "a": "Yes. All three charts and the cleaned benchmark CSV are free to embed, quote, or republish with a visible attribution link to https://cruise.webmaster-kazu.com/research/us-cruise-port-benchmark-2026/."
+      }
+    ]
   }
 }

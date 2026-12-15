@@ -110,7 +110,7 @@ th{background:#f1f5f9;font-weight:600}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f1f5f9;padding:2px 6px;border-radius:4px}
 footer{max-width:1080px;margin:0 auto;padding:24px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer a{color:var(--accent);text-decoration:none}
-@media (max-width:720px){table{display:block;overflow-x:auto}}
+.chart-fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0}.chart-fig img{width:100%;height:auto;display:block;border-radius:6px}.chart-fig figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}.finding-card{background:var(--card);border:1px solid var(--line);border-left:4px solid #0b5d7a;border-radius:9px;padding:14px 16px;margin:12px 0}.embed-pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;overflow-x:auto;white-space:pre-wrap}.copy-btn{border:1px solid var(--accent);background:#fff;color:var(--accent);padding:6px 12px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer}.copy-btn:hover{background:var(--accent);color:#fff}@media (max-width:720px){table{display:block;overflow-x:auto}}
 """.strip()
 
 
@@ -242,6 +242,7 @@ def render_shell(*, site: dict, base_path: str, title: str, desc: str, canonical
       <a href="{esc(rel_url(base_path, 'luggage-valet'))}">Luggage Valet</a>
       <a href="{esc(rel_url(base_path, 'accessibility'))}">Accessibility (WAV)</a>
       <a href="{esc(rel_url(base_path, 'for-travel-agents'))}">Travel Agents</a>
+      <a href="{esc(rel_url(base_path, 'research', 'us-cruise-port-benchmark-2026'))}">2026 Data Study</a>
       <a href="{esc(rel_url(base_path, 'dossiers'))}">PDF Dossiers ($9)</a>
       <a href="{esc(rel_url(base_path, 'data-export'))}">CDS Data</a>
       <a href="{esc(rel_url(base_path, 'methodology'))}">Methodology</a>
@@ -822,6 +823,234 @@ th{{background:#f1f5f9}}
 </html>
 """
 
+def export_benchmark_csv(dist_dir: Path, study: dict) -> None:
+    out_dir = dist_dir / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        "port_slug", "port_name", "reporting_period", "annual_passenger_movements",
+        "annual_ship_calls", "avg_moves_per_call", "operating_months_per_year",
+        "active_terminals", "moves_per_operating_month_k", "moves_per_terminal_per_op_month_k",
+        "official_daily_parking_std_usd", "official_daily_parking_max_usd",
+        "standardized_7nt_8day_parking_std_usd", "standardized_7nt_8day_parking_max_usd",
+        "typical_offsite_8day_usd", "primary_airport", "luggage_valet_status", "primary_source_url"
+    ]
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=fieldnames)
+    w.writeheader()
+    for r in study["rows"]:
+        w.writerow({
+            "port_slug": r["slug"],
+            "port_name": r["port"],
+            "reporting_period": r["period"],
+            "annual_passenger_movements": r["annual_moves"],
+            "annual_ship_calls": r["annual_calls"] if r["annual_calls"] is not None else "",
+            "avg_moves_per_call": r["moves_per_call"] if r["moves_per_call"] is not None else "",
+            "operating_months_per_year": r["op_months"],
+            "active_terminals": r["terminals"],
+            "moves_per_operating_month_k": r["moves_per_op_mo_k"],
+            "moves_per_terminal_per_op_month_k": r["moves_per_term_op_mo_k"],
+            "official_daily_parking_std_usd": r["daily_std"],
+            "official_daily_parking_max_usd": r["daily_max"],
+            "standardized_7nt_8day_parking_std_usd": r["eight_day_std"],
+            "standardized_7nt_8day_parking_max_usd": r["eight_day_max"],
+            "typical_offsite_8day_usd": r["offsite_8d"] if r["offsite_8d"] is not None else "",
+            "primary_airport": r["airport"],
+            "luggage_valet_status": r["valet"],
+            "primary_source_url": r["source_url"],
+        })
+    (out_dir / "us-cruise-ports-benchmark-2026.csv").write_text(buf.getvalue(), encoding="utf-8")
+
+
+def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    slug = study["slug"]
+    url = abs_url(domain, base_path, "research", slug)
+    csv_href = rel_url(base_path, "data", "us-cruise-ports-benchmark-2026.csv", trailing_slash=False)
+    c1_src = rel_url(base_path, "charts", "chart-1-8day-parking-cost-2026.png", trailing_slash=False)
+    c2_src = rel_url(base_path, "charts", "chart-2-congestion-pressure-normalized.png", trailing_slash=False)
+    c3_src = rel_url(base_path, "charts", "chart-3-ship-wave-and-airport-distance.png", trailing_slash=False)
+
+    findings_html = "\n".join(
+        f'<section class="finding-card"><span class="badge tier-a">{esc(f["num"])}</span>'
+        f'<h3 style="margin:4px 0">{esc(f["title"])}</h3><p style="margin:0">{esc(f["body"])}</p></section>'
+        for f in study["findings"]
+    )
+
+    table_rows = []
+    for r in study["rows"]:
+        eight_lbl = f"${r['eight_day_std']}" if r["eight_day_max"] == r["eight_day_std"] else f"${r['eight_day_std']}–${r['eight_day_max']}"
+        mpc = f"{r['moves_per_call']:,}" if r["moves_per_call"] is not None else "Unpublished"
+        if r.get("moves_per_call_footnote"):
+            mpc += f"<br><small>({esc(r['moves_per_call_footnote'])})</small>"
+        off_lbl = f"~${r['offsite_8d']}" if r["offsite_8d"] else "Limited / Pre-book"
+        table_rows.append(
+            f"<tr>"
+            f"<td><strong><a href=\"{esc(rel_url(base_path, 'ports', r['slug']))}\">{esc(r['port'])}</a></strong><br><small>{esc(r['period'])}</small></td>"
+            f"<td>{r['annual_moves']:,}</td>"
+            f"<td>{r['op_months']} mo / {r['terminals']} term.</td>"
+            f"<td><strong>{r['moves_per_term_op_mo_k']}k</strong></td>"
+            f"<td>{mpc}</td>"
+            f"<td><strong>{eight_lbl}</strong><br><small>Off-site: {off_lbl}</small></td>"
+            f"<td><a href=\"{esc(r['source_url'])}\" target=\"_blank\" rel=\"noopener noreferrer\">{esc(r['source_name'])} &nearr;</a></td>"
+            f"</tr>"
+        )
+
+    caveat_items = "".join(f"<li>{esc(c)}</li>" for c in study["methodology_caveats"])
+    faqs_html = "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in study["faqs"])
+
+    embed_snippet = (
+        f'<figure>\n'
+        f'  <img src="{domain}/charts/chart-2-congestion-pressure-normalized.png" alt="2026 US Cruise Port Normalized Congestion Pressure per Terminal per Operating Month" loading="lazy" style="max-width:100%;height:auto">\n'
+        f'  <figcaption>Chart by <a href="{url}">Port Exit Atlas (2026 US Cruise Port Benchmark)</a> using official Port Authority FY25/CY25 releases &amp; BTS framework.</figcaption>\n'
+        f'</figure>'
+    )
+
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Research &rsaquo; 2026 US Cruise Port Benchmark</div>
+<h1>{esc(study['h1'])}</h1>
+<div class="meta">
+  <span class="badge tier-a">Published &amp; Audited {esc(study['published_date'])}</span>
+  <span class="badge tier-b">Open Data Study · Free to Cite with Attribution Link</span>
+  <a href="{esc(csv_href)}" download style="color:var(--accent);font-weight:700">Download Cleaned CSV &darr;</a>
+</div>
+
+<div class="answer-box"><strong>Executive Summary (Same-Ruler Comparison)</strong>{esc(study['quick_answer'])}</div>
+
+<h2>3 Key Findings From Normalizing Official US Cruise Data</h2>
+{findings_html}
+
+<h2>1. Standardized 7-Night (8-Day) Official Parking Costs (Dec 2026)</h2>
+<p>US cruise garages charge for both arrival and departure days, so a 7-night itinerary costs <strong>8 calendar days</strong>. Plotting all six ports on the same 8-day ruler highlights PortMiami's October 1, 2026 increase ($28–$35/day) alongside Seattle's seasonal peak ($34–$38/day).</p>
+<figure class="chart-fig">
+  <img src="{esc(c1_src)}" alt="Bar chart comparing standardized 8-day official parking costs for a 7-night cruise across 6 US homeports as of December 2026" loading="eager">
+  <figcaption><strong>Chart 1:</strong> Standardized 7-night (8 billable days, pre-tax) official cruise port parking totals vs. typical off-site shuttle lots. Source: Port authority published tariffs audited {esc(study['published_date'])}. Free to republish with attribution link to this page.</figcaption>
+</figure>
+
+<h2>2. Annual Volume vs. Normalized Terminal Congestion Pressure</h2>
+<p>Headline annual totals reward year-round, 10-terminal mega-ports and mask seasonal bottlenecks. Dividing official 2025 passenger movements by active operating months and terminal count puts all six homeports on one operational ruler—revealing why Seattle Pier 91/66 feels intensely congested during its compressed 6.5-month Alaska season.</p>
+<figure class="chart-fig">
+  <img src="{esc(c2_src)}" alt="Two-panel chart comparing raw annual cruise passenger movements against normalized congestion pressure per terminal per operating month across 6 US ports" loading="lazy">
+  <figcaption><strong>Chart 2:</strong> Left panel shows raw 2025 official passenger movements (millions); right panel normalizes by active operating months and terminal count (thousands of movements per terminal per active month). Sources: Official Port Authority FY25/CY25 releases paired with the BTS federal benchmark framework.</figcaption>
+</figure>
+
+<h2>3. Ship Wave Intensity (Moves per Call) vs. Airport Distance</h2>
+<p>Disembarkation morning strategy splits along two physical axes: how many passengers exit each ship call, and how many miles separate the pier from the primary airport. Long-corridor mega-ship ports (Port Canaveral 45 mi to MCO; Galveston 43 mi to HOU) favor drive-in garages or pre-booked shuttles, while short-hop ports (Port Everglades 3.2 mi to FLL; PortMiami 8.5 mi to MIA) favor metered taxis over per-person buses.</p>
+<figure class="chart-fig">
+  <img src="{esc(c3_src)}" alt="Scatter chart plotting average passenger movements per ship call against miles to primary airport for Port Canaveral, Galveston, PortMiami, Seattle, and Port of Los Angeles" loading="lazy">
+  <figcaption><strong>Chart 3:</strong> Average passenger movements per ship call vs. distance to primary airport. Port Everglades is intentionally excluded from the Y-axis because cruise-only ship calls were not published with its preliminary FY2025 total (missing denominators are never guessed).</figcaption>
+</figure>
+
+<h2>Complete Standardized Benchmark Dataset (FY2025 / CY2025 + Dec 2026 Tariffs)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Cruise Port &amp; Period</th>
+      <th>Annual Moves</th>
+      <th>Op. Months / Terminals</th>
+      <th>Moves / Term. / Op. Mo.</th>
+      <th>Avg. Moves / Ship Call</th>
+      <th>8-Day Official Parking</th>
+      <th>Primary Official Source</th>
+    </tr>
+  </thead>
+  <tbody>{''.join(table_rows)}</tbody>
+</table>
+<p><a class="cta" href="{esc(csv_href)}" download>Download Normalized Benchmark CSV (us-cruise-ports-benchmark-2026.csv)</a></p>
+
+<h2>Methodology, BTS Open-Data Context &amp; Normalization Caveats</h2>
+<div class="card">
+  <p style="margin-top:0"><strong>{esc(study['bts_context_note'])}</strong></p>
+  <ul style="margin-bottom:0">{caveat_items}</ul>
+</div>
+
+<h2>Embed &amp; Cite This Study (Free for Journalists, Bloggers &amp; Researchers)</h2>
+<div class="card">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+    <strong>HTML Embed Code (Chart 2 — Normalized Congestion Pressure)</strong>
+    <button type="button" class="copy-btn" id="copyEmbedBtn">Copy Embed Code</button>
+  </div>
+  <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">You are welcome to embed or republish any chart or table from this benchmark with a visible attribution link to <span class="mono">{esc(url)}</span>.</p>
+  <pre class="embed-pre" id="embedCodePre">{esc(embed_snippet)}</pre>
+</div>
+
+<section class="firewall-box" aria-label="Optional Printable Port Exit Dossiers">
+  <div><span class="badge tier-c">Editorial Firewall F2 · Optional Reader-Funded PDFs</span></div>
+  <h3 style="margin:6px 0 4px">Want Printable 1-Page Checklists &amp; Same-Day Flight Worksheets for These 6 Ports?</h3>
+  <p style="margin:0;font-size:13px;color:#92400e">This benchmark study and CSV remain 100% free. Optional printable PDF dossiers ($9 single port / $19 6-port bundle / $49 travel advisor license) fund independent port audits with zero sponsored rankings.</p>
+  <p style="margin:8px 0 0"><a class="cta" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect Printable PDF Dossiers &rarr;</a></p>
+</section>
+
+<h2>Frequently Asked Questions</h2>
+{faqs_html}
+<script>
+(function(){{
+  "use strict";
+  var btn = document.getElementById("copyEmbedBtn");
+  var pre = document.getElementById("embedCodePre");
+  if(btn && pre){{
+    btn.addEventListener("click", function(){{
+      if(navigator.clipboard && navigator.clipboard.writeText){{
+        navigator.clipboard.writeText(pre.textContent || "").then(function(){{
+          btn.textContent = "Copied Embed HTML!";
+          setTimeout(function(){{ btn.textContent = "Copy Embed Code"; }}, 1800);
+        }});
+      }}
+    }});
+  }}
+}})();
+</script>
+"""
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": study["h1"],
+                "description": study["meta_description"],
+                "url": url,
+                "datePublished": study["published_date"],
+                "dateModified": study["published_date"],
+                "image": [
+                    abs_url(domain, base_path, "charts", "chart-1-8day-parking-cost-2026.png", trailing_slash=False),
+                    abs_url(domain, base_path, "charts", "chart-2-congestion-pressure-normalized.png", trailing_slash=False),
+                    abs_url(domain, base_path, "charts", "chart-3-ship-wave-and-airport-distance.png", trailing_slash=False),
+                ],
+                "author": {"@type": "Person", "name": "Kazutaka Kobayashi", "url": "https://webmaster-kazu.com/"},
+                "publisher": {"@type": "Organization", "name": site["name"], "url": abs_url(domain, base_path)},
+            },
+            {
+                "@type": "Dataset",
+                "name": "2026 US Cruise Port Costs & Normalized Congestion Benchmark Dataset",
+                "description": study["meta_description"],
+                "url": url,
+                "dateModified": study["published_date"],
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-ports-benchmark-2026.csv", trailing_slash=False)}
+                ],
+                "variableMeasured": [
+                    "Standardized 8-Day Official Parking Cost (USD)",
+                    "Passenger Movements per Terminal per Operating Month",
+                    "Average Passenger Movements per Ship Call"
+                ]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                    {"@type": "ListItem", "position": 2, "name": "2026 US Cruise Port Benchmark", "item": url},
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in study["faqs"]]
+            }
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=study["seo_title"], desc=study["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
 def render_data_export_page(site: dict, base_path: str, de: dict, ports: list[dict]) -> str:
     domain = site["domain"].rstrip("/")
     url = abs_url(domain, base_path, "data-export")
@@ -843,6 +1072,11 @@ def render_data_export_page(site: dict, base_path: str, de: dict, ports: list[di
     <h3>Structured Curb Audit Feed (JSON)</h3>
     <p>Machine-readable JSON bundle structured around CDS 1.1 Curb Objects &amp; Metrics fields for shuttle operators, travel agencies, and port researchers.</p>
     <a class="cta" href="{esc(json_href)}" download>Download curb-audit-cds-v1.json</a>
+  </section>
+  <section class="card">
+    <h3>2026 6-Port Costs &amp; Congestion Benchmark (CSV)</h3>
+    <p>Normalized 8-day parking math, FY25/CY25 movements per terminal-month, and moves per ship call (CC-BY 4.0 with attribution link).</p>
+    <a class="cta" href="/data/us-cruise-ports-benchmark-2026.csv" download>Download us-cruise-ports-benchmark-2026.csv</a>
   </section>
 </div>
 """
@@ -1020,6 +1254,7 @@ def build_llms_txt(data: dict, base_path: str, report: dict) -> str:
         f"- [Accessible Cruise Port Transfers & WAV Audit (P4 Neutral)]({abs_url(domain, base_path, 'accessibility')})",
         f"- [For Travel Advisors: Client-Ready Port Handouts (P5 B2B)]({abs_url(domain, base_path, 'for-travel-agents')})",
         f"- [Printable Port Exit Dossiers ($9 / $19 / $12 / $49 on Payhip)]({abs_url(domain, base_path, 'dossiers')})",
+        f"- [2026 US Cruise Port Costs & Congestion Benchmark (3 Charts + CSV)]({abs_url(domain, base_path, 'research', 'us-cruise-port-benchmark-2026')}): Standardized 8-day parking totals & normalized seasonal terminal congestion across 6 major US ports.",
         f"- [Open Curb Data Export (CDS 1.1 CSV / JSON)]({abs_url(domain, base_path, 'data-export')})",
         f"- [Methodology, Firewall F1-F4 & Guardrails G1-G5]({abs_url(domain, base_path, 'methodology')})",
         f"- [About & Developer]({abs_url(domain, base_path, 'about')})",
@@ -1114,6 +1349,24 @@ def main() -> None:
             render_port_page(site, base_path, p, data["suitability_scenarios"], products_by_id, others, passed),
             encoding="utf-8",
         )
+
+    # Copy static/charts/* -> dist/charts/*
+    charts_src = BASE_DIR / "static" / "charts"
+    if charts_src.exists():
+        charts_dst = DIST_DIR / "charts"
+        charts_dst.mkdir(parents=True, exist_ok=True)
+        for img in charts_src.glob("*.png"):
+            shutil.copy2(img, charts_dst / img.name)
+
+    if "research_study" in data:
+        rs = data["research_study"]
+        rdir = DIST_DIR / "research" / rs["slug"]
+        rdir.mkdir(parents=True, exist_ok=True)
+        (rdir / "index.html").write_text(
+            render_research_study_page(site, base_path, rs), encoding="utf-8"
+        )
+        export_benchmark_csv(DIST_DIR, rs)
+        urls.append(abs_url(domain, base_path, "research", rs["slug"]))
 
     export_cds_files(DIST_DIR, site, data["ports"])
     (DIST_DIR / "sitemap.xml").write_text(build_sitemap_xml(site, urls), encoding="utf-8")
