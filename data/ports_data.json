@@ -1,0 +1,1429 @@
+{
+  "site": {
+    "name": "Port Exit Atlas",
+    "tagline": "Dated, Sourced US Cruise Port Disembarkation, Same-Day Flight & Parking Audits",
+    "domain": "https://cruise.webmaster-kazu.com",
+    "base_path": "",
+    "updated_date": "2026-12-16",
+    "review_cycle_days": 30,
+    "sister_site_name": "Self-Driving Cars Near Me",
+    "sister_site_url": "https://robotaxi.webmaster-kazu.com/",
+    "payhip_store_url": "https://payhip.com/portexitatlas",
+    "methodology_note": "Independent US cruise port logistics audit separating official port authority rules (Tier A), cruiser-reported timestamps (Tier B: P50/P90 once n>=5), independent cost ranges (Tier C), and unverified gaps (Tier D). Funded directly by reader PDF dossiers—zero sponsored rankings.",
+    "commercial_disclosure": "Transparency Note: Port Exit Atlas is reader-funded via optional printable Port Exit Dossiers sold directly on Payhip (no affiliate links inside comparison tables). Per our Editorial Firewall (F1-F4) and Community Guardrails (G1-G5), commercial products never alter Tier A/B/C/D audit labels or accessibility neutrality."
+  },
+  "editorial_firewall": [
+    "F1: Tier A (Official Confirmed) rules and tariffs are never altered by commercial products, sponsors, or operators.",
+    "F2: Optional paid dossier cards or future booking links are placed strictly BELOW objective comparison tables—never mixed into rankings.",
+    "F3: Operator-supplied timing or wait claims remain Tier B (Operator-Submitted) and are never promoted to Tier A.",
+    "F4: Audit dates, source links, and funding disclosures stay visible on every page alongside official port authority links."
+  ],
+  "community_guardrails": [
+    "G1: Cruise Critic is strictly observation-only (zero posting, zero links, zero Roll Call participation per Cruise Critic solicitation rules). Community Q&A happens on Reddit and TripAdvisor with full operator disclosure.",
+    "G2: Accessibility (P4) information is never used for hard-sell solicitation; accessible transport providers are listed neutrally with sources—never ranked or endorsed.",
+    "G3: Where official FAQs, phone agents, and cruiser reports contradict (e.g., Luggage Valet eligibility), all three states (Official / Reported / Unverified) are displayed side by side.",
+    "G4: Dossiers are sold on factual utility—never fear-mongering copy claiming readers will miss flights without buying.",
+    "G5: Public forum visibility does not grant commercial republication rights; third-party posts inform question taxonomy only, while audited tables rely on primary port sources and direct site submissions."
+  ],
+  "dossiers": {
+    "page_title": "Cruise Port Exit Dossiers (PDF) — Dated, Sourced Port Audits",
+    "h1": "Port Exit Dossiers (Printable PDF): Not a Planner. A Dated Port Audit.",
+    "meta_description": "Download concise, dated, sourced cruise port disembarkation dossiers ($9 single port, $19 6-port bundle, $12 WAV worksheet, $49 agent license) via Payhip.",
+    "quick_answer": "Generic 45-page cruise planners focus on packing lists and journals. Port Exit Dossiers focus strictly on embarkation and disembarkation logistics: the three disembarkation clocks, official vs. reported Luggage Valet rules, exact garage daily math (including arrival + departure day billing), lost-ticket maximums, same-day flight back-calculation, and a single-page printable terminal checklist.",
+    "products": [
+      {
+        "id": "port-canaveral-dossier",
+        "badge_cls": "tier-a",
+        "badge_label": "Flagship Single-Port Audit · Edition 2026-12",
+        "title": "Port Canaveral Disembarkation Dossier (PDF)",
+        "price": "$9",
+        "audience": "P1 / P2 Cruisers sailing from CT1, CT3, CT5, CT6, CT8, or CT10",
+        "chapters": [
+          "1. Disembarkation Timeline (Self-Assist 6:30-7:00 AM / Standard Tag / Suite Priority)",
+          "2. Tier A/B/C/D Luggage Valet Status & MCO Backup Matrix",
+          "3. Terminal Garage Matrix ($20/day + tax, 8-day math = $160+, card-only, no reservations, 10 AM gates)",
+          "4. Transfer Real-World Cost Ranges (Shared $25-$30/pp, 4-pax SUV ~$250, WAV status marked Unverified)",
+          "5. Same-Day MCO Flight Reverse-Timing Worksheet (accounting for full-bus shuttle holds & MCO TSA)",
+          "6. One-Page Printable Embarkation & Disembarkation Checklist (carry-on friendly)",
+          "7. Audit Date (2026-12-16), Primary Source URLs, Change Log & Unverified Gap List"
+        ],
+        "cta_label": "Get Single-Port PDF on Payhip ($9)",
+        "payhip_url": "https://payhip.com/portexitatlas",
+        "preview_url": "/dossiers/port-canaveral-dossier-2026-12.html"
+      },
+      {
+        "id": "us-6port-bundle",
+        "badge_cls": "tier-b",
+        "badge_label": "Best Value · All 6 Audited US Ports",
+        "title": "US 6-Port Disembarkation Bundle (PDF + Free v1.x Updates)",
+        "price": "$19",
+        "audience": "Frequent cruisers & families comparing Florida, Seattle, Texas & California ports",
+        "chapters": [
+          "All 6 audited port dossiers: Port Canaveral, Port Everglades, PortMiami, Seattle (Pier 91/66), Galveston & Long Beach/San Pedro",
+          "PortMiami Oct 2026 rate-hike breakdown ($28/day, Garage AA/B $35/day, lost ticket up to $275, no debit cards)",
+          "6-Port Luggage Valet Audit Table (Seattle FREE Port Valet vs. Port Everglades paid vendor vs. contradiction notes)",
+          "Group Cost-Split & Post-Cruise Dispute Settlement Worksheet (P2 x F4)"
+        ],
+        "cta_label": "Get 6-Port Bundle on Payhip ($19)",
+        "payhip_url": "https://payhip.com/portexitatlas",
+        "preview_url": "/dossiers/portmiami-dossier-2026-12.html"
+      },
+      {
+        "id": "accessible-wav-worksheet",
+        "badge_cls": "tier-c",
+        "badge_label": "P4 Accessibility · Neutral Audit",
+        "title": "Accessible Cruise Port & WAV Transfer Worksheet (PDF)",
+        "price": "$12",
+        "audience": "Wheelchair, power-chair & mobility-scooter travelers and companions (P4)",
+        "chapters": [
+          "Strict Disability Parking Waiver Rules by Port (e.g., Port Canaveral adapted vehicle / FL Toll Exemption / FL DV plate rules—standard placard alone not listed)",
+          "60-Day Pre-Cruise Mobility Questionnaire & Equipment Dimension Prep Sheet",
+          "Neutral Port-by-Port Accessible Taxi / WAV Contact Verification Log (no rankings or endorsements per G2)",
+          "Curb-to-Cabin Porter & Terminal Assistance Checklist (explicitly flags unverified WAV price ranges)"
+        ],
+        "cta_label": "Get Accessibility Worksheet on Payhip ($12)",
+        "payhip_url": "https://payhip.com/portexitatlas",
+        "preview_url": "/accessibility/"
+      },
+      {
+        "id": "travel-agent-license",
+        "badge_cls": "tier-a",
+        "badge_label": "P5 B2B · Client-Ready Handout License",
+        "title": "Travel Agent 6-Port Client Handout License (PDF + Editable Sheet)",
+        "price": "$49 - $99",
+        "audience": "Independent travel advisors & group cruise planners charging planning fees (P5)",
+        "chapters": [
+          "Commercial license to distribute dated 1-page Embarkation & Disembarkation Briefs to booked clients (P5 x F2)",
+          "Same-Day Flight Cutoff Reference Card to reduce post-cruise client escalations",
+          "Suite / Concierge Escalation & Post-Cruise Billing Note Template (P3 x F4)",
+          "Quarterly tariff & port-rule audit update notifications (6 US homeports)"
+        ],
+        "cta_label": "License for Your Agency on Payhip ($49+)",
+        "payhip_url": "https://payhip.com/portexitatlas",
+        "preview_url": "/for-travel-agents/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How is a Port Exit Dossier different from a $3-$5 Etsy cruise planner?",
+        "a": "Etsy planners are generic packing lists, journals, and blank calendars that work the same for any ship. A Port Exit Dossier is a concise, dated operational audit of one specific port—documenting exact garage billing rules (like 8-day billing on 7-night sailings), payment restrictions, Luggage Valet eligibility conflicts, and same-day flight back-calculation."
+      },
+      {
+        "q": "Why do you sell directly on Payhip instead of stuffing pages with affiliate links?",
+        "a": "Direct reader funding keeps our Tier A/B/C/D audit tables independent of shuttle or parking commissions. Payhip delivers instant PDF downloads with free minor updates as port tariffs change."
+      }
+    ]
+  },
+  "accessibility_page": {
+    "page_title": "Accessible Cruise Port Transfers & WAV Audit (2026) | Port Exit Atlas",
+    "h1": "Accessible Cruise Port Transfers, WAV & Disability Parking Audit",
+    "meta_description": "Neutral US cruise port accessibility audit: strict disability parking fee-waiver criteria, accessible taxis vs. WAV shuttles, 60-day mobility forms & unverified pricing gaps.",
+    "quick_answer": "Wheelchair and mobility-scooter cruisers face two hidden traps at US ports: (1) disability parking fee waivers are far stricter than a standard placard (for example, Port Canaveral requires an adapted vehicle with ramp/lift, a Florida Toll Exemption Permit, or a Florida DV plate), and (2) wheelchair-accessible vehicle (WAV) transfer pricing rarely appears online. In accordance with Guardrail G2, this page presents neutral, sourced facts without ranking or recommending providers.",
+    "neutrality_notice": "Guardrail G2 (Accessibility Neutrality): We never rank, endorse, or accept referral commissions for accessibility services. Where live WAV transfer prices have not been independently verified with >=5 reports, cells are marked Tier D: Unverified—always confirm vehicle lift dimensions (door height, ramp capacity, tie-downs) directly with the carrier before booking.",
+    "port_rows": [
+      {
+        "port": "Port Canaveral, FL",
+        "slug": "port-canaveral",
+        "parking_waiver": "Fee waiver listed ONLY for vehicles adapted with ramp/lift/hand controls, a Florida Toll Exemption Permit, or a Florida DV license plate—a standard disability placard alone is NOT listed as qualifying. Verify directly with Port Canaveral.",
+        "parking_tier": "A",
+        "wav_status": "Pre-booked lift-equipped MCO shuttles exist, but live 2026 private WAV pricing is unverified (Tier D). Standard Uber/Lyft rarely guarantee WAV at Port Canaveral.",
+        "wav_tier": "D",
+        "curb_porter": "Level covered walkways from CT1/CT3/CT8/CT10; porters assist at curbside bag drop."
+      },
+      {
+        "port": "PortMiami, FL",
+        "slug": "portmiami",
+        "parking_waiver": "Florida statutory fee-waiver rules apply to qualifying modified vehicles / Florida Toll Exemption Permit / FL DV plates (verify current Miami-Dade PortMiami policy before arrival).",
+        "parking_tier": "A",
+        "wav_status": "Cruiser reports note UberWAV is generally unavailable in Miami; Miami-Dade County publishes an Accessible Taxi directory operating on standard meter rates (Tier B report—verify dispatch lead time).",
+        "wav_tier": "B",
+        "curb_porter": "Terminals A-V have elevator-served garages; verify garage level signage and allow extra elevator time at 9 AM."
+      },
+      {
+        "port": "Port Everglades, FL",
+        "slug": "port-everglades",
+        "parking_waiver": "Broward County follows Florida statutory disability-waiver rules for qualifying adapted vehicles / FL Toll Exemption / FL DV plates; confirm at Northport/Midport gate.",
+        "parking_tier": "A",
+        "wav_status": "Accessible taxis dispatchable via port stand (allow 15-20 min wait); FLL-to-MIA WAV private van quotes are unverified (Tier D).",
+        "wav_tier": "D",
+        "curb_porter": "Cruiser reports note porters at Terminal 2 and Midport assist bags to private vehicles, taxis, and limousines (tip optional)."
+      },
+      {
+        "port": "Seattle (Pier 91 & 66), WA",
+        "slug": "seattle-pier-91",
+        "parking_waiver": "Standard paid seasonal parking applies; ADA spaces located closest to shuttle pickup (Pier 91) and Bell St Garage skybridge (Pier 66).",
+        "parking_tier": "A",
+        "wav_status": "ADA port shuttle buses and free terminal mobility golf carts serve Pier 91's 5-8 min rideshare walk; private WAV van pricing to SEA is unverified (Tier D). Link Light Rail is level-boarding.",
+        "wav_tier": "B",
+        "curb_porter": "Free Port Valet (participating airlines) eliminates checked-bag transport burden for eligible SEA flyers."
+      },
+      {
+        "port": "Port of Galveston, TX",
+        "slug": "port-of-galveston",
+        "parking_waiver": "Verify Texas DV plate or official Port of Galveston ADA parking rules directly on the Port of Galveston portal prior to sailing.",
+        "parking_tier": "D",
+        "wav_status": "43-70 mile HOU/IAH corridor requires advance private WAV booking; verified 2026 WAV rates not yet collected (Tier D).",
+        "wav_tier": "D",
+        "curb_porter": "Pier 10 and Express Lot sit closest to terminal doors; porters operate inside CBP baggage hall."
+      },
+      {
+        "port": "Long Beach & San Pedro, CA",
+        "slug": "long-beach-los-angeles",
+        "parking_waiver": "Standard daily garage/lot rates apply; ADA spaces sit near elevators (Long Beach) and Berth 92/93 crosswalks (San Pedro).",
+        "parking_tier": "A",
+        "wav_status": "Pre-booked ramp vans required for LAX/LGB corridors; Waymo does not serve LAX or either port. Live WAV fares unverified (Tier D).",
+        "wav_tier": "D",
+        "curb_porter": "Verify Long Beach (Carnival only) vs. San Pedro (all other lines) before dispatching any WAV carrier."
+      }
+    ],
+    "prep_checklist": [
+      "Submit your cruise line's Special Needs / Mobility Questionnaire at least 60 days before embarkation (include exact chair weight, folded/unfolded width, and battery type).",
+      "Never assume a standard state disability placard waives port garage fees—verify adapted-vehicle or state-exemption requirements directly with the port authority.",
+      "Confirm ramp load rating (especially for 300-400 lb complex power wheelchairs) and interior door height in writing with any WAV transfer carrier.",
+      "On disembarkation morning, ask onboard Guest Services the night prior where wheelchair-assisted disembarkation meets and whether porters escort all the way to the rideshare/taxi lane."
+    ],
+    "faqs": [
+      {
+        "q": "Does a regular handicapped parking placard get free parking at Port Canaveral?",
+        "a": "According to Port Canaveral's published parking rules (checked 2026-12-16), fee waivers apply only to vehicles modified with specialized equipment (such as ramps, lifts, or hand controls), vehicles displaying a Florida Toll Exemption Permit, or vehicles with a Florida Disabled Veteran (DV) plate. A regular placard alone is not listed as qualifying—confirm directly with the port before relying on a waiver."
+      },
+      {
+        "q": "Why are WAV transfer prices marked 'Tier D: Unverified' here?",
+        "a": "Wheelchair-lift van operators rarely publish standardized port tariffs online, and pricing varies widely by chair weight, distance, and wait time. Rather than guessing, we label WAV fares Tier D until >=5 verified cruiser reports establish a real range."
+      }
+    ]
+  },
+  "travel_agents_page": {
+    "page_title": "Cruise Port Briefs for Travel Advisors (B2B Client License)",
+    "h1": "For Travel Advisors: Client-Ready Cruise Port Handouts (6 US Homeports)",
+    "meta_description": "Save planning hours and prevent embarkation-day client escalations: licensed 1-page dated port briefs covering 8-day garage billing, Luggage Valet rules & same-day flight cutoffs.",
+    "quick_answer": "Travel advisors earn $438+ average commission per ocean cruise booking—and over half now charge separate planning fees ($50-$500+, up to $2,500 for complex groups). Yet port-morning surprises (garage rate hikes, card-only gates, full shared shuttles, or missed flights) still trigger client calls. Our licensed 1-page Client Handouts give your clients dated, sourced terminal logistics without building each port sheet from scratch.",
+    "included_sheets": [
+      {
+        "code": "P5 x F2",
+        "title": "Embarkation-Day Client Instruction Sheet (1 Page per Port)",
+        "desc": "Exact terminal ramp/side, gate opening times (e.g. Port Canaveral 10 AM), card-only / no-debit rules, and porter drop-off sequence."
+      },
+      {
+        "code": "P5 x F3",
+        "title": "Same-Day Flight & Three-Clock Briefing Card",
+        "desc": "Clear visual separation of Self-Assist (6:30-7:00 AM), Standard Tag waves, Suite Priority, and Luggage Valet cutoffs (e.g. 11:20 AM FLL / 11:00 AM SEA) so clients stop booking risky 9:45 AM flights."
+      },
+      {
+        "code": "P2 x F4",
+        "title": "Group Transfer & Post-Cruise Cost-Split Worksheet",
+        "desc": "Helps 3-8 person family leaders compare 1 van vs. 2 taxis vs. per-person shuttles and settle shared parking/tip expenses cleanly."
+      },
+      {
+        "code": "P3 x F4",
+        "title": "Suite / Concierge Priority Escalation Checklist",
+        "desc": "Structured checklist for suite guests coordinating butler/concierge luggage drop, priority elevator exit, and post-cruise billing disputes."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I email or print the licensed handout directly for my booked cruise clients?",
+        "a": "Yes. The Travel Agent License ($49 single-advisor / $99 multi-advisor agency tier on Payhip) grants permission to share PDFs or printed 1-page port sheets directly with your booked clients, including quarterly tariff refresh updates."
+      },
+      {
+        "q": "Does Port Exit Atlas replace CLIA/IATA supplier portals like Go Port?",
+        "a": "No—we are an independent operational audit and client-briefing resource, not a booking agency or host agency. Advisors continue booking through their preferred supplier portals while handing clients verified port logistics."
+      }
+    ]
+  },
+  "suitability_scenarios": [
+    {
+      "id": "large_luggage_family",
+      "label": "Families (3-8) & Checked Trunks",
+      "question": "1 van/SUV vs. 2 taxis vs. per-person shuttles?"
+    },
+    {
+      "id": "early_flight",
+      "label": "Same-Day Flight (<12:00 PM)",
+      "question": "How do the 3 disembarkation clocks & airport TSA affect flight cutoffs?"
+    },
+    {
+      "id": "luggage_valet",
+      "label": "Luggage Valet (Official vs. Reported)",
+      "question": "Is ship-to-airport valet confirmed, contradicted, or unavailable?"
+    },
+    {
+      "id": "seniors_mobility",
+      "label": "Seniors & Limited Walking",
+      "question": "Walk distance from terminal doors to garages, shuttles, and curbs?"
+    },
+    {
+      "id": "wheelchair_wav",
+      "label": "Wheelchair / Power-Chair (P4 Neutral)",
+      "question": "ADA parking waiver conditions & WAV transport verification status?"
+    },
+    {
+      "id": "drive_and_park",
+      "label": "Drive-to-Port Parking & Billing Traps",
+      "question": "Exact daily rate, 8-day billing on 7-night cruises, card rules & lost-ticket max?"
+    }
+  ],
+  "ports": [
+    {
+      "slug": "port-canaveral",
+      "code": "PCV",
+      "name": "Port Canaveral",
+      "state": "FL",
+      "airport_code": "MCO",
+      "airport_name": "Orlando International Airport (MCO)",
+      "airport_distance_mi": 45.0,
+      "airport_drive_min": "45-60 min",
+      "parking_daily_usd": 20,
+      "parking_billing_rule": "Charged for BOTH arrival and departure day (7-night cruise = 8 days = $160 + tax). Card only (no cash), no reservations, gates open 10:00 AM.",
+      "lost_ticket_max": "Verify at terminal garage exit (keep entry receipt / plate record).",
+      "verified_date": "2026-12-16",
+      "official_source_name": "Port Canaveral Official Directions & Parking",
+      "official_source_url": "https://www.portcanaveral.com/cruise/directions-parking",
+      "seo_title": "Port Canaveral Exit Guide (2026): $20 Parking, MCO & Clocks",
+      "h1": "Port Canaveral Disembarkation, $20/Day Parking & MCO Timing Audit",
+      "meta_description": "Audited Dec 2026 Port Canaveral guide: $20/day (8-day = $160+ tax) card-only garages, strict ADA waiver rules, MCO shuttle vs SUV costs & same-day flight clocks.",
+      "quick_answer": "Port Canaveral sits 45 miles east of Orlando International Airport (MCO) along SR 528. Official terminal garages cost $20/day + tax billed for BOTH arrival and departure days (so a 7-night cruise bills 8 days = $160 + tax), card-only with no reservations and gates opening at 10:00 AM. Port Canaveral has NO ship-to-airport Luggage Valet, and shared MCO shuttles often wait until full before departing.",
+      "quick_check": {
+        "same_day_flight": "3 clocks govern MCO flights: Self-Assist (~6:30-7:00 AM), Standard Tags (8:15-10:00 AM), and shared shuttles that hold until full. Budget 45-60 min on SR 528 + 30-45 min MCO TSA.",
+        "parking_billing": "Tier A Official: $20/day + tax, billed arrival + departure day (7 nights = 8 days = $160 + tax). Credit/debit card only, no cash, no reservations, gates open 10:00 AM.",
+        "luggage_valet": "Tier A Official: Not offered at Port Canaveral. Travelers with afternoon MCO flights use rental cars, hotel day rooms, or shuttle packages.",
+        "ada_wav_note": "Tier A Official: Disability parking fee waiver applies ONLY to adapted vehicles (lift/ramp/hand controls), FL Toll Exemption Permit, or FL DV plate—standard placard alone is not listed."
+      },
+      "terminal_layout": "Port Canaveral splits active berths across the North Side (Cruise Terminals 5, 6, 8 for Disney, and 10 for Norwegian/MSC via SR 401) and the South Side (CT1 for Royal Caribbean and CT3 for Carnival via George King Blvd). Following a generic 'Port Canaveral' GPS pin onto the wrong side of the shipping channel forces a 12-18 minute loop back across the SR 528 ramps.",
+      "parking_audit": "Official multi-level garages sit directly beside CT1, CT3, CT5, CT6, CT8, and CT10 at $20/day + tax (Tier A verified Dec 2026). Crucially, billing counts BOTH embarkation day and disembarkation day: a 7-night cruise equals 8 billable days ($160 + tax). Garages are card-only (no cash), accept no advance reservations, and open gates at 10:00 AM. Drop bags with curbside porters first so your entire family can park together easily. Off-site Cocoa Beach/Merritt Island lots run ~$6-$15/day but add 15-35 minutes of shuttle wait.",
+      "shuttle_and_rideshare": "Because MCO is 45 miles inland, 1-2 travelers usually pay least on shared shuttles ($25/pp on Cortrans to $29.99/pp on Go Port; cruise-line coaches ~$33.50-$35/pp)—note cruiser reports that shared shuttles frequently wait until every seat fills before leaving the curb. Families of 3-4+ often compare UberXL ($95-$140+ with surge) against pre-booked private SUVs (~$250 all-in reported for 4 passengers with bags) or one-way Cocoa Beach rental cars.",
+      "luggage_and_debarkation_tips": "Port Canaveral has no port-wide Luggage Valet. If you have an MCO flight between 11:30 AM and 12:30 PM, carry all bags yourself in Self-Assist walk-off (typically starting 6:30-7:00 AM) and avoid waiting on fill-to-depart shared buses. Keep one adult at the terminal curb with luggage if the driver retrieves the car from upper garage levels.",
+      "timeline_steps": [
+        {
+          "stage": "6:30-7:15 AM",
+          "event": "Clock 1: Self-Assist Walk-Off",
+          "note": "Carry every bag yourself; fastest exit through CBP and first onto SR 528."
+        },
+        {
+          "stage": "7:00-8:30 AM",
+          "event": "Clock 2: Early Shared Shuttles & Priority Suite",
+          "note": "Go Port / Cortrans buses begin loading ~7:00 AM, but may hold until full."
+        },
+        {
+          "stage": "8:30-10:00 AM",
+          "event": "Clock 3: Numbered Luggage Tag Waves",
+          "note": "Heaviest baggage-hall & rideshare surge window across CT1, CT3, CT8 & CT10."
+        },
+        {
+          "stage": "Curb -> MCO",
+          "event": "SR 528 Beachline (45 mi) + MCO TSA",
+          "note": "45-60 min drive + notoriously slow mid-day MCO security lines (budget 35-45 min)."
+        }
+      ],
+      "transport_options": [
+        {
+          "option": "Shared Shuttle (Cortrans / Go Port)",
+          "tier": "B",
+          "tier_label": "Tier B/A Observed",
+          "cost_range": "$25-$29.99/person one-way",
+          "wait_est": "15-35m (may wait till full)",
+          "best_for": "1-2 cruisers heading to MCO with afternoon flights"
+        },
+        {
+          "option": "Cruise Line Official Coach (MCO)",
+          "tier": "B",
+          "tier_label": "Tier B Observed",
+          "cost_range": "$33.50-$35/person",
+          "wait_est": "20-45m fill-to-depart",
+          "best_for": "Simple cruise-coordinated airport transfer"
+        },
+        {
+          "option": "Private SUV / Van (4-7 Pax)",
+          "tier": "B",
+          "tier_label": "Tier B Cruiser Ref",
+          "cost_range": "~$250 SUV (4 pax, all-in)",
+          "wait_est": "5-10m curbside meet",
+          "best_for": "Families (3-7) & tight noon MCO flights"
+        },
+        {
+          "option": "UberX / UberXL / Lyft",
+          "tier": "C",
+          "tier_label": "Tier C Dynamic Est.",
+          "cost_range": "$75-$140+ (debark surge)",
+          "wait_est": "12-30m curb wait",
+          "best_for": "Flexible parties when surge is mild"
+        },
+        {
+          "option": "Official Terminal Garage (CT1-10)",
+          "tier": "A",
+          "tier_label": "Tier A Official",
+          "cost_range": "$20/day + tax (7nt=8d=$160+)",
+          "wait_est": "2-4m walk · Card only",
+          "best_for": "Drive-in cruisers avoiding off-site shuttle lines"
+        },
+        {
+          "option": "Off-Site Port Parking + Shuttle",
+          "tier": "B",
+          "tier_label": "Tier B Market Range",
+          "cost_range": "$6-$15/day",
+          "wait_est": "15-35m shuttle loop",
+          "best_for": "Budget drive-in cruisers on 7-14 night trips"
+        }
+      ],
+      "suitability": {
+        "large_luggage_family": {
+          "status": "rider",
+          "fit": "Good (Garage / SUV)",
+          "note": "Drop bags with curbside porters first; for 4+ flyers to MCO, private SUV (~$250) or minivan beats multiple rideshares."
+        },
+        "early_flight": {
+          "status": "rider",
+          "fit": "Limited (<11:30 AM Risky)",
+          "note": "45-mi drive + MCO TSA queues require Self-Assist walk-off (6:30-7:00 AM) and private car/taxi for pre-noon flights."
+        },
+        "luggage_valet": {
+          "status": "official",
+          "fit": "Not Offered",
+          "note": "No official Port Canaveral Luggage Valet (Tier A confirmed)."
+        },
+        "seniors_mobility": {
+          "status": "official",
+          "fit": "Good",
+          "note": "Adjacent terminal garages with elevators and flat covered walkways to shuttle zones."
+        },
+        "wheelchair_wav": {
+          "status": "official",
+          "fit": "Strict Waiver / WAV Unverified",
+          "note": "ADA fee waiver requires adapted vehicle, FL Toll Exemption Permit, or FL DV plate (placard alone not listed). WAV transfer pricing is Tier D: Unverified."
+        },
+        "drive_and_park": {
+          "status": "official",
+          "fit": "Good (Card Only · 8-Day Math)",
+          "note": "$20/day + tax billed arrival + departure day (7 nights = 8 days = $160+). Card only, no reservations, gates open 10:00 AM."
+        }
+      },
+      "dossier_ref": "port-canaveral-dossier",
+      "map_config": {
+        "center": [
+          28.4105,
+          -80.616
+        ],
+        "zoom": 13,
+        "markers": [
+          {
+            "label": "CT1 (Royal Caribbean)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 28.4097,
+            "lng": -80.6305,
+            "desc": "South Side CT1 + $20/day card-only garage (no reservations; gates open 10 AM).",
+            "walk_note": "2-3m walk from exit"
+          },
+          {
+            "label": "CT3 (Carnival)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 28.4083,
+            "lng": -80.6018,
+            "desc": "South Side CT3 & multi-level garage (7-night = 8 billable days = $160 + tax).",
+            "walk_note": "2-4m walk from exit"
+          },
+          {
+            "label": "CT8 / CT10 (North)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 28.4148,
+            "lng": -80.6258,
+            "desc": "North Side Terminals 5, 6, 8 & 10 via SR 401 — do not mix up with South Side ramp.",
+            "walk_note": "Verify North vs South ramp"
+          },
+          {
+            "label": "SR 528 to MCO (45 mi)",
+            "type": "transit",
+            "status": "official",
+            "lat": 28.405,
+            "lng": -80.652,
+            "desc": "SR 528 Beachline tollway westbound to Orlando Airport (45-60 min).",
+            "walk_note": "45 mi to MCO"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "q": "Why does a 7-night Port Canaveral cruise cost $160+ in parking instead of $140?",
+          "a": "Port Canaveral charges $20/day + tax for BOTH your embarkation day and disembarkation day—so a 7-night cruise is billed as 8 calendar days ($160 + tax). Payment is card-only (no cash), no reservations are accepted, and gates open at 10:00 AM."
+        },
+        {
+          "q": "Do shared shuttles from Port Canaveral to MCO leave on a fixed timetable?",
+          "a": "Cruiser reports note that shared shuttles (such as Go Port or Cortrans) often wait at the curb until the bus fills up before departing for MCO. If you have a tight flight near noon, self-assist walk-off with a private car or early rideshare offers more predictable timing."
+        }
+      ]
+    },
+    {
+      "slug": "port-everglades",
+      "code": "PEV",
+      "name": "Port Everglades (Fort Lauderdale)",
+      "state": "FL",
+      "airport_code": "FLL",
+      "airport_name": "Fort Lauderdale-Hollywood Airport (FLL)",
+      "airport_distance_mi": 3.2,
+      "airport_drive_min": "10-18 min",
+      "parking_daily_usd": 20,
+      "parking_billing_rule": "~$20/day official Midport & Northport garages (verify current Broward County rate; 7-night = 8 calendar days ~$160). Government photo ID required at port security gate.",
+      "lost_ticket_max": "Verify current Broward County garage lost-ticket maximum at gate.",
+      "verified_date": "2026-12-16",
+      "official_source_name": "Port Everglades Official Cruise Parking & Directions",
+      "official_source_url": "https://www.porteverglades.net/cruise/",
+      "seo_title": "Port Everglades Exit Guide (2026): FLL Curb, Valet & Parking",
+      "h1": "Port Everglades (Fort Lauderdale) Disembarkation & FLL Guide",
+      "meta_description": "Audited Port Everglades guide: 10-min FLL taxis, ~$29 Luggage Valet (11:20 AM+ flights), 45-60m rental shuttle gaps, Midport vs Northport & ID checks.",
+      "quick_answer": "Port Everglades sits just 3.2 miles (10-18 minutes) from Fort Lauderdale Airport (FLL), making metered taxis faster and cheaper than cruise-line buses for 2+ travelers. It is one of only TWO major US cruise ports offering ship-to-airport Luggage Valet (paid vendor, ~$29/person for flights after ~11:20 AM on participating lines/airlines; sometimes complimentary for suite guests).",
+      "quick_check": {
+        "same_day_flight": "10-18 min to FLL makes 10:45-11:30 AM FLL flights realistic with Self-Assist walk-off. Paid Luggage Valet requires flights after ~11:20 AM on participating carriers.",
+        "parking_billing": "Midport Garage serves T18/19/21/25/26/29 (~$20/day ref.); Northport serves T2/4. Confirm departure & return berth before parking. Every adult needs photo ID at security gate.",
+        "luggage_valet": "Tier B Cruiser-Reported: Paid vendor Luggage Valet (~$29/pp + airline fees; flights >=11:20 AM; suite waivers reported). Verify current airline list onboard.",
+        "ada_wav_note": "Cruiser reports note porters at Terminal 2/Midport haul bags to private cars, taxis & limos (tip optional). Private FLL-to-MIA WAV pricing is Tier D: Unverified."
+      },
+      "terminal_layout": "Port Everglades separates Northport (Terminals 2 & 4 near the Convention Center), Midport (Terminals 18, 19, 21, 25, 26 for Royal/Celebrity/HAL), and Southport (Terminal 29, requiring a free port shuttle to Midport Garage). Ships occasionally depart one terminal and return to another—verify your return berth before parking.",
+      "parking_audit": "Official Northport and Midport Garages sit inside the Broward County security perimeter (~$20/day official reference). If your ship returns to a different berth, Port Everglades runs free inter-terminal shuttles, adding 15-25 minutes on 8-ship Saturday mornings. Off-site Eller Drive lots run ~$11-$16/day with direct curb shuttles.",
+      "shuttle_and_rideshare": "A metered taxi from the terminal stand to FLL (3.2 mi via Eller Dr / US-1) costs ~$16-$25 total for the cab with minimal waiting, avoiding rideshare curb jams at Terminal 18 and Terminal 25. Watch out for off-airport rental car shuttles: cruiser reports cite 45-60 minute gaps on Avis port shuttles—taking a $15 taxi directly to the FLL Consolidated Rental Car Center is often faster.",
+      "luggage_and_debarkation_tips": "For participating cruise lines (e.g., Celebrity, Royal Caribbean, Holland America) and domestic airlines, paid Luggage Valet (~$29/person; occasionally complimentary in top suites) sends bags from your cabin to FLL/MIA flights departing after ~11:20 AM. Verify eligibility early onboard, and note that FLL counters prohibit checking bags more than 3-4 hours before departure.",
+      "timeline_steps": [
+        {
+          "stage": "6:45-7:45 AM",
+          "event": "Clock 1: Self-Assist Walk-Off",
+          "note": "Clears CBP in 10-20 min; shortest taxi line to FLL (10-15 min ride)."
+        },
+        {
+          "stage": "8:30-10:15 AM",
+          "event": "Clock 2: Multi-Ship Peak (Up to 8 Ships)",
+          "note": "Eller Dr slows; rideshare matching lags while taxi stand moves steadily."
+        },
+        {
+          "stage": "Night Prior",
+          "event": "Clock 3: Paid Luggage Valet (~$29/pp)",
+          "note": "Participating airlines & flights after ~11:20 AM only; skip baggage hall."
+        },
+        {
+          "stage": "Rental Warning",
+          "event": "Off-Site Rental Shuttles",
+          "note": "Cruiser reports cite 45-60 min Avis shuttle waits; $15-$20 taxi to FLL RCC is faster."
+        }
+      ],
+      "transport_options": [
+        {
+          "option": "Metered Port Taxi (to FLL)",
+          "tier": "B",
+          "tier_label": "Tier B Cruiser Ref",
+          "cost_range": "$16-$25 per cab + tip",
+          "wait_est": "5-12m taxi stand",
+          "best_for": "Fastest, surge-proof 10-min hop to FLL"
+        },
+        {
+          "option": "UberX / UberXL / Lyft (FLL)",
+          "tier": "C",
+          "tier_label": "Tier C Dynamic Est.",
+          "cost_range": "$18-$42+ (peak surge)",
+          "wait_est": "10-25m curb wait",
+          "best_for": "Direct ride to MIA Airport or Fort Lauderdale hotels"
+        },
+        {
+          "option": "Paid Luggage Valet (Select Lines)",
+          "tier": "B",
+          "tier_label": "Tier B Reported",
+          "cost_range": "~$29/pp + airline bag fee",
+          "wait_est": "11:20 AM+ flights only",
+          "best_for": "Late-afternoon flights & hands-free Las Olas visit"
+        },
+        {
+          "option": "Official Midport / Northport Garage",
+          "tier": "A",
+          "tier_label": "Tier A Official Ref",
+          "cost_range": "~$20/day (7nt=8d ~$160)",
+          "wait_est": "3-6m walk (T29 shuttle)",
+          "best_for": "Inside-gate convenience (verify return berth)"
+        },
+        {
+          "option": "Off-Site Eller Dr Parking",
+          "tier": "B",
+          "tier_label": "Tier B Market Range",
+          "cost_range": "$11-$16/day",
+          "wait_est": "10-20m shuttle",
+          "best_for": "10-14 night Caribbean sailings"
+        }
+      ],
+      "suitability": {
+        "large_luggage_family": {
+          "status": "rider",
+          "fit": "Good (Minivan Taxi)",
+          "note": "Minivan taxis wait at every terminal stand; porters carry bags directly to taxis & cars."
+        },
+        "early_flight": {
+          "status": "rider",
+          "fit": "Good (FLL 10:45 AM+)",
+          "note": "3.2-mi proximity makes late-morning FLL flights workable with Self-Assist (avoid MIA before 1:00 PM)."
+        },
+        "luggage_valet": {
+          "status": "rider",
+          "fit": "Good (Paid ~$29/pp)",
+          "note": "One of only two US ports with ship-to-airport valet (11:20 AM+ flights; participating airlines; suite waivers reported)."
+        },
+        "seniors_mobility": {
+          "status": "official",
+          "fit": "Good",
+          "note": "Short curb walks at Midport; request porter escort at baggage claim (tip optional)."
+        },
+        "wheelchair_wav": {
+          "status": "rider",
+          "fit": "Verify Lead Time",
+          "note": "Accessible taxis via stand (15-20m wait); FLL-to-MIA private WAV fares remain Tier D: Unverified."
+        },
+        "drive_and_park": {
+          "status": "official",
+          "fit": "Limited (Berth Splits)",
+          "note": "Confirm if ship returns to same terminal; every adult needs government ID at security gate."
+        }
+      },
+      "dossier_ref": "us-6port-bundle",
+      "map_config": {
+        "center": [
+          26.091,
+          -80.122
+        ],
+        "zoom": 13,
+        "markers": [
+          {
+            "label": "Midport (T18/19/25/26)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 26.0885,
+            "lng": -80.1185,
+            "desc": "Main Midport terminals + Midport Garage + metered taxi stand.",
+            "walk_note": "3-6m walk to garage/taxi"
+          },
+          {
+            "label": "Northport (T2/T4)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 26.0987,
+            "lng": -80.1182,
+            "desc": "Northport terminals (T2 porter service to cars/taxis reported) & Northport Garage.",
+            "walk_note": "Adjacent garage"
+          },
+          {
+            "label": "Terminal 29 (Southport)",
+            "type": "shift",
+            "status": "rider",
+            "lat": 26.0772,
+            "lng": -80.1188,
+            "desc": "Southport T29 — requires free port shuttle from Midport Garage.",
+            "walk_note": "+15-20m shuttle loop"
+          },
+          {
+            "label": "FLL Airport (3.2 mi)",
+            "type": "transit",
+            "status": "official",
+            "lat": 26.0726,
+            "lng": -80.1527,
+            "desc": "10-18 min via Eller Dr / US-1 (~$16-$25 metered cab).",
+            "walk_note": "3.2 mi to FLL"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "q": "What is the flight cutoff time for Port Everglades Luggage Valet?",
+          "a": "Cruiser reports on participating lines (such as Celebrity) cite ~$29/person for domestic flights departing at or after ~11:20 AM on participating airlines (sometimes waived for suite guests). Always confirm the current cutoff and airline list onboard."
+        },
+        {
+          "q": "Should I wait for the free rental car shuttle at Port Everglades?",
+          "a": "Cruiser reports cite 45-60 minute intervals on off-port rental shuttles such as Avis. Because FLL's Consolidated Rental Car Center is only 3 miles away, a ~$16-$20 taxi often saves 30-45 minutes."
+        }
+      ]
+    },
+    {
+      "slug": "portmiami",
+      "code": "MIA",
+      "name": "PortMiami",
+      "state": "FL",
+      "airport_code": "MIA",
+      "airport_name": "Miami International Airport (MIA)",
+      "airport_distance_mi": 8.5,
+      "airport_drive_min": "20-38 min",
+      "parking_daily_usd": 28,
+      "parking_billing_rule": "Hiked Oct 1, 2026: $28/day standard garages ($35/day Garage AA & B). 7-night = 8 days ($224-$280); 14-night = 15 days ($420). NO debit cards; lost ticket up to $275!",
+      "lost_ticket_max": "Up to $275 maximum lost-ticket penalty (reported Dec 2026) — keep your garage ticket safe!",
+      "verified_date": "2026-12-16",
+      "official_source_name": "Miami-Dade County PortMiami Parking & Transportation",
+      "official_source_url": "https://www.miamidade.gov/portmiami/parking-transportation.asp",
+      "seo_title": "PortMiami Exit Guide (2026): $28-$35 Garages, $275 Fine & MIA",
+      "h1": "PortMiami Disembarkation, $28-$35 Garage Audit & MIA/FLL Guide",
+      "meta_description": "PortMiami Dec 2026 audit: Oct 2026 parking hike ($28/day, Garage AA/B $35/day, no debit cards, $275 lost-ticket max), off-site $6-$13 lots & WAV taxi rules.",
+      "quick_answer": "PortMiami raised official cruise parking on October 1, 2026 to $28/day ($35/day at Garage AA and Terminal B)—making a 7-night (8-day billed) cruise $224-$280 and a 14-night (15-day) cruise $420, with NO debit cards accepted and a lost-ticket charge up to $275. PortMiami has NO official Luggage Valet; off-site Miami lots ($6-$13/day) and Park & Cruise hotels now beat port garages sharply.",
+      "quick_check": {
+        "same_day_flight": "MIA Airport is 8.5 mi (20-38 min): 11:30 AM+ realistic with Self-Assist. FLL is 26 mi north (45-70 min, or Brightline rail from MiamiCentral): keep FLL flights >=1:00 PM.",
+        "parking_billing": "Oct 1, 2026 Hike: $28/day standard ($35/day Garage AA/B). 7nt = 8 days ($224-$280); 14nt = 15 days ($420). Credit cards/cash rules vary—NO debit cards; lost ticket up to $275.",
+        "luggage_valet": "Tier A/B Confirmed: Not offered at PortMiami. Store bags near Bayside / MiamiCentral Brightline Station for evening flights.",
+        "ada_wav_note": "Cruiser reports note UberWAV is unavailable in Miami; Miami-Dade County publishes an Accessible Taxi list running at standard meter rates (verify dispatch wait)."
+      },
+      "terminal_layout": "Dodge Island stretches east-west along Cruise Boulevard from Terminal V (Virgin Voyages) and Terminal J through County Terminals G, F, E, D, C to Norwegian Terminal B and Royal Caribbean Terminal A at the eastern tip. Terminals are too far apart to walk with suitcases—verify your exact terminal letter (A-V) before entering the tunnel or bridge.",
+      "parking_audit": "Following the October 1, 2026 rate hike, PortMiami is now one of the costliest drive-in ports in the US: $28/day at county garages and $35/day at Garage AA and Terminal B (7 nights = 8 billable days = $224-$280; 14 nights = 15 days = $420). Crucially, cruiser reports warn that debit cards are NOT accepted, lost tickets trigger up to a $275 fee, and ramp signage can skip levels (e.g. Ground straight to Levels 3-8). Off-site lots ($6-$13/day; Portside from ~$14.95/day) or Park & Cruise hotel packages can save $120-$200+ on 7-14 night sailings—photograph your garage letter & floor.",
+      "shuttle_and_rideshare": "Licensed Miami taxis to MIA ($32-$42 + tip) avoid peak 8:30-10:00 AM Dodge Island rideshare surges. For FLL flights, taking a 10-minute hop to MiamiCentral Brightline Station plus rail bypasses I-95 delays. Autonomous vehicles (Tesla Cybercab $5 promo / Waymo One) operate in core Miami (see our sister audit at robotaxi.webmaster-kazu.com), but Cybercab holds 2 carry-ons max.",
+      "luggage_and_debarkation_tips": "No official Luggage Valet operates at PortMiami. If your flight departs after 3:00 PM, pair a mainland Bayside/MiamiCentral luggage drop with Brickell or South Beach sightseeing—or choose a cruise-line Miami excursion that drops directly at MIA/FLL.",
+      "timeline_steps": [
+        {
+          "stage": "6:45-7:45 AM",
+          "event": "Clock 1: Self-Assist Walk-Off",
+          "note": "Clears Dodge Island before Port Blvd bridge backs up onto Biscayne Blvd."
+        },
+        {
+          "stage": "8:15-10:15 AM",
+          "event": "Clock 2: Multi-Ship Bridge Gridlock",
+          "note": "Rideshare waits hit 15-35 min; garage elevator queues peak."
+        },
+        {
+          "stage": "Parking Trap",
+          "event": "Garage Payment & Lost-Ticket Check",
+          "note": "No debit cards accepted; keep entry ticket secure (up to $275 lost-ticket max)."
+        },
+        {
+          "stage": "Curb -> MIA/FLL",
+          "event": "PortMiami Tunnel to I-395 / Brightline",
+          "note": "20-38 min to MIA; 45-70 min to FLL (or Brightline rail from MiamiCentral)."
+        }
+      ],
+      "transport_options": [
+        {
+          "option": "Metered Miami Taxi (to MIA)",
+          "tier": "B",
+          "tier_label": "Tier B Cruiser Ref",
+          "cost_range": "$32-$42 per cab + tip",
+          "wait_est": "5-15m taxi stand",
+          "best_for": "Surge-free direct transfer to MIA terminals"
+        },
+        {
+          "option": "Miami-Dade Accessible Taxi (WAV)",
+          "tier": "B",
+          "tier_label": "Tier B Reported",
+          "cost_range": "Standard meter rate (verify)",
+          "wait_est": "Pre-call / dispatch wait",
+          "best_for": "Wheelchair users (UberWAV reported unavailable in Miami)"
+        },
+        {
+          "option": "UberX / UberXL / Lyft",
+          "tier": "C",
+          "tier_label": "Tier C Dynamic Est.",
+          "cost_range": "$25-$58 (MIA) / $55-$95 (FLL)",
+          "wait_est": "12-30m peak wait",
+          "best_for": "Families heading to Brickell/South Beach hotels"
+        },
+        {
+          "option": "Official PortMiami Garages (Oct 2026)",
+          "tier": "B",
+          "tier_label": "Tier B/A Oct 2026 Hike",
+          "cost_range": "$28-$35/day (7nt=$224-$280)",
+          "wait_est": "3-6m walk · No debit",
+          "best_for": "Short 3-4 night trips prioritizing speed over cost"
+        },
+        {
+          "option": "Off-Site Cruise Parking + Shuttle",
+          "tier": "B",
+          "tier_label": "Tier B Market Range",
+          "cost_range": "$6-$15/day",
+          "wait_est": "20-40m shuttle loop",
+          "best_for": "Saving $120-$200+ on 7-14 night cruises"
+        },
+        {
+          "option": "Brightline Rail Split (to FLL)",
+          "tier": "A",
+          "tier_label": "Tier A Rail + Hop",
+          "cost_range": "$15-$29 rail + 10m hop",
+          "wait_est": "Hourly departures",
+          "best_for": "Avoiding I-95 gridlock to Fort Lauderdale"
+        }
+      ],
+      "suitability": {
+        "large_luggage_family": {
+          "status": "official",
+          "fit": "Good (Taxi / UberXL)",
+          "note": "Use minivan taxis or UberXL; never book 2-seat Cybercab with full checked cruise trunks."
+        },
+        "early_flight": {
+          "status": "rider",
+          "fit": "Limited (MIA) / Risky (FLL)",
+          "note": "11:30 AM+ safe for MIA via Self-Assist; avoid FLL flights before 1:00 PM."
+        },
+        "luggage_valet": {
+          "status": "official",
+          "fit": "Not Offered",
+          "note": "No PortMiami Luggage Valet; use Bayside/MiamiCentral bag storage or cruise tour."
+        },
+        "seniors_mobility": {
+          "status": "rider",
+          "fit": "Limited (Garage Signage)",
+          "note": "Multi-story garage elevator waits peak at 9 AM; photograph garage letter and level."
+        },
+        "wheelchair_wav": {
+          "status": "rider",
+          "fit": "Accessible Taxi (No UberWAV)",
+          "note": "UberWAV reported unavailable; use Miami-Dade Accessible Taxi directory (standard meter rate—verify dispatch lead time)."
+        },
+        "drive_and_park": {
+          "status": "rider",
+          "fit": "Expensive ($28-$35/day)",
+          "note": "Oct 2026 hike puts 7nt (8d) at $224-$280 and 14nt (15d) at $420; no debit cards; lost ticket up to $275."
+        }
+      },
+      "dossier_ref": "us-6port-bundle",
+      "map_config": {
+        "center": [
+          25.7755,
+          -80.172
+        ],
+        "zoom": 14,
+        "markers": [
+          {
+            "label": "Terminals A & B ($35/day)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 25.774,
+            "lng": -80.1618,
+            "desc": "Royal Caribbean (A) & NCL (B) — Garage AA/B reported at $35/day ($280 for 7nt/8d).",
+            "walk_note": "3-5m walk · No debit cards"
+          },
+          {
+            "label": "Terminals C-G ($28/day)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 25.7758,
+            "lng": -80.1725,
+            "desc": "County garages hiked to $28/day Oct 2026 ($224 for 7nt/8d; lost ticket up to $275).",
+            "walk_note": "Photo garage letter & floor"
+          },
+          {
+            "label": "Terminal V (Virgin)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 25.7785,
+            "lng": -80.1795,
+            "desc": "Virgin Voyages Terminal V on northwest Dodge Island.",
+            "walk_note": "Separate Rideshare curb"
+          },
+          {
+            "label": "MiamiCentral Brightline",
+            "type": "transit",
+            "status": "official",
+            "lat": 25.7805,
+            "lng": -80.196,
+            "desc": "Mainland rail hub for FLL transfers & daytime luggage storage.",
+            "walk_note": "10 min mainland hop"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "q": "How much is PortMiami cruise parking after the October 2026 increase?",
+          "a": "Standard PortMiami garages increased to $28/day on October 1, 2026, while Garage AA and Terminal B are reported at $35/day. Because 7-night cruises bill 8 calendar days, expect $224-$280 (and $420 for 14-night/15-day sailings). Debit cards are not accepted and lost tickets can incur up to a $275 fee."
+        },
+        {
+          "q": "Is UberWAV available at PortMiami for wheelchair users?",
+          "a": "Cruiser reports on Disabled Cruise Travel indicate UberWAV is generally unavailable in Miami; instead, Miami-Dade County maintains an Accessible Taxi list operating on standard metered rates. Verify lift capacity and pickup lead time directly before arrival."
+        }
+      ],
+      "sister_robotaxi_link": {
+        "label": "Miami Robotaxi Audit: PortMiami Cybercab (2 Carry-On Limit) vs. Waymo SUV",
+        "url": "https://robotaxi.webmaster-kazu.com/coverage/portmiami-cruise-terminal/",
+        "note": "Thinking of riding a $5 Tesla Cybercab or Waymo One from Dodge Island? Check our sister audit for live Miami wait stats, 2-carry-on Cybercab trunk limits, and MIA Airport median rules."
+      }
+    },
+    {
+      "slug": "seattle-pier-91",
+      "code": "SEA",
+      "name": "Seattle (Pier 91 & Pier 66)",
+      "state": "WA",
+      "airport_code": "SEA",
+      "airport_name": "Seattle-Tacoma International Airport (SEA)",
+      "airport_distance_mi": 17.5,
+      "airport_drive_min": "30-55 min",
+      "parking_daily_usd": 34,
+      "parking_billing_rule": "Seasonal pre-booked official rates (~$30-$38/day at Pier 91 surface lot + shuttle or Bell St Garage skybridge for Pier 66). Pre-book ahead of May-Sep Alaska peaks.",
+      "lost_ticket_max": "Pre-paid QR reservation required online during peak season.",
+      "verified_date": "2026-12-16",
+      "official_source_name": "Port of Seattle Official Free Port Valet & Cruise Parking",
+      "official_source_url": "https://www.portseattle.org/page/port-valet-enjoy-seattle-luggage-free",
+      "seo_title": "Seattle Pier 91 & 66 Exit Guide (2026): Free Port Valet & SEA",
+      "h1": "Seattle Cruise Port (Pier 91 & 66): Free Port Valet & SEA Audit",
+      "meta_description": "Seattle Pier 91 vs Pier 66 audit: FREE Port Valet to SEA (11:00 AM+ flights), Pier 91 5-8m rideshare walk, Link Light Rail ($3) & seasonal parking.",
+      "quick_answer": "Seattle is the ONLY major US cruise port with a FREE, port-funded Luggage Valet program (Port Valet) sending checked bags straight from your ship cabin to participating domestic SEA flights (typically 11:00 AM or later; standard airline bag fees still apply). Always verify whether you sail from Pier 91 (Smith Cove, 3 miles north of downtown) or Pier 66 (Bell Street waterfront).",
+      "quick_check": {
+        "same_day_flight": "30-55 min to SEA-TAC + heavy summer cruise-day TSA lines: keep SEA flights >=11:30 AM (Port Valet typically requires flights >=11:00 AM on participating airlines).",
+        "parking_billing": "Pre-book online ahead of May-Sep Alaska season (~$30-$38/day). Pier 91 is a surface lot + free shuttle; Pier 66 connects directly to Bell Street Garage via skybridge.",
+        "luggage_valet": "Tier A Official FREE: Port of Seattle funds Port Valet across participating lines (including Royal, Princess, HAL, Celebrity, NCL, Cunard) & domestic airlines.",
+        "ada_wav_note": "Pier 91 Rideshare lot is a 5-8 min uncovered walk; request the free port mobility golf cart at the exit. Link Light Rail offers level wheelchair boarding."
+      },
+      "terminal_layout": "Seattle divides Alaska sailings between Smith Cove Cruise Terminal at Pier 91 (Royal Caribbean, Princess, Holland America, Celebrity, Cunard—isolated 3 miles northwest of downtown with no walkable hotels) and Bell Street Pier 66 (Norwegian and Oceania—right on the downtown waterfront steps from Pike Place Market).",
+      "parking_audit": "At Pier 91, drop checked bags at the terminal loop first, park in the official Pier 91 surface lot, and take a 3-5 minute free shuttle back. At Pier 66, park in Bell Street Garage and cross the covered skybridge straight into check-in. Official lots sell out on summer weekends—reserve online weeks ahead.",
+      "shuttle_and_rideshare": "Pier 91 exits via a single Magnolia Bridge road, creating 15-35 minute rideshare bottlenecks and $65-$115+ SEA surges between 8:15 AM and 10:15 AM. Pre-booked shared shuttles (~$25-$35/pp) or taxis move steadier. From Pier 66, hands-free Port Valet passengers can walk 12-15 minutes to Westlake Station and ride Link Light Rail straight to SEA-TAC (~38 min, ~$3).",
+      "luggage_and_debarkation_tips": "Watch for the Port Valet enrollment form in your stateroom mid-cruise—once confirmed, airline tags and boarding passes arrive the last night and you skip baggage claim completely. International flyers excluded from Port Valet can use downtown/Pike Place luggage storage before afternoon flights.",
+      "timeline_steps": [
+        {
+          "stage": "Night Before",
+          "event": "Clock 1: FREE Port Valet Pickup",
+          "note": "Eligible bags leave cabin ~10 PM straight to SEA flights (11:00 AM+ cutoff)."
+        },
+        {
+          "stage": "7:00-8:00 AM",
+          "event": "Clock 2: Early Self-Assist Exit",
+          "note": "Clears Pier 91 before Magnolia Bridge rideshare surge builds."
+        },
+        {
+          "stage": "Exit -> Lot",
+          "event": "Pier 91 Rideshare Walk (5-8 min)",
+          "note": "Uncovered walk to rideshare lot; free mobility carts run for seniors/mobility needs."
+        },
+        {
+          "stage": "Pier -> SEA",
+          "event": "SR 99 Tunnel / I-5 or Link Rail",
+          "note": "30-55 min drive to SEA-TAC; summer weekend SEA TSA often exceeds 40 min."
+        }
+      ],
+      "transport_options": [
+        {
+          "option": "Port Valet (Ship-to-SEA Bags)",
+          "tier": "A",
+          "tier_label": "Tier A Official FREE",
+          "cost_range": "$0 port fee (airline fees apply)",
+          "wait_est": "Skip pier bag claim",
+          "best_for": "All eligible domestic Alaska cruisers flying from SEA"
+        },
+        {
+          "option": "Link Light Rail (via Westlake)",
+          "tier": "A",
+          "tier_label": "Tier A Official Transit",
+          "cost_range": "~$3/person (+ short P91 hop)",
+          "wait_est": "Every 8-10 min",
+          "best_for": "Hands-free Port Valet travelers bypassing I-5 traffic"
+        },
+        {
+          "option": "Shared Pier-to-SEA Shuttle",
+          "tier": "C",
+          "tier_label": "Tier C Est.",
+          "cost_range": "$25-$35/person",
+          "wait_est": "15-30m boarding",
+          "best_for": "1-2 travelers from Pier 91 avoiding rideshare surge"
+        },
+        {
+          "option": "UberX / Lyft / Taxi (to SEA)",
+          "tier": "C",
+          "tier_label": "Tier C Dynamic Est.",
+          "cost_range": "$55-$115+ (surge)",
+          "wait_est": "15-35m at Pier 91",
+          "best_for": "Groups of 3-4 heading straight to SEA or hotels"
+        },
+        {
+          "option": "Official Pier 91 / Bell St Garage",
+          "tier": "A",
+          "tier_label": "Tier A Pre-Book",
+          "cost_range": "$30-$38/day (seasonal)",
+          "wait_est": "5-10m shuttle (P91)",
+          "best_for": "Pacific Northwest drive-in cruisers"
+        }
+      ],
+      "suitability": {
+        "large_luggage_family": {
+          "status": "official",
+          "fit": "Best (FREE Port Valet)",
+          "note": "Port Valet eliminates checked-bag handling entirely on eligible domestic SEA flights."
+        },
+        "early_flight": {
+          "status": "rider",
+          "fit": "Limited",
+          "note": "Avoid pre-11:30 AM SEA flights due to Pier 91 exit congestion and heavy summer SEA TSA."
+        },
+        "luggage_valet": {
+          "status": "official",
+          "fit": "FREE (Best in US)",
+          "note": "Port of Seattle funds Port Valet across participating lines (incl. Cunard/Royal/Princess/HAL/NCL) for 11:00 AM+ flights."
+        },
+        "seniors_mobility": {
+          "status": "rider",
+          "fit": "Limited (Pier 91 Walk)",
+          "note": "Pier 91 rideshare lot is 5-8 min walk; request free port mobility golf cart at terminal doors."
+        },
+        "wheelchair_wav": {
+          "status": "official",
+          "fit": "Good (Carts + Link Rail)",
+          "note": "ADA shuttle buses & mobility carts serve Pier 91; Link Light Rail is level boarding; private WAV fares Tier D: Unverified."
+        },
+        "drive_and_park": {
+          "status": "official",
+          "fit": "Good (Must Pre-Book)",
+          "note": "Reserve ahead of May-Sep peaks; Pier 91 is surface lot + shuttle, Pier 66 is skybridge garage."
+        }
+      },
+      "dossier_ref": "us-6port-bundle",
+      "map_config": {
+        "center": [
+          47.62,
+          -122.365
+        ],
+        "zoom": 13,
+        "markers": [
+          {
+            "label": "Pier 91 (Smith Cove)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 47.6305,
+            "lng": -122.3815,
+            "desc": "Royal, Princess, HAL, Celebrity & Cunard. Free Port Valet eligible; 5-8m walk to Rideshare lot.",
+            "walk_note": "Free mobility carts available"
+          },
+          {
+            "label": "Pier 66 (Bell Street)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 47.6114,
+            "lng": -122.3506,
+            "desc": "NCL & Oceania waterfront terminal linked by skybridge to Bell St Garage.",
+            "walk_note": "12-15m walk to Link Rail"
+          },
+          {
+            "label": "Westlake Link Station",
+            "type": "transit",
+            "status": "official",
+            "lat": 47.6115,
+            "lng": -122.3375,
+            "desc": "Direct Link Light Rail to SEA-TAC (~38 min, ~$3) — best paired with FREE Port Valet.",
+            "walk_note": "Traffic-proof SEA rail"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "q": "Which flight times qualify for Seattle's free Port Valet?",
+          "a": "Participating airlines and cruise lines typically accept domestic SEA flights departing at or after ~11:00 AM on disembarkation day (exact cutoffs vary slightly by airline—confirm on your onboard enrollment form)."
+        },
+        {
+          "q": "Is Pier 91 walkable to downtown Seattle or Link Light Rail?",
+          "a": "No—Pier 91 sits 3 miles northwest across the Magnolia Bridge. Only Pier 66 (Bell Street) is walkable to downtown Seattle, Pike Place Market, and Westlake Link Station."
+        }
+      ]
+    },
+    {
+      "slug": "port-of-galveston",
+      "code": "GLS",
+      "name": "Port of Galveston",
+      "state": "TX",
+      "airport_code": "HOU/IAH",
+      "airport_name": "Houston Hobby (HOU) & Bush Intercontinental (IAH)",
+      "airport_distance_mi": 43.0,
+      "airport_drive_min": "45-95 min",
+      "parking_daily_usd": 19,
+      "parking_billing_rule": "Pre-paid official Port of Galveston lots ($15-$24/day) or private covered lots ($12-$20/day). Book online ahead of Texas weekend sailings; winter fog can delay return docking.",
+      "lost_ticket_max": "Online pre-paid license-plate/QR entry on official & private lots.",
+      "verified_date": "2026-12-16",
+      "official_source_name": "Port of Galveston Official Cruise Parking",
+      "official_source_url": "https://www.portofgalveston.com/91/Cruise-Parking-General-Information",
+      "seo_title": "Galveston Cruise Port Exit Guide (2026): HOU/IAH & Fog Risks",
+      "h1": "Port of Galveston Disembarkation, HOU/IAH Shuttles & Parking Audit",
+      "meta_description": "Galveston cruise exit audit: HOU (45-60m) vs IAH (70-95m) transfer costs, Terminals 10/25/28 parking, Nov-Mar sea fog risks & TABC exit checks.",
+      "quick_answer": "Galveston sits 43 miles from Houston Hobby (HOU, 45-60 min) and 70 miles from Bush Intercontinental (IAH, 70-95 min) across a single causeway (I-45). Between November and March, Gulf sea fog occasionally delays ship docking by 2-6 hours—book afternoon flights, choose HOU over IAH whenever possible, and note Galveston has NO official Luggage Valet.",
+      "quick_check": {
+        "same_day_flight": "Keep HOU flights >=12:00 PM and IAH flights >=1:30 PM (add wider buffers Nov-Mar for Galveston Bay fog delays and ongoing I-45 Gulf Freeway roadwork).",
+        "parking_billing": "Official Port of Galveston lots ($15-$24/day) & private covered lots ($12-$20/day) compete closely. Choose elevated/covered indoor parking in storm/hail season.",
+        "luggage_valet": "Tier A Official: Not offered at Port of Galveston. Plan direct airport shuttle or Strand hotel luggage hold.",
+        "ada_wav_note": "Pier 10 and Express Lots sit closest to terminal doors; 43-70 mile HOU/IAH WAV vans must be pre-booked (2026 WAV rates Tier D: Unverified)."
+      },
+      "terminal_layout": "Galveston operates Terminals 25 and 28 side-by-side next to historic Strand Street (Carnival, Disney, Princess) and Royal Caribbean's Terminal 10 roughly 1.3 miles east along Harborside Drive with its own dedicated Pier 10 parking lots and rideshare staging.",
+      "parking_audit": "Most Galveston cruisers drive in from Texas and neighboring states. Official lots (Express Lot, North Lot, South Lot, Pier 10 Lots) offer short walks or shuttles, while private covered garages (Lighthouse, EZ Cruise, Park N Cruise) protect cars from summer heat, hail, and coastal tides. Always pre-book online to lock lower daily rates and guaranteed spaces.",
+      "shuttle_and_rideshare": "Shared airport shuttles run ~$30-$45/pp to HOU and ~$40-$55/pp to IAH—far safer than relying on on-demand Uber/Lyft for 70-mile IAH trips, where driver cancellations are common. Groups of 3-4+ flying out of HOU often break even on UberXL ($95-$135) or a pre-booked private van.",
+      "luggage_and_debarkation_tips": "Texas Alcoholic Beverage Commission (TABC) officers enforce Texas state liquor and tobacco import taxes right outside Galveston CBP exits—declare bottles honestly to avoid exit delays. During Nov-Mar winter sailings, avoid non-refundable morning flights due to channel fog closures.",
+      "timeline_steps": [
+        {
+          "stage": "6:45-7:45 AM",
+          "event": "Clock 1: Self-Assist Walk-Off",
+          "note": "Essential for mid-day HOU flights and beating Harborside Dr shuttle queues."
+        },
+        {
+          "stage": "8:15-10:00 AM",
+          "event": "Clock 2: Peak Tag & Parking Waves",
+          "note": "Harborside Drive fills with off-site parking shuttles and charter buses."
+        },
+        {
+          "stage": "CBP + TABC",
+          "event": "Customs + Texas TABC Check",
+          "note": "15-35 min clearance (declare alcohol/tobacco per Texas rules)."
+        },
+        {
+          "stage": "Curb -> HOU/IAH",
+          "event": "I-45 Causeway Northbound",
+          "note": "45-60m to HOU; 70-95m to IAH (watch for winter fog & I-45 construction)."
+        }
+      ],
+      "transport_options": [
+        {
+          "option": "Shared Shuttle (HOU / IAH)",
+          "tier": "C",
+          "tier_label": "Tier C Operator Ref",
+          "cost_range": "$30-$55/person",
+          "wait_est": "15-35m scheduled",
+          "best_for": "1-2 flyers avoiding 70-mi IAH rideshare cancels"
+        },
+        {
+          "option": "UberX / UberXL / Lyft",
+          "tier": "C",
+          "tier_label": "Tier C Dynamic Est.",
+          "cost_range": "$65-$115 (HOU) / $110-$170 (IAH)",
+          "wait_est": "12-30m curb wait",
+          "best_for": "Groups of 3-4 flying from closer HOU Hobby"
+        },
+        {
+          "option": "Official Port of Galveston Lots",
+          "tier": "A",
+          "tier_label": "Tier A Official Portal",
+          "cost_range": "$15-$24/day (pre-paid)",
+          "wait_est": "Walkable or 5-10m shuttle",
+          "best_for": "Fastest walk-to-car exit at T10 / T25 / T28"
+        },
+        {
+          "option": "Private Covered Cruise Lots",
+          "tier": "B",
+          "tier_label": "Tier B Local Lots",
+          "cost_range": "$12-$20/day",
+          "wait_est": "10-20m shuttle",
+          "best_for": "Covered storm/hail protection on 7+ night sailings"
+        }
+      ],
+      "suitability": {
+        "large_luggage_family": {
+          "status": "rider",
+          "fit": "Good (Drive / Private Van)",
+          "note": "Drive-in lots or pre-booked vans avoid trunk crunches on 43-70 mile airport transfers."
+        },
+        "early_flight": {
+          "status": "rider",
+          "fit": "Risky (IAH & Winter Fog)",
+          "note": "Keep HOU >=12:00 PM and IAH >=1:30 PM; Nov-Mar Gulf fog can delay ship docking 2-6 hours."
+        },
+        "luggage_valet": {
+          "status": "official",
+          "fit": "Not Offered",
+          "note": "No official Port of Galveston ship-to-airport Luggage Valet."
+        },
+        "seniors_mobility": {
+          "status": "official",
+          "fit": "Good (Express / Pier 10)",
+          "note": "Closest walk-to-door lots; porters available inside baggage hall."
+        },
+        "wheelchair_wav": {
+          "status": "unverified",
+          "fit": "Pre-Book Required (Tier D)",
+          "note": "Pre-book HOU/IAH ramp vans early; live 2026 WAV rates are Tier D: Unverified."
+        },
+        "drive_and_park": {
+          "status": "official",
+          "fit": "Best (Texas Drive Hub)",
+          "note": "Wide choice of official and covered private lots; pre-book online ahead of weekend peaks."
+        }
+      },
+      "dossier_ref": "us-6port-bundle",
+      "map_config": {
+        "center": [
+          29.3105,
+          -94.792
+        ],
+        "zoom": 14,
+        "markers": [
+          {
+            "label": "Terminals 25 & 28",
+            "type": "terminal",
+            "status": "official",
+            "lat": 29.3097,
+            "lng": -94.798,
+            "desc": "Carnival, Disney & Princess terminals next to Strand St + Express/North Lots.",
+            "walk_note": "Walkable to Express Lot"
+          },
+          {
+            "label": "Terminal 10 (Royal)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 29.3132,
+            "lng": -94.7775,
+            "desc": "Royal Caribbean Terminal 10 + Pier 10 Parking Lots (1.3 mi east).",
+            "walk_note": "Separate Harborside entrance"
+          },
+          {
+            "label": "I-45 Causeway",
+            "type": "transit",
+            "status": "official",
+            "lat": 29.3025,
+            "lng": -94.822,
+            "desc": "Single island exit north to HOU (45-60m) and IAH (70-95m).",
+            "walk_note": "Single causeway bottleneck"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "q": "Which Houston airport is better for Galveston cruises: HOU or IAH?",
+          "a": "Houston Hobby (HOU) is ~27 miles closer (45-60 min vs 70-95 min for IAH), avoids Downtown Houston freeway traffic, and significantly lowers shuttle and rideshare fares."
+        },
+        {
+          "q": "Why should winter Galveston cruisers avoid morning return flights?",
+          "a": "Between November and March, dense Gulf sea fog occasionally closes the Galveston ship channel for several hours, pushing disembarkation into late morning or afternoon."
+        }
+      ]
+    },
+    {
+      "slug": "long-beach-los-angeles",
+      "code": "LGB/LAX",
+      "name": "Long Beach & Port of LA (San Pedro)",
+      "state": "CA",
+      "airport_code": "LGB/LAX",
+      "airport_name": "Long Beach (LGB) & Los Angeles (LAX)",
+      "airport_distance_mi": 22.0,
+      "airport_drive_min": "30-65 min",
+      "parking_daily_usd": 23,
+      "parking_billing_rule": "Long Beach attached 5-story garage (~$23/day ref., Carnival ONLY); San Pedro World Cruise Center open lots (~$22/day ref., all other lines). Confirm port before driving!",
+      "lost_ticket_max": "Verify current cashless gate lost-ticket rate at garage/lot kiosk.",
+      "verified_date": "2026-12-16",
+      "official_source_name": "Port of Los Angeles World Cruise Center",
+      "official_source_url": "https://www.portoflosangeles.org/recreation/cruise-center",
+      "seo_title": "Long Beach vs LA Cruise Port (2026): Terminals, LAX & Parking",
+      "h1": "Long Beach & Port of LA (San Pedro) Disembarkation & LAX Audit",
+      "meta_description": "Avoid mixing up Long Beach (Carnival ONLY) and San Pedro World Cruise Center (all other lines): LAX vs LGB timing, ~$22-$23 parking & no-Waymo notice.",
+      "quick_answer": "Southern California's #1 port-day mistake is driving to the wrong terminal across the harbor: Long Beach Cruise Terminal (beside the Queen Mary) serves Carnival Cruise Line EXCLUSIVELY, while Port of Los Angeles World Cruise Center in San Pedro (Berths 91-93, 6 miles west) serves Princess, NCL, Royal Caribbean, Viking, and Holland America. Neither port has Luggage Valet.",
+      "quick_check": {
+        "same_day_flight": "Long Beach Airport (LGB) is 20-30 min (11:00 AM+ workable). LAX is 35-65 min via I-110/I-405 + congested horseshoe loop: keep LAX flights >=12:30 PM.",
+        "parking_billing": "Long Beach: attached 5-story garage (~$23/day ref., Carnival only). San Pedro: surface lots facing Berths 92/93 (~$22/day ref.).",
+        "luggage_valet": "Tier A Official: Not offered at Long Beach or San Pedro. Store bags near Downtown Long Beach or take a post-cruise transfer tour for evening LAX flights.",
+        "ada_wav_note": "ADA spaces sit near Long Beach elevators and San Pedro crosswalks; Waymo does NOT serve LAX or either cruise port. Pre-book WAV vans (Tier D pricing)."
+      },
+      "terminal_layout": "Long Beach Cruise Terminal occupies the historic dome next to the Queen Mary at the end of Queens Highway (Carnival only). Six miles west across two harbor bridges lies the Port of Los Angeles World Cruise Center in San Pedro (Berths 91, 92, and 93), hosting all other major cruise brands.",
+      "parking_audit": "Both ports provide convenient on-site parking (~$22-$23/day reference—verify current port tariffs) that eliminates off-site shuttles. Note that Long Beach's Queens Highway peninsula backs up heavily between 10:00 AM and 12:00 PM when arriving and departing cars share one road.",
+      "shuttle_and_rideshare": "Long Beach Airport (LGB) is the calmest choice (20-30 min, ~$30-$48 Uber/taxi). For LAX (35-65 min via I-110/I-405), UberX/XL runs ~$48-$90+ and licensed port taxis charge ~$65-$85 + tip without surge. Note: Waymo One's Los Angeles geofence stops north of LAX and does NOT cover LAX, San Pedro, or Long Beach.",
+      "luggage_and_debarkation_tips": "Use CBP facial recognition during Self-Assist walk-off (7:15-8:15 AM) to beat I-405 northbound congestion toward LAX. Always double-check whether your driver typed 'Long Beach Cruise Terminal' or 'World Cruise Center San Pedro' before confirming pickup.",
+      "timeline_steps": [
+        {
+          "stage": "7:15-8:15 AM",
+          "event": "Clock 1: Self-Assist Walk-Off",
+          "note": "Clears CBP before I-110/I-405 northbound rush builds toward LAX."
+        },
+        {
+          "stage": "8:30-10:15 AM",
+          "event": "Clock 2: Peninsula Bottleneck Peak",
+          "note": "Queens Hwy (Long Beach) & Harbor Blvd (San Pedro) slow with overlapping waves."
+        },
+        {
+          "stage": "Pin Check",
+          "event": "Verify Long Beach vs. San Pedro",
+          "note": "6 miles apart across bridges—wrong GPS pin adds 15-25 min."
+        },
+        {
+          "stage": "Port -> LGB/LAX",
+          "event": "I-710 / I-110 / I-405 Corridor",
+          "note": "20-30m to LGB; 35-65m to LAX (plus LAX terminal loop traffic)."
+        }
+      ],
+      "transport_options": [
+        {
+          "option": "UberX / UberXL / Lyft",
+          "tier": "C",
+          "tier_label": "Tier C Dynamic Est.",
+          "cost_range": "$30-$48 (LGB) / $48-$90+ (LAX)",
+          "wait_est": "10-25m curb wait",
+          "best_for": "Direct door-to-door rides to LGB, LAX, or Anaheim"
+        },
+        {
+          "option": "Port Taxi (to LGB / LAX)",
+          "tier": "B",
+          "tier_label": "Tier B Cruiser Ref",
+          "cost_range": "$35-$50 (LGB) / $65-$85 (LAX)",
+          "wait_est": "5-12m taxi queue",
+          "best_for": "Surge-proof exit during multi-ship San Pedro waves"
+        },
+        {
+          "option": "Cruise Line LAX Coach",
+          "tier": "C",
+          "tier_label": "Tier C Est.",
+          "cost_range": "$30-$45/person",
+          "wait_est": "20-40m coach fill",
+          "best_for": "Solo travelers going straight to LAX terminals"
+        },
+        {
+          "option": "Official Port Garage / Lot",
+          "tier": "A",
+          "tier_label": "Tier A Official Ref",
+          "cost_range": "~$22-$23/day (7nt=8d ~$180)",
+          "wait_est": "2-5m walk (no shuttle)",
+          "best_for": "SoCal drive-in cruisers (verify Carnival vs. San Pedro)"
+        }
+      ],
+      "suitability": {
+        "large_luggage_family": {
+          "status": "official",
+          "fit": "Good",
+          "note": "Adjacent garage (Long Beach) and open lots (San Pedro) simplify family bag drop."
+        },
+        "early_flight": {
+          "status": "rider",
+          "fit": "Good (LGB) / Limited (LAX)",
+          "note": "LGB works at 11:00 AM+; keep LAX flights >=12:30 PM due to I-405 & LAX loop traffic."
+        },
+        "luggage_valet": {
+          "status": "official",
+          "fit": "Not Offered",
+          "note": "Neither Long Beach nor San Pedro offers ship-to-airport Luggage Valet."
+        },
+        "seniors_mobility": {
+          "status": "official",
+          "fit": "Good",
+          "note": "Short level walks from terminal exits to garages & pickup curbs."
+        },
+        "wheelchair_wav": {
+          "status": "unverified",
+          "fit": "Pre-Book WAV (Tier D)",
+          "note": "ADA spaces close to exits; Waymo does not serve LAX/ports; pre-book WAV vans (fares Tier D)."
+        },
+        "drive_and_park": {
+          "status": "official",
+          "fit": "Good (Verify Terminal!)",
+          "note": "Carnival ONLY at Long Beach Dome; all other major lines at San Pedro Berths 91-93."
+        }
+      },
+      "dossier_ref": "us-6port-bundle",
+      "map_config": {
+        "center": [
+          33.748,
+          -118.232
+        ],
+        "zoom": 12,
+        "markers": [
+          {
+            "label": "Long Beach (Carnival ONLY)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 33.751,
+            "lng": -118.1885,
+            "desc": "Long Beach Cruise Dome beside Queen Mary — Carnival Cruise Line EXCLUSIVELY.",
+            "walk_note": "Attached 5-story garage (~$23/day)"
+          },
+          {
+            "label": "San Pedro (All Other Lines)",
+            "type": "terminal",
+            "status": "official",
+            "lat": 33.746,
+            "lng": -118.277,
+            "desc": "Port of LA World Cruise Center (Berths 91-93) — Princess, NCL, Royal, HAL, Viking.",
+            "walk_note": "6 mi west across bridges"
+          },
+          {
+            "label": "Long Beach Airport (LGB)",
+            "type": "transit",
+            "status": "official",
+            "lat": 33.8177,
+            "lng": -118.1516,
+            "desc": "Fastest nearby airport (20-30 min vs 35-65 min to LAX).",
+            "walk_note": "Calmest security & curb"
+          }
+        ]
+      },
+      "faqs": [
+        {
+          "q": "Which cruise lines use Long Beach vs. the Port of Los Angeles (San Pedro)?",
+          "a": "Carnival Cruise Line sails exclusively from Long Beach Cruise Terminal (next to the Queen Mary). Princess, Norwegian, Royal Caribbean, Holland America, and Viking sail from the Port of Los Angeles World Cruise Center in San Pedro, 6 miles west."
+        },
+        {
+          "q": "Does Waymo serve LAX, Long Beach, or San Pedro cruise ports?",
+          "a": "No. As of December 2026, Waymo's Los Angeles service area stops north of LAX and does not serve LAX or either Southern California cruise port."
+        }
+      ],
+      "sister_robotaxi_link": {
+        "label": "Los Angeles Robotaxi Audit: Why Waymo Does Not Serve LAX, San Pedro, or Long Beach",
+        "url": "https://robotaxi.webmaster-kazu.com/coverage/los-angeles-airport-lax/",
+        "note": "Check our sister LA audit for current CPUC/LAWA LAX boundaries, FlyAway bus transfers, and where Waymo's Westside geofence actually starts."
+      }
+    }
+  ],
+  "luggage_valet_guide": {
+    "page_title": "US Cruise Port Luggage Valet Audit (2026): Official vs Reported",
+    "h1": "US Cruise Port Luggage Valet Audit: Official Rules vs. Contradictory Reports",
+    "meta_description": "Only 2 of the top 6 US cruise ports confirm Luggage Valet: Seattle (FREE Port Valet, 11 AM+) and Port Everglades (paid ~$29/pp, 11:20 AM+). Plus contradiction warnings.",
+    "quick_answer": "Among America's six busiest cruise homeports audited on December 16, 2026, only TWO confirm ship-to-airport Luggage Valet: Seattle (FREE Port Valet funded by the Port of Seattle for participating 11:00 AM+ SEA flights) and Port Everglades / Fort Lauderdale (paid vendor ~$29/pp for participating 11:20 AM+ flights; suite waivers reported). Elsewhere—including Cape Liberty—phone-agent answers and official FAQs frequently contradict each other (Guardrail G3).",
+    "contradiction_note": "Guardrail G3 Warning (Official FAQ vs. Phone Agent Contradictions): Cruisers regularly report phone agents quoting '$29 Luggage Valet' at ports whose official FAQs exclude it (for example, Cape Liberty / NY Metro port authority restrictions). Never plan an early tour or flight assuming Luggage Valet exists until onboard Guest Services confirms your specific sailing and airline.",
+    "comparison_rows": [
+      {
+        "port": "Seattle (Pier 91 & 66)",
+        "slug": "seattle-pier-91",
+        "official_state": "Official Confirmed (FREE)",
+        "reported_state": "Working across Royal, Princess, HAL, Celebrity, NCL, Cunard",
+        "unverified_gap": "Exact seasonal airline cutoff adjustments",
+        "cost_cutoff": "$0 port fee (airline bag fees apply) · Flights >=11:00 AM"
+      },
+      {
+        "port": "Port Everglades (FLL)",
+        "slug": "port-everglades",
+        "official_state": "Line-Dependent (Paid Vendor)",
+        "reported_state": "~$29/pp on Celebrity/Royal/HAL; complimentary in select suites",
+        "unverified_gap": "Participating carrier list varies by sailing",
+        "cost_cutoff": "~$29/pp + airline fees · Flights >=11:20 AM"
+      },
+      {
+        "port": "Port Canaveral, FL",
+        "slug": "port-canaveral",
+        "official_state": "Not Offered",
+        "reported_state": "Cruisers use MCO shuttles, day rooms, or rental trunks",
+        "unverified_gap": "None",
+        "cost_cutoff": "N/A — no port-wide valet to MCO"
+      },
+      {
+        "port": "PortMiami, FL",
+        "slug": "portmiami",
+        "official_state": "Not Offered",
+        "reported_state": "Cruisers confirm no PortMiami valet; use Bayside/MiamiCentral storage",
+        "unverified_gap": "Occasional confusion with FLL Port Everglades valet",
+        "cost_cutoff": "N/A — no official PortMiami valet"
+      },
+      {
+        "port": "Port of Galveston, TX",
+        "slug": "port-of-galveston",
+        "official_state": "Not Offered",
+        "reported_state": "No ship-to-HOU/IAH valet reported",
+        "unverified_gap": "None",
+        "cost_cutoff": "N/A — direct airport shuttle or Strand hold"
+      },
+      {
+        "port": "Long Beach & San Pedro, CA",
+        "slug": "long-beach-los-angeles",
+        "official_state": "Not Offered",
+        "reported_state": "No valet at Long Beach Dome or San Pedro",
+        "unverified_gap": "None",
+        "cost_cutoff": "N/A — use Long Beach waterfront storage or tour"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Why do phone representatives sometimes say Luggage Valet is available when regular cruisers say it is not?",
+        "a": "Call-center scripts often generalize fleet-wide policies without checking local port-authority rules (a frequent conflict reported at NY/NJ Cape Liberty and Miami). Treat onboard Guest Services confirmation mid-cruise as the only binding answer."
+      },
+      {
+        "q": "Is Luggage Valet free if I book a suite?",
+        "a": "At Seattle, Port Valet is free for ALL eligible cabins regardless of room class. At Port Everglades, several suite cruisers report the ~$29 vendor fee being waived as a suite perk—verify inside your cruise line's current suite benefits."
+      }
+    ]
+  },
+  "data_export_page": {
+    "page_title": "Open Curb & Disembarkation Data Export (CDS 1.1 CSV / JSON)",
+    "h1": "Open Cruise Curb & Transfer Data Export (CDS 1.1 Format)",
+    "meta_description": "Download free Curb Data Specification (CDS 1.1)-aligned CSV & JSON datasets of audited US cruise port terminals, 8-day parking math, Luggage Valet flags & walk notes.",
+    "quick_answer": "Port Exit Atlas publishes audited cruise-terminal curb coordinates, airport transfer distances, daily parking tariffs, Luggage Valet status, and verification dates as free open CSV and JSON exports structured to align with the Open Mobility Foundation's Curb Data Specification (CDS 1.1)."
+  },
+  "about": {
+    "page_title": "About & Editorial Independence | Port Exit Atlas",
+    "meta_description": "About Port Exit Atlas and developer Kazutaka Kobayashi (webmaster-kazu): reader-funded cruise port logistics audits using the same Tier A/B/C/D standard as robotaxi.webmaster-kazu.com.",
+    "intro": "Disembarkation morning is a race against three different clocks—self-assist walk-off, numbered baggage waves, and fill-to-depart shuttles—compounded by unannounced garage rate hikes and contradictory Luggage Valet advice. Port Exit Atlas applies the exact Tier A/B/C/D audit discipline pioneered on our sister project (robotaxi.webmaster-kazu.com) to US cruise ports.",
+    "developer": {
+      "initials": "KK",
+      "name": "Kazutaka Kobayashi",
+      "handle": "webmaster-kazu",
+      "role": "Independent Mobility & Travel Utility Builder (webmaster-kazu)",
+      "bio": "Building zero-bloat, privacy-first static geographic tools and audited decision guides using Python, vanilla JS, Leaflet, and Cloudflare Pages/KV—reader-funded via direct printable dossiers rather than sponsored rankings.",
+      "url": "https://webmaster-kazu.com/"
+    }
+  }
+}

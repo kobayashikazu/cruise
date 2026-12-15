@@ -1,0 +1,1150 @@
+#!/usr/bin/env python3
+"""
+Port Exit Atlas (v2) — Zero-Dependency SSG Builder & Quality Gate (Cloudflare Pages)
+Rebuilt from the 2026-12-16 Deep-Dive Audit:
+- Monetization T0: Direct Payhip PDF Dossiers ($9 single port / $19 6-port / $12 P4 WAV / $49-$99 P5 Agent License)
+- High-Value Target Pages: /accessibility/ (P4 Neutral Audit) + /for-travel-agents/ (P5 B2B) + /dossiers/ (Payhip Hub)
+- Printable Ready-to-Sell Dossier HTML: dist/dossiers/port-canaveral-dossier-2026-12.html (Print -> Save as PDF for Payhip)
+- Accurate 2026 Port Math: Port Canaveral $20/day + tax (8-day = $160+, card-only, 10 AM gates), PortMiami Oct 2026 hike ($28-$35/day, no debit, $275 lost ticket)
+- Strict Guardrails F1-F4 + G1-G5 enforced by automated Anti-Doorway, Anti-Fear-Mongering & XML Quality Gates
+- Open Curb Data Specification (CDS 1.1)-aligned CSV & JSON export
+"""
+
+import csv
+import html
+import io
+import itertools
+import json
+import re
+import shutil
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_PATH = BASE_DIR / "data" / "ports_data.json"
+DIST_DIR = BASE_DIR / "dist"
+ROOT_INDEX_SRC = BASE_DIR / "index.html"
+
+MIN_UNIQUE_WORDS_PORT = 200
+MAX_JACCARD_SIMILARITY = 0.25
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+HTTPS_URL_RE = re.compile(r"^https://[^\s]+$")
+
+# Guardrail G4 (Anti-fear-mongering) + v2 Correction Guard
+FORBIDDEN_COPY_PATTERNS = [
+    re.compile(r"you will miss your flight unless", re.IGNORECASE),
+    re.compile(r"don't get stranded without buying", re.IGNORECASE),
+    re.compile(r"guaranteed to save you from missing", re.IGNORECASE),
+    re.compile(r"post on cruise critic", re.IGNORECASE),
+]
+
+REQUIRED_PORT_FIELDS = [
+    "slug", "code", "name", "state", "airport_code", "airport_name",
+    "parking_daily_usd", "parking_billing_rule", "lost_ticket_max",
+    "verified_date", "official_source_name", "official_source_url",
+    "seo_title", "h1", "meta_description", "quick_answer", "quick_check",
+    "terminal_layout", "parking_audit", "shuttle_and_rideshare",
+    "luggage_and_debarkation_tips", "timeline_steps", "transport_options",
+    "suitability", "dossier_ref", "map_config", "faqs",
+]
+
+ROBOTS_INDEX = "index, follow, max-image-preview:large"
+ROBOTS_NOINDEX = "noindex, follow"
+
+CRITICAL_CSS = """
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#0b5d7a;--accent-soft:#ecfeff;--ta-bg:#dcfce7;--ta-ink:#166534;--tb-bg:#e0f2fe;--tb-ink:#075985;--tc-bg:#fef3c7;--tc-ink:#92400e;--td-bg:#fee2e2;--td-ink:#991b1b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+header{background:#0b2538;color:#fff;padding:14px 20px}
+header nav{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header nav .links{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+header a{color:#e2e8f0;text-decoration:none;font-size:13.5px}
+header a:hover{color:#fff;text-decoration:underline}
+header a.brand{font-weight:800;color:#fff;font-size:16px}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.crumb a{color:var(--accent);text-decoration:none}
+h1{font-size:clamp(25px,3.8vw,35px);line-height:1.2;margin:0 0 10px}
+h2{font-size:21px;margin:32px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-size:16.5px;margin:14px 0 6px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:16px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;margin:0 6px 4px 0}
+.tier-a{background:var(--ta-bg);color:var(--ta-ink)}
+.tier-b{background:var(--tb-bg);color:var(--tb-ink)}
+.tier-c{background:var(--tc-bg);color:var(--tc-ink)}
+.tier-d{background:var(--td-bg);color:var(--td-ink)}
+.answer-box{background:var(--accent-soft);border-left:4px solid var(--accent);padding:15px 18px;border-radius:8px;margin:16px 0}
+.answer-box strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:4px}
+.quick-check{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 20px}
+.qc-item{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:9px;padding:11px 13px;font-size:13px}
+.qc-item strong{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card a{color:var(--accent);font-weight:600;text-decoration:none}
+.card a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0;font-size:13.5px}
+th,td{padding:10px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+.cta{display:inline-block;background:var(--accent);color:#fff;padding:9px 15px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:8px}
+.cta:hover{opacity:.92}
+.cta-sec{display:inline-block;border:1px solid var(--accent);background:#fff;color:var(--accent);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:8px}
+.cta-sec:hover{background:var(--accent-soft)}
+.firewall-box{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;padding:15px 17px;border-radius:9px;margin:20px 0}
+.dossier-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.dossier-price{font-size:24px;font-weight:800;color:#0b2538;margin:4px 0}
+.port-map-sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin:18px 0}
+.port-map-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.port-map-head h2{margin:0;border:none;padding:0;font-size:18px}
+.port-map-wrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#e2e8f0;height:350px}
+#portMap{width:100%;height:350px}
+.port-map-tools{position:absolute;top:10px;right:10px;z-index:450;display:flex;gap:6px}
+.port-map-tools button{border:1px solid #cbd5e1;background:rgba(255,255,255,.94);color:#0f172a;padding:5px 9px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer}
+.p-pin-reset{background:transparent!important;border:none!important}
+.p-pin{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.35);font-weight:800;font-size:12px;position:relative}
+.p-pin.t-terminal{background:#0b5d7a}.p-pin.t-transit{background:#1d4ed8}.p-pin.t-shift{background:#d97706}
+.p-pin-tag{position:absolute;top:29px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(15,23,42,.88);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;pointer-events:none}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:10px 0}
+.faq-item h3{margin-top:0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f1f5f9;padding:2px 6px;border-radius:4px}
+footer{max-width:1080px;margin:0 auto;padding:24px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none}
+@media (max-width:720px){table{display:block;overflow-x:auto}}
+""".strip()
+
+
+def esc(v) -> str:
+    return html.escape(str(v), quote=True)
+
+
+def rel_url(base_path: str, *segs: str, trailing_slash: bool = True) -> str:
+    clean = [s.strip("/") for s in segs if s and s.strip("/")]
+    prefix = base_path.rstrip("/")
+    path = prefix + ("/" + "/".join(clean) if clean else "")
+    if not path:
+        return "/"
+    return f"{path}/" if trailing_slash else path
+
+
+def abs_url(domain: str, base_path: str, *segs: str, trailing_slash: bool = True) -> str:
+    return domain.rstrip("/") + rel_url(base_path, *segs, trailing_slash=trailing_slash)
+
+
+def tokenize(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def shingles(tokens: list[str], n: int = 3) -> set[tuple[str, ...]]:
+    return {tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1)} if len(tokens) >= n else set()
+
+
+def jaccard(a: set, b: set) -> float:
+    return (len(a & b) / len(a | b)) if (a and b) else 0.0
+
+
+def extract_port_text(port: dict) -> str:
+    parts = [
+        port.get("quick_answer", ""),
+        port.get("terminal_layout", ""),
+        port.get("parking_audit", ""),
+        port.get("shuttle_and_rideshare", ""),
+        port.get("luggage_and_debarkation_tips", ""),
+    ]
+    for faq in port.get("faqs", []):
+        parts.extend([faq.get("q", ""), faq.get("a", "")])
+    return " ".join(parts)
+
+
+def evaluate_ports_quality(ports: list[dict]) -> dict:
+    report = {}
+    shingle_map = {}
+    warnings = []
+
+    for p in ports:
+        slug = p["slug"]
+        reasons = []
+        for f in REQUIRED_PORT_FIELDS:
+            if p.get(f) is None or p.get(f) == "":
+                reasons.append(f"missing_field:{f}")
+        if not HTTPS_URL_RE.match(str(p.get("official_source_url", ""))):
+            reasons.append("invalid_or_missing_https_official_source_url")
+        if not DATE_RE.match(str(p.get("verified_date", ""))):
+            reasons.append("invalid_or_missing_verified_date")
+        if len(str(p.get("seo_title", ""))) > 62:
+            reasons.append(f"seo_title_too_long:{len(p.get('seo_title', ''))}")
+        text = extract_port_text(p)
+        tokens = tokenize(text)
+        if len(tokens) < MIN_UNIQUE_WORDS_PORT:
+            reasons.append(f"low_unique_words:{len(tokens)}<{MIN_UNIQUE_WORDS_PORT}")
+        shingle_map[slug] = shingles(tokens, 3)
+        report[slug] = {"unique_words": len(tokens), "reasons": reasons, "passed": not reasons}
+
+    for a, b in itertools.combinations(shingle_map.keys(), 2):
+        sim = jaccard(shingle_map[a], shingle_map[b])
+        if sim > MAX_JACCARD_SIMILARITY:
+            msg = f"port_similarity_high:{a}<->{b}={sim:.3f}"
+            warnings.append(msg)
+            for k in (a, b):
+                report[k]["reasons"].append(msg)
+                report[k]["passed"] = False
+
+    return {"ports": report, "pairwise_warnings": warnings}
+
+
+def audit_forbidden_copy(dist_dir: Path) -> list[str]:
+    hits = []
+    for html_file in dist_dir.rglob("*.html"):
+        text = html_file.read_text(encoding="utf-8", errors="ignore")
+        for pat in FORBIDDEN_COPY_PATTERNS:
+            if pat.search(text):
+                hits.append(f"{html_file.relative_to(dist_dir)} matched {pat.pattern}")
+    return hits
+
+
+def status_badge(status: str) -> str:
+    m = {
+        "official": ("tier-a", "Official Confirmed"),
+        "rider": ("tier-b", "Cruiser Reported"),
+        "unverified": ("tier-d", "Tier D: Unverified"),
+    }
+    cls, lbl = m.get(status, ("tier-c", "Estimate"))
+    return f'<span class="badge {cls}">{lbl}</span>'
+
+
+def render_shell(*, site: dict, base_path: str, title: str, desc: str, canonical: str, robots: str, json_ld: dict, body: str) -> str:
+    ld_str = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":"))
+    return f"""<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="{esc(robots)}">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(site['name'])}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta name="twitter:card" content="summary">
+<style>{CRITICAL_CSS}</style>
+<script type="application/ld+json">{ld_str}</script>
+</head>
+<body>
+<header>
+  <nav aria-label="Primary">
+    <a class="brand" href="{esc(rel_url(base_path))}">{esc(site['name'])}</a>
+    <div class="links">
+      <a href="{esc(rel_url(base_path))}">Calculator</a>
+      <a href="{esc(rel_url(base_path, 'ports'))}">6 Ports</a>
+      <a href="{esc(rel_url(base_path, 'luggage-valet'))}">Luggage Valet</a>
+      <a href="{esc(rel_url(base_path, 'accessibility'))}">Accessibility (WAV)</a>
+      <a href="{esc(rel_url(base_path, 'for-travel-agents'))}">Travel Agents</a>
+      <a href="{esc(rel_url(base_path, 'dossiers'))}">PDF Dossiers ($9)</a>
+      <a href="{esc(rel_url(base_path, 'data-export'))}">CDS Data</a>
+      <a href="{esc(rel_url(base_path, 'methodology'))}">Methodology</a>
+    </div>
+  </nav>
+</header>
+<main>
+{body}
+</main>
+<footer>
+  <p><strong>Reader-Funded Editorial Firewall:</strong> {esc(site['methodology_note'])} <a href="{esc(rel_url(base_path, 'methodology'))}">Read F1-F4 &amp; G1-G5 Rules &rarr;</a></p>
+  <p>Audited <time datetime="{esc(site['updated_date'])}">{esc(site['updated_date'])}</time> &middot; Sister audit: <a href="{esc(site['sister_site_url'])}" target="_blank" rel="noopener noreferrer">{esc(site['sister_site_name'])} &nearr;</a> &middot; <a href="{esc(rel_url(base_path, 'about'))}">About</a> &middot; <a href="{esc(rel_url(base_path, 'sitemap.xml', trailing_slash=False))}">Sitemap</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</body>
+</html>
+"""
+
+
+def render_port_map_embed(port: dict) -> str:
+    mc = port["map_config"]
+    safe_json = json.dumps(mc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f"""
+<section class="port-map-sec" aria-label="Interactive {esc(port['name'])} Terminal &amp; Transit Map">
+  <div class="port-map-head">
+    <h2>Interactive {esc(port['name'])} Terminal, Garage &amp; Airport Corridor Map</h2>
+    <a class="cta" style="margin:0;padding:7px 12px;font-size:13px" href="/#{esc(port['slug'])}">Open Same-Day Flight &amp; 8-Day Parking Calculator &rarr;</a>
+  </div>
+  <div class="port-map-wrap" id="portMapWrap">
+    <div class="port-map-tools">
+      <button id="pmTileBtn" type="button">Esri Map</button>
+      <button id="pmResetBtn" type="button">Recenter</button>
+    </div>
+    <div id="portMap" aria-label="{esc(port['name'])} Terminal Map"></div>
+  </div>
+</section>
+<script>
+(function(){{
+  "use strict";
+  var cfg = {safe_json};
+  var map = null, tile = null, tileMode = "osm", loaded = false;
+  var glyphs = {{terminal:"&#9875;",transit:"&#9992;",shift:"!"}};
+  function esc(s){{return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}}
+  function attachTiles(){{
+    if(!map||!window.L) return;
+    if(tile) map.removeLayer(tile);
+    var u = tileMode==="osm"
+      ? "https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png"
+      : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{{z}}/{{y}}/{{x}}";
+    var a = tileMode==="osm" ? "&copy; OpenStreetMap contributors" : "Tiles &copy; Esri";
+    tile = L.tileLayer(u,{{maxZoom:19,attribution:a}}).addTo(map);
+  }}
+  function initMap(){{
+    if(map||!window.L) return;
+    map = L.map("portMap",{{scrollWheelZoom:false}}).setView(cfg.center, cfg.zoom||13);
+    attachTiles();
+    (cfg.markers||[]).forEach(function(mk, i){{
+      var icon = L.divIcon({{
+        className:"p-pin-reset",
+        html:'<div class="p-pin t-'+esc(mk.type||"terminal")+'">'+(glyphs[mk.type]||"&#9875;")+'<span class="p-pin-tag">'+esc(mk.label)+'</span></div>',
+        iconSize:[28,28], iconAnchor:[14,14], popupAnchor:[0,-16]
+      }});
+      var pop = '<strong>'+esc(mk.label)+'</strong><div style="margin:4px 0">'+esc(mk.desc)+'</div>'
+        + (mk.walk_note ? '<div style="font-size:12px;font-weight:700;color:#0b5d7a">'+esc(mk.walk_note)+'</div>' : '');
+      var m = L.marker([mk.lat, mk.lng],{{icon:icon}}).bindPopup(pop).addTo(map);
+      if(i===0) m.openPopup();
+    }});
+    document.getElementById("pmTileBtn").addEventListener("click", function(e){{
+      tileMode = tileMode==="osm" ? "esri" : "osm";
+      e.target.textContent = tileMode==="osm" ? "Esri Map" : "OSM Map";
+      attachTiles();
+    }});
+    document.getElementById("pmResetBtn").addEventListener("click", function(){{
+      map.setView(cfg.center, cfg.zoom||13, {{animate:true}});
+    }});
+    setTimeout(function(){{ if(map) map.invalidateSize(); }}, 200);
+  }}
+  function loadLeaflet(){{
+    if(window.L){{ initMap(); return; }}
+    if(loaded) return;
+    loaded = true;
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+    document.head.appendChild(css);
+    var js = document.createElement("script");
+    js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+    js.onload = initMap;
+    document.head.appendChild(js);
+  }}
+  var wrap = document.getElementById("portMapWrap");
+  if("IntersectionObserver" in window && wrap){{
+    var obs = new IntersectionObserver(function(es){{
+      if(es[0].isIntersecting){{ obs.disconnect(); loadLeaflet(); }}
+    }}, {{rootMargin:"180px"}});
+    obs.observe(wrap);
+  }} else {{
+    loadLeaflet();
+  }}
+}})();
+</script>
+"""
+
+
+def render_ports_hub(site: dict, base_path: str, ports: list[dict], report: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "ports")
+    title = f"6 Major US Cruise Port Exit & Parking Audits (Dec 2026) | {site['name']}"
+    desc = "Compare 8-day garage billing, same-day airport drive times, Luggage Valet status & WAV rules across Port Canaveral, Port Everglades, PortMiami, Seattle, Galveston & LA."
+
+    rows = []
+    cards = []
+    for p in ports:
+        if not report["ports"][p["slug"]]["passed"]:
+            continue
+        href = rel_url(base_path, "ports", p["slug"])
+        valet_fit = p["suitability"]["luggage_valet"]["fit"]
+        v_cls = "tier-a" if "FREE" in valet_fit else ("tier-b" if "Paid" in valet_fit else "tier-d")
+        eight_day = p["parking_daily_usd"] * 8
+        rows.append(
+            f"<tr>"
+            f"<td><strong><a href=\"{esc(href)}\">{esc(p['name'])}, {esc(p['state'])}</a></strong></td>"
+            f"<td>{esc(p['airport_code'])} ({esc(p['airport_distance_mi'])} mi · {esc(p['airport_drive_min'])})</td>"
+            f"<td><strong>${esc(p['parking_daily_usd'])}/day</strong><br><small>7nt=8d: ~${eight_day}</small></td>"
+            f"<td><span class=\"badge {v_cls}\">{esc(valet_fit)}</span></td>"
+            f"<td><time datetime=\"{esc(p['verified_date'])}\">{esc(p['verified_date'])}</time></td>"
+            f"</tr>"
+        )
+        cards.append(
+            f'<article class="card">'
+            f'<span class="badge tier-a">Audited {esc(p["verified_date"])}</span>'
+            f'<span class="badge {v_cls}">Valet: {esc(valet_fit)}</span>'
+            f'<h3><a href="{esc(href)}">{esc(p["name"])}, {esc(p["state"])}</a></h3>'
+            f'<p>{esc(p["quick_answer"])}</p>'
+            f'</article>'
+        )
+
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; 6 US Cruise Ports</div>
+<h1>Audited US Cruise Port Disembarkation Matrix (Dec 2026)</h1>
+<div class="meta">6 major US homeports audited {esc(site['updated_date'])} &middot; Arrival + departure day parking math (7 nights = 8 billable days)</div>
+
+<table>
+  <thead>
+    <tr><th>Cruise Port</th><th>Nearest Airport &amp; Drive</th><th>Official Parking (7nt=8d)</th><th>Luggage Valet</th><th>Audited</th></tr>
+  </thead>
+  <tbody>{''.join(rows)}</tbody>
+</table>
+
+<h2>Detailed Port-by-Port Audits</h2>
+<div class="grid">{''.join(cards)}</div>
+"""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "CollectionPage", "name": title, "url": url, "dateModified": site["updated_date"]},
+            {
+                "@type": "Dataset",
+                "name": "US Cruise Port Disembarkation, 8-Day Parking & Luggage Valet Audit (Dec 2026)",
+                "description": desc,
+                "url": url,
+                "dateModified": site["updated_date"],
+                "variableMeasured": ["Airport Distance", "8-Day Parking Cost", "Luggage Valet Status", "Three Disembarkation Clocks"]
+            }
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=title, desc=desc, canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dict], products_by_id: dict, other_ports: list[dict], passed: bool) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "ports", port["slug"])
+    title = port["seo_title"]
+    desc = port["meta_description"]
+
+    qc = port["quick_check"]
+    timeline_rows = "\n".join(
+        f"<tr><td><strong>{esc(t['stage'])}</strong></td><td>{esc(t['event'])}</td><td>{esc(t['note'])}</td></tr>"
+        for t in port["timeline_steps"]
+    )
+    opt_rows = "\n".join(
+        f"<tr>"
+        f"<td><strong>{esc(o['option'])}</strong></td>"
+        f"<td><span class=\"badge tier-{esc(o['tier'].lower())}\">{esc(o['tier_label'])}</span></td>"
+        f"<td><strong>{esc(o['cost_range'])}</strong></td>"
+        f"<td>{esc(o['wait_est'])}</td>"
+        f"<td>{esc(o['best_for'])}</td>"
+        f"</tr>"
+        for o in port["transport_options"]
+    )
+    suit_rows = "\n".join(
+        f"<tr>"
+        f"<td><strong>{esc(sc['label'])}</strong><br><small>{esc(sc['question'])}</small></td>"
+        f"<td>{status_badge(port['suitability'][sc['id']]['status'])} <strong>{esc(port['suitability'][sc['id']]['fit'])}</strong></td>"
+        f"<td>{esc(port['suitability'][sc['id']]['note'])}</td>"
+        f"</tr>"
+        for sc in scenarios
+    )
+    dossier = products_by_id.get(port.get("dossier_ref", ""), products_by_id["us-6port-bundle"])
+    sister_html = ""
+    sr = port.get("sister_robotaxi_link")
+    if isinstance(sr, dict):
+        sister_html = (
+            f'<div class="card" style="margin-top:16px;border-left:4px solid #0f766e;background:#f0fdfa">'
+            f'<span class="badge tier-b">Sister Mobility Audit · robotaxi.webmaster-kazu.com</span>'
+            f'<h3 style="margin:4px 0">{esc(sr["label"])}</h3>'
+            f'<p style="margin:0 0 8px;font-size:13.5px">{esc(sr["note"])}</p>'
+            f'<a class="cta" style="margin:0;background:#0f766e" href="{esc(sr["url"])}" target="_blank" rel="noopener noreferrer">Open Autonomous Ride Audit &nearr;</a>'
+            f'</div>'
+        )
+    faq_html = "\n".join(
+        f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>'
+        for f in port["faqs"]
+    )
+    other_links = "".join(
+        f'<li><a href="{esc(rel_url(base_path, "ports", op["slug"]))}">{esc(op["name"])}, {esc(op["state"])}</a> ({esc(op["airport_code"])} · ${esc(op["parking_daily_usd"])}/day)</li>'
+        for op in other_ports
+    )
+
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; <a href="{esc(rel_url(base_path, 'ports'))}">6 Cruise Ports</a> &rsaquo; {esc(port['name'])}, {esc(port['state'])}</div>
+<h1>{esc(port['h1'])}</h1>
+<div class="meta">
+  <span class="badge tier-a">Audited {esc(port['verified_date'])}</span>
+  Primary Airport: <strong>{esc(port['airport_name'])}</strong> ({esc(port['airport_distance_mi'])} mi · {esc(port['airport_drive_min'])})
+</div>
+
+<div class="answer-box"><strong>Quick Disembarkation Verdict</strong>{esc(port['quick_answer'])}</div>
+
+<section class="quick-check" aria-label="At-a-Glance Port Summary">
+  <div class="qc-item"><strong>1. Same-Day Flight &amp; 3 Clocks</strong>{esc(qc['same_day_flight'])}</div>
+  <div class="qc-item"><strong>2. Parking &amp; 8-Day Billing</strong>{esc(qc['parking_billing'])}</div>
+  <div class="qc-item"><strong>3. Luggage Valet Status</strong>{esc(qc['luggage_valet'])} <a href="{esc(rel_url(base_path, 'luggage-valet'))}" style="color:var(--accent);font-weight:700">6-Port Audit &rarr;</a></div>
+  <div class="qc-item"><strong>4. Accessibility / WAV Note</strong>{esc(qc['ada_wav_note'])} <a href="{esc(rel_url(base_path, 'accessibility'))}" style="color:var(--accent);font-weight:700">P4 Audit &rarr;</a></div>
+</section>
+
+{render_port_map_embed(port)}
+
+<h2>Objective Transfer &amp; Parking Comparison (Official vs. Observed vs. Estimate)</h2>
+<table>
+  <thead><tr><th>Option</th><th>Provenance Tier</th><th>Cost Range (Observed / Official)</th><th>Wait / Walk Note</th><th>Best For</th></tr></thead>
+  <tbody>{opt_rows}</tbody>
+</table>
+<p><small><strong>Official Port Source ({esc(port['verified_date'])}):</strong> <a href="{esc(port['official_source_url'])}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600">{esc(port['official_source_name'])} &nearr;</a> &middot; <strong>Lost-Ticket Policy:</strong> {esc(port['lost_ticket_max'])}</small></p>
+
+<section class="firewall-box" aria-label="Optional Printable Dossier (Strictly Below Objective Table)">
+  <div><span class="badge tier-c">Editorial Firewall F2 · Optional Reader-Funded PDF</span></div>
+  <h3 style="margin:6px 0 4px">Need a Printable 1-Page Sheet for {esc(port['name'])}? — {esc(dossier['title'])} ({esc(dossier['price'])})</h3>
+  <p style="margin:0;font-size:13px;color:#92400e">Not a generic planner: a concise, dated audit with the three disembarkation clocks, 8-day garage billing math, same-day flight back-calculation, and a 1-page offline terminal checklist. All core facts on this page remain free to read.</p>
+  <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px">
+    <a class="cta" style="margin:0" href="{esc(dossier['payhip_url'])}" target="_blank" rel="noopener noreferrer">{esc(dossier['cta_label'])} &nearr;</a>
+    <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers', port['slug'] + '-dossier-2026-12.html', trailing_slash=False))}">Preview Printable PDF Sheet</a>
+    <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">All 4 Payhip Dossiers &rarr;</a>
+  </div>
+</section>
+
+<h2>Disembarkation Morning Timeline: The Three Clocks ({esc(port['name'])})</h2>
+<table>
+  <thead><tr><th>Clock / Window</th><th>Milestone</th><th>Operational Reality</th></tr></thead>
+  <tbody>{timeline_rows}</tbody>
+</table>
+
+<h2>Terminal Layout, Garages, Shuttles &amp; Luggage Deep Dive</h2>
+<div class="grid">
+  <section class="card"><h3>Terminal Layout &amp; GPS Traps</h3><p>{esc(port['terminal_layout'])}</p></section>
+  <section class="card"><h3>Official vs. Off-Site Parking Audit</h3><p>{esc(port['parking_audit'])}</p></section>
+  <section class="card"><h3>Shuttles, Taxis &amp; Rideshare Reality</h3><p>{esc(port['shuttle_and_rideshare'])}</p></section>
+  <section class="card"><h3>Luggage &amp; Debarkation Timing</h3><p>{esc(port['luggage_and_debarkation_tips'])}</p></section>
+</div>
+
+<h2>Cruiser-Condition Suitability Matrix (6 Scenarios)</h2>
+<table>
+  <thead><tr><th>Cruiser Condition</th><th>Verified Status &amp; Fit</th><th>Port-Specific Guidance</th></tr></thead>
+  <tbody>{suit_rows}</tbody>
+</table>
+
+{sister_html}
+
+<h2>Frequently Asked Questions: {esc(port['name'])}</h2>
+{faq_html}
+
+<div class="card" style="margin-top:20px;background:#f8fafc">
+  <strong>Compare Other Audited US Cruise Ports</strong>
+  <ul style="margin:8px 0 0">{other_links}</ul>
+</div>
+"""
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Article", "headline": title, "description": desc, "url": url, "dateModified": site["updated_date"]},
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                    {"@type": "ListItem", "position": 2, "name": "6 Cruise Ports", "item": abs_url(domain, base_path, "ports")},
+                    {"@type": "ListItem", "position": 3, "name": port["name"], "item": url},
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in port["faqs"]]
+            }
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=title, desc=desc, canonical=url, robots=ROBOTS_INDEX if passed else ROBOTS_NOINDEX, json_ld=json_ld, body=body)
+
+
+def render_luggage_valet_page(site: dict, base_path: str, lv: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "luggage-valet")
+    rows = "\n".join(
+        f"<tr>"
+        f"<td><strong><a href=\"{esc(rel_url(base_path, 'ports', r['slug']))}\">{esc(r['port'])}</a></strong></td>"
+        f"<td><span class=\"badge tier-a\">Official</span><br>{esc(r['official_state'])}</td>"
+        f"<td><span class=\"badge tier-b\">Reported</span><br>{esc(r['reported_state'])}</td>"
+        f"<td><span class=\"badge tier-d\">Gap / Note</span><br>{esc(r['unverified_gap'])}</td>"
+        f"<td><small>{esc(r['cost_cutoff'])}</small></td>"
+        f"</tr>"
+        for r in lv["comparison_rows"]
+    )
+    faqs = "\n".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in lv["faqs"])
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Luggage Valet Audit</div>
+<h1>{esc(lv['h1'])}</h1>
+<div class="meta"><span class="badge tier-a">Audited {esc(site['updated_date'])}</span> <span class="badge tier-c">Guardrail G3: Official / Reported / Unverified</span></div>
+<div class="answer-box"><strong>Bottom Line</strong>{esc(lv['quick_answer'])}</div>
+<div class="firewall-box"><strong>Why Phone Answers &amp; FAQs Contradict (Guardrail G3):</strong> {esc(lv['contradiction_note'])}</div>
+<table>
+  <thead><tr><th>Cruise Port</th><th>Official Status</th><th>Cruiser-Reported Reality</th><th>Unverified Gap / Conflict</th><th>Fee &amp; Flight Cutoff</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+<h2>Frequently Asked Questions</h2>
+{faqs}
+"""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "name": lv["page_title"], "url": url, "dateModified": site["updated_date"]},
+            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in lv["faqs"]]}
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=lv["page_title"], desc=lv["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_accessibility_page(site: dict, base_path: str, acc: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "accessibility")
+    rows = "\n".join(
+        f"<tr>"
+        f"<td><strong><a href=\"{esc(rel_url(base_path, 'ports', r['slug']))}\">{esc(r['port'])}</a></strong></td>"
+        f"<td><span class=\"badge tier-{esc(r['parking_tier'].lower())}\">Tier {esc(r['parking_tier'])}</span><br>{esc(r['parking_waiver'])}</td>"
+        f"<td><span class=\"badge tier-{esc(r['wav_tier'].lower())}\">Tier {esc(r['wav_tier'])}</span><br>{esc(r['wav_status'])}</td>"
+        f"<td><small>{esc(r['curb_porter'])}</small></td>"
+        f"</tr>"
+        for r in acc["port_rows"]
+    )
+    checks = "".join(f"<li>{esc(x)}</li>" for x in acc["prep_checklist"])
+    faqs = "\n".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in acc["faqs"])
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Accessibility &amp; WAV Audit (P4)</div>
+<h1>{esc(acc['h1'])}</h1>
+<div class="meta"><span class="badge tier-a">Audited {esc(site['updated_date'])}</span> <span class="badge tier-b">Guardrail G2: Strictly Neutral · Zero Provider Rankings</span></div>
+<div class="answer-box"><strong>Key Findings for Wheelchair &amp; Scooter Cruisers</strong>{esc(acc['quick_answer'])}</div>
+<div class="firewall-box">{esc(acc['neutrality_notice'])}</div>
+
+<h2>6-Port Disability Parking Waiver &amp; WAV Transfer Matrix</h2>
+<table>
+  <thead><tr><th>Cruise Port</th><th>Disability Parking Fee-Waiver Rules</th><th>WAV / Accessible Taxi Verification</th><th>Terminal Curb &amp; Porter Notes</th></tr></thead>
+  <tbody>{rows}</tbody>
+</table>
+
+<h2>60-Day Accessibility Preparation Checklist</h2>
+<div class="card"><ol style="margin:4px 0 0;padding-left:20px">{checks}</ol></div>
+
+<div class="card" style="background:#f8fafc;margin-top:16px">
+  <strong>Optional Printable Worksheet:</strong> All verification tables above are free. If you prefer a printable offline verification log (with 60-day mobility dimension fields and carrier-confirmation checkboxes), see our <a href="{esc(rel_url(base_path, 'dossiers'))}">Accessible Transfer Worksheet ($12 on Payhip) &rarr;</a>.
+</div>
+
+<h2>Frequently Asked Questions</h2>
+{faqs}
+"""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "name": acc["page_title"], "url": url, "dateModified": site["updated_date"]},
+            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in acc["faqs"]]}
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=acc["page_title"], desc=acc["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_travel_agents_page(site: dict, base_path: str, ta: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "for-travel-agents")
+    cards = "\n".join(
+        f'<section class="card"><span class="badge tier-b">{esc(s["code"])}</span><h3>{esc(s["title"])}</h3><p style="margin:0">{esc(s["desc"])}</p></section>'
+        for s in ta["included_sheets"]
+    )
+    faqs = "\n".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in ta["faqs"])
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; For Travel Advisors (B2B)</div>
+<h1>{esc(ta['h1'])}</h1>
+<div class="meta"><span class="badge tier-a">Updated {esc(site['updated_date'])}</span> Client-Ready Embarkation &amp; Disembarkation Handouts (6 US Ports)</div>
+<div class="answer-box"><strong>Built for Advisors Who Charge Planning Fees</strong>{esc(ta['quick_answer'])}</div>
+
+<h2>What Is Included in the 6-Port Advisor License ($49 - $99)</h2>
+<div class="grid">{cards}</div>
+
+<div class="firewall-box">
+  <h3 style="margin-top:0">Instant Digital License via Payhip (Direct Delivery)</h3>
+  <p style="margin:0;font-size:13.5px">Single-Advisor License: <strong>$49</strong> (unlimited booked clients, quarterly tariff refreshes). Multi-Advisor Agency License: <strong>$99</strong>. Custom port audits or agency-branded PDFs available via <a href="https://webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">webmaster-kazu.com &nearr;</a>.</p>
+  <p style="margin:10px 0 0">
+    <a class="cta" style="margin:0 8px 0 0" href="{esc(site['payhip_store_url'])}" target="_blank" rel="noopener noreferrer">Get Advisor License on Payhip &nearr;</a>
+    <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect Single-Port Sample &rarr;</a>
+  </p>
+</div>
+
+<h2>Frequently Asked Questions</h2>
+{faqs}
+"""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "name": ta["page_title"], "url": url, "dateModified": site["updated_date"]},
+            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in ta["faqs"]]}
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=ta["page_title"], desc=ta["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_dossiers_page(site: dict, base_path: str, doss: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "dossiers")
+    cards = []
+    for p in doss["products"]:
+        ch_list = "".join(f"<li>{esc(c)}</li>" for c in p["chapters"])
+        cards.append(
+            f'<article class="dossier-card" id="{esc(p["id"])}">'
+            f'<div>'
+            f'<span class="badge {esc(p["badge_cls"])}">{esc(p["badge_label"])}</span>'
+            f'<h3 style="margin-top:4px">{esc(p["title"])}</h3>'
+            f'<div class="dossier-price">{esc(p["price"])}</div>'
+            f'<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px"><strong>Best for:</strong> {esc(p["audience"])}</div>'
+            f'<ul style="padding-left:18px;font-size:13px;margin:0 0 12px">{ch_list}</ul>'
+            f'</div>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:8px">'
+            f'<a class="cta" style="margin:0" href="{esc(p["payhip_url"])}" target="_blank" rel="noopener noreferrer">{esc(p["cta_label"])} &nearr;</a>'
+            f'<a class="cta-sec" style="margin:0" href="{esc(p["preview_url"])}">Preview Contents</a>'
+            f'</div>'
+            f'</article>'
+        )
+    faqs = "\n".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in doss["faqs"])
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Printable Port Exit Dossiers (PDF)</div>
+<h1>{esc(doss['h1'])}</h1>
+<div class="meta"><span class="badge tier-a">Direct via Payhip · Instant PDF</span> <span class="badge tier-b">Edition {esc(site['updated_date'])}</span></div>
+<div class="answer-box"><strong>Why Not a 45-Page Generic Planner?</strong>{esc(doss['quick_answer'])}</div>
+
+<div class="grid">{''.join(cards)}</div>
+
+<div class="firewall-box">
+  <strong>Transparency &amp; Non-Fear-Mongering Pledge (Guardrails F1-F4 &amp; G4):</strong> {esc(site['commercial_disclosure'])}
+</div>
+
+<h2>Frequently Asked Questions</h2>
+{faqs}
+"""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "name": doss["page_title"], "url": url, "dateModified": site["updated_date"]},
+            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in doss["faqs"]]}
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=doss["page_title"], desc=doss["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_printable_port_dossier(site: dict, port: dict) -> str:
+    """Standalone print-optimized 7-chapter Dossier HTML for any audited port
+    (Browser Print -> Save as PDF -> Upload to Payhip $9 single-port or $19 6-port bundle)."""
+    opt_rows = "".join(
+        f"<tr><td><strong>{esc(o['option'])}</strong></td><td>{esc(o['tier_label'])}</td><td>{esc(o['cost_range'])}</td><td>{esc(o['wait_est'])}</td></tr>"
+        for o in port["transport_options"]
+    )
+    tl_rows = "".join(
+        f"<tr><td><strong>{esc(t['stage'])}</strong></td><td>{esc(t['event'])}</td><td>{esc(t['note'])}</td></tr>"
+        for t in port["timeline_steps"]
+    )
+    eight_day = port["parking_daily_usd"] * 8
+    qc = port["quick_check"]
+    return f"""<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(port['name'])} Disembarkation Dossier — {esc(site['updated_date'])} Edition (Printable PDF)</title>
+<meta name="robots" content="noindex, follow">
+<style>
+*{{box-sizing:border-box}}
+body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;line-height:1.55;margin:0 auto;padding:28px;max-width:860px;font-size:13.5px}}
+.cover{{border-bottom:3px solid #0b5d7a;padding-bottom:14px;margin-bottom:20px}}
+.eyebrow{{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#0b5d7a}}
+h1{{margin:4px 0 6px;font-size:25px}}
+h2{{font-size:16px;color:#0b2538;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin:20px 0 8px}}
+table{{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}}
+th,td{{border:1px solid #cbd5e1;padding:7px 8px;text-align:left;vertical-align:top}}
+th{{background:#f1f5f9}}
+.box{{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0b5d7a;padding:10px 12px;margin:10px 0}}
+.warn{{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;padding:10px 12px;margin:10px 0}}
+.checklist{{page-break-before:always;border:2px solid #0b2538;padding:16px 18px;border-radius:8px}}
+.chk li{{list-style:none;margin:6px 0}}
+.chk li::before{{content:"[ ] ";font-family:monospace;font-weight:700}}
+.noprint{{margin-bottom:16px;padding:10px 14px;background:#ecfeff;border:1px solid #99f6e4;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}}
+.noprint button{{background:#0b5d7a;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer}}
+@media print{{.noprint{{display:none}}body{{padding:0}}}}
+</style>
+</head>
+<body>
+<div class="noprint">
+  <span><strong>Payhip PDF Export Ready ({esc(port['name'])}):</strong> Click Print &rarr; Save as PDF to export this dated dossier.</span>
+  <button type="button" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div class="cover">
+  <div class="eyebrow">Port Exit Atlas · Operational Port Audit · Not a Generic Planner</div>
+  <h1>{esc(port['name'])} ({esc(port['state'])}) Disembarkation Dossier — {esc(site['updated_date'])} Edition</h1>
+  <div>Audited: <strong>{esc(port['verified_date'])}</strong> &middot; Primary Airport: <strong>{esc(port['airport_name'])} ({esc(port['airport_distance_mi'])} mi · {esc(port['airport_drive_min'])})</strong> &middot; Source: {esc(site['domain'])}</div>
+</div>
+
+<h2>Chapter 1: The Three Disembarkation Clocks ({esc(port['name'])})</h2>
+<table><thead><tr><th>Window</th><th>Clock / Milestone</th><th>Operational Notes</th></tr></thead><tbody>{tl_rows}</tbody></table>
+
+<h2>Chapter 2: Luggage Valet Status (Official vs. Reported vs. Gap)</h2>
+<div class="box">
+  <strong>Luggage Valet ({esc(port['name'])}):</strong> {esc(qc['luggage_valet'])}<br>
+  <strong>Debarkation &amp; Bag Strategy:</strong> {esc(port['luggage_and_debarkation_tips'])}
+</div>
+
+<h2>Chapter 3: Terminal Layout, Parking Math &amp; Payment Rules</h2>
+<div class="warn">
+  <strong>Parking &amp; N+1 Billing ({esc(port['verified_date'])}):</strong> {esc(port['parking_billing_rule'])} (Reference 7-night = 8 billable days &approx; <strong>${eight_day}</strong> before taxes/surcharges).<br>
+  <strong>Lost-Ticket Maximum:</strong> {esc(port['lost_ticket_max'])}<br>
+  <strong>Terminal Layout:</strong> {esc(port['terminal_layout'])}
+</div>
+
+<h2>Chapter 4: Observed Transfer Cost Ranges &amp; Accessibility / WAV Status</h2>
+<table><thead><tr><th>Mode</th><th>Provenance</th><th>Observed / Official Range</th><th>Wait / Walk</th></tr></thead><tbody>{opt_rows}</tbody></table>
+<p><strong>Accessibility / WAV Note (Guardrail G2 Neutral):</strong> {esc(qc['ada_wav_note'])}</p>
+
+<h2>Chapter 5: Same-Day Flight &amp; Curb Timing Notes</h2>
+<div class="box">
+  <strong>Same-Day Flight Window:</strong> {esc(qc['same_day_flight'])}<br>
+  <strong>Shuttles, Taxis &amp; Rideshare Reality:</strong> {esc(port['shuttle_and_rideshare'])}
+</div>
+
+<h2>Chapter 6: Audit Sources, Edition Log &amp; Open Tier D Gaps</h2>
+<ul>
+  <li><strong>Primary Official Source ({esc(port['verified_date'])}):</strong> {esc(port['official_source_url'])}</li>
+  <li><strong>Edition:</strong> v1.0 ({esc(site['updated_date'])}) — Published at {esc(site['domain'])}/ports/{esc(port['slug'])}/</li>
+  <li><strong>Open Tier D Gaps:</strong> Live P50/P90 3-timestamp logs (n=0 initial release) and private WAV van pricing (confirm in writing 48-72h before sailing).</li>
+</ul>
+
+<div class="checklist">
+  <h2 style="margin-top:0;border-bottom:2px solid #0b2538">Chapter 7: One-Page Printable {esc(port['name'])} Carry-On Checklist</h2>
+  <p style="margin:0 0 8px;font-size:12px">Print this single page for your carry-on pouch. Checked {esc(port['verified_date'])}.</p>
+  <ul class="chk" style="padding-left:4px;margin:0">
+    <li>Confirm exact terminal/berth address before driving or setting rideshare GPS ({esc(port['name'])}).</li>
+    <li>Review official parking payment &amp; N+1 billing rule: {esc(port['parking_billing_rule'])}</li>
+    <li>Photograph garage letter, level, row, and keep entry ticket safe ({esc(port['lost_ticket_max'])}).</li>
+    <li>Confirm Luggage Valet eligibility onboard if available ({esc(port['suitability']['luggage_valet']['fit'])}).</li>
+    <li>Choose disembarkation clock by Day 5 (Self-Assist vs. Standard Tags vs. Suite Priority) against your {esc(port['airport_code'])} flight window.</li>
+    <li>Confirm whether any shared shuttle leaves on a fixed clock or waits until full.</li>
+    <li>If using ADA parking waiver or WAV transfer: carry required state exemption documents or written lift-capacity confirmation.</li>
+    <li>After sailing, log your 3 timestamps (walked off / bags in hand / vehicle left) at {esc(site['domain'])} to help the next cruiser.</li>
+  </ul>
+</div>
+</body>
+</html>
+"""
+
+def render_data_export_page(site: dict, base_path: str, de: dict, ports: list[dict]) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "data-export")
+    csv_href = rel_url(base_path, "data", "curb-audit-cds-v1.csv", trailing_slash=False)
+    json_href = rel_url(base_path, "data", "curb-audit-cds-v1.json", trailing_slash=False)
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Open Curb Data Export (CDS 1.1)</div>
+<h1>{esc(de['h1'])}</h1>
+<div class="meta"><span class="badge tier-a">Open Mobility Foundation CDS 1.1 Aligned</span> Updated {esc(site['updated_date'])}</div>
+<div class="answer-box"><strong>Overview (Open Data &amp; B2B Inbound)</strong>{esc(de['quick_answer'])}</div>
+
+<div class="grid">
+  <section class="card">
+    <h3>Curb Objects &amp; Port Tariffs (CSV)</h3>
+    <p>{len(ports)} audited US cruise ports, terminal coordinates, daily &amp; 8-day parking math, Luggage Valet flags, official source URLs, and audit dates.</p>
+    <a class="cta" href="{esc(csv_href)}" download>Download curb-audit-cds-v1.csv</a>
+  </section>
+  <section class="card">
+    <h3>Structured Curb Audit Feed (JSON)</h3>
+    <p>Machine-readable JSON bundle structured around CDS 1.1 Curb Objects &amp; Metrics fields for shuttle operators, travel agencies, and port researchers.</p>
+    <a class="cta" href="{esc(json_href)}" download>Download curb-audit-cds-v1.json</a>
+  </section>
+</div>
+"""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": de["page_title"],
+        "description": de["meta_description"],
+        "url": url,
+        "dateModified": site["updated_date"],
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.csv", trailing_slash=False)},
+            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.json", trailing_slash=False)}
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=de["page_title"], desc=de["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_methodology_page(site: dict, base_path: str, firewall: list[str], guardrails: list[str]) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "methodology")
+    title = f"Methodology, Editorial Firewall (F1-F4) & Guardrails (G1-G5) | {site['name']}"
+    desc = "Transparent Tier A/B/C/D provenance standards, 3-timestamp P50/P90 wait stats (n>=5 guardrail), Editorial Firewall F1-F4 & Community Guardrails G1-G5."
+    fw_items = "".join(f"<li>{esc(x)}</li>" for x in firewall)
+    g_items = "".join(f"<li>{esc(x)}</li>" for x in guardrails)
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Methodology &amp; Guardrails</div>
+<h1>Methodology, Provenance Tiers &amp; Editorial Guardrails</h1>
+<div class="meta"><span class="badge tier-a">Same Audit Standard as robotaxi.webmaster-kazu.com</span> Updated {esc(site['updated_date'])}</div>
+<div class="answer-box"><strong>Core Principle</strong>{esc(site['methodology_note'])}</div>
+
+<h2>1. Provenance Tiers (A / B / C / D)</h2>
+<table>
+  <thead><tr><th>Tier</th><th>Definition</th></tr></thead>
+  <tbody>
+    <tr><td><span class="badge tier-a">Tier A: Official</span></td><td>Verified directly on port authority tariffs, official Port Valet pages, or transit agencies (with https:// link &amp; audit date).</td></tr>
+    <tr><td><span class="badge tier-b">Tier B: Cruiser-Reported</span></td><td>Live 3-timestamp disembarkation submissions (P50/P75/P90 once n&ge;5) and verified community reports.</td></tr>
+    <tr><td><span class="badge tier-c">Tier C: Model Estimate</span></td><td>Calibrated rideshare, taxi, and shuttle ranges where operators use dynamic surge or lack public APIs.</td></tr>
+    <tr><td><span class="badge tier-d">Tier D: Unverified / Gap</span></td><td>Unverified items (such as private WAV transfer rates without &ge;5 reports) or entries overdue for 30-day review.</td></tr>
+  </tbody>
+</table>
+
+<h2>2. 3-Timestamp Honesty &amp; 2-Track KV Separation</h2>
+<div class="card">
+  <ul>
+    <li><strong>Three Timestamps:</strong> We collect (1) walked off ship, (2) bags in hand, and (3) vehicle actually departed, alongside debarkation method (<span class="mono">self_assist</span> / <span class="mono">standard_tag</span> / <span class="mono">priority_suite</span> / <span class="mono">luggage_valet</span>).</li>
+    <li><strong>Small-Sample Honesty:</strong> <span class="mono">n = 0</span> displays "No Live Data"; <span class="mono">1 &le; n &lt; 5</span> displays "Reference Only" with raw counts only (no % rates, no P75/P90); <span class="mono">n &ge; 5</span> enables P50/P75/P90.</li>
+    <li><strong>2-Track Separation:</strong> Cruiser wait logs (<span class="mono">port:rider:&#123;port&#125;</span>) and facility/signage logs (<span class="mono">port:facility:&#123;port&#125;</span>) are never merged, and facility complaints are never shown as %.</li>
+  </ul>
+</div>
+
+<h2>3. Editorial &amp; Monetization Firewall (F1 - F4)</h2>
+<div class="firewall-box"><ol style="margin:4px 0 0;padding-left:20px">{fw_items}</ol></div>
+
+<h2>4. Community &amp; Accessibility Guardrails (G1 - G5)</h2>
+<div class="card"><ol style="margin:4px 0 0;padding-left:20px">{g_items}</ol></div>
+"""
+    json_ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "dateModified": site["updated_date"]}
+    return render_shell(site=site, base_path=base_path, title=title, desc=desc, canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_about_page(site: dict, base_path: str, about: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "about")
+    dev = about["developer"]
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; About</div>
+<h1>About Port Exit Atlas</h1>
+<p>{esc(about['intro'])}</p>
+<div class="card">
+  <h2 style="margin-top:0;border:none;padding:0">Developer &amp; Sister Audit Project</h2>
+  <p><strong>{esc(dev['name'])} ({esc(dev['handle'])})</strong> — {esc(dev['role'])}</p>
+  <p>{esc(dev['bio'])}</p>
+  <p>
+    <a class="cta" style="margin-right:8px" href="{esc(dev['url'])}" target="_blank" rel="noopener noreferrer">webmaster-kazu.com &nearr;</a>
+    <a class="cta" style="background:#0b2538" href="{esc(site['sister_site_url'])}" target="_blank" rel="noopener noreferrer">Sister Audit: {esc(site['sister_site_name'])} &nearr;</a>
+  </p>
+</div>
+"""
+    json_ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": about["page_title"], "url": url, "dateModified": site["updated_date"]}
+    return render_shell(site=site, base_path=base_path, title=about["page_title"], desc=about["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def export_cds_files(dist_dir: Path, site: dict, ports: list[dict]) -> None:
+    out_dir = dist_dir / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    records = []
+    for p in ports:
+        for mk in p["map_config"]["markers"]:
+            records.append({
+                "cds_version": "1.1-aligned",
+                "curb_zone_id": f"{p['slug']}-{re.sub(r'[^a-z0-9]+', '-', mk['label'].lower()).strip('-')}",
+                "port_slug": p["slug"],
+                "port_name": p["name"],
+                "state": p["state"],
+                "object_type": mk["type"],
+                "provenance_status": mk["status"],
+                "label": mk["label"],
+                "lat": mk["lat"],
+                "lng": mk["lng"],
+                "airport_code": p["airport_code"],
+                "airport_distance_mi": p["airport_distance_mi"],
+                "parking_daily_usd": p["parking_daily_usd"],
+                "parking_7night_8day_usd": p["parking_daily_usd"] * 8,
+                "luggage_valet_fit": p["suitability"]["luggage_valet"]["fit"],
+                "walk_or_access_note": mk.get("walk_note", ""),
+                "official_source_url": p["official_source_url"],
+                "verified_date": p["verified_date"],
+            })
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=list(records[0].keys()))
+    writer.writeheader()
+    writer.writerows(records)
+    (out_dir / "curb-audit-cds-v1.csv").write_text(buf.getvalue(), encoding="utf-8")
+    bundle = {
+        "schema": "Open Mobility Foundation CDS 1.1 Aligned (Curb Objects & Audit Metrics)",
+        "generated_by": site["name"],
+        "updated_date": site["updated_date"],
+        "record_count": len(records),
+        "curb_objects": records,
+    }
+    (out_dir / "curb-audit-cds-v1.json").write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def build_sitemap_xml(site: dict, urls: list[str]) -> str:
+    lastmod = site["updated_date"]
+    entries = "\n".join(f"  <url>\n    <loc>{esc(u)}</loc>\n    <lastmod>{esc(lastmod)}</lastmod>\n  </url>" for u in urls)
+    xml_text = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}\n"
+        "</urlset>\n"
+    )
+    root = ET.fromstring(xml_text)
+    if not root.tag.endswith("urlset") or len(list(root)) != len(urls):
+        raise ValueError("sitemap.xml failed XML validation")
+    return xml_text
+
+
+def build_robots_txt(domain: str) -> str:
+    return f"""User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: {domain}/sitemap.xml
+"""
+
+
+def build_llms_txt(data: dict, base_path: str, report: dict) -> str:
+    site = data["site"]
+    domain = site["domain"].rstrip("/")
+    lines = [
+        f"# {site['name']}",
+        "",
+        f"> Dated, sourced US cruise port disembarkation, same-day flight timing, 8-day parking math, Luggage Valet & accessibility audits. Audited {site['updated_date']}. Shares Tier A/B/C/D methodology with {site['sister_site_url']}.",
+        "",
+        "## Core Pages",
+        f"- [Interactive Same-Day Flight & Port Exit Calculator]({abs_url(domain, base_path)})",
+        f"- [6 US Cruise Ports Matrix]({abs_url(domain, base_path, 'ports')})",
+        f"- [Luggage Valet Audit (Official vs. Reported vs. Contradictions)]({abs_url(domain, base_path, 'luggage-valet')})",
+        f"- [Accessible Cruise Port Transfers & WAV Audit (P4 Neutral)]({abs_url(domain, base_path, 'accessibility')})",
+        f"- [For Travel Advisors: Client-Ready Port Handouts (P5 B2B)]({abs_url(domain, base_path, 'for-travel-agents')})",
+        f"- [Printable Port Exit Dossiers ($9 / $19 / $12 / $49 on Payhip)]({abs_url(domain, base_path, 'dossiers')})",
+        f"- [Open Curb Data Export (CDS 1.1 CSV / JSON)]({abs_url(domain, base_path, 'data-export')})",
+        f"- [Methodology, Firewall F1-F4 & Guardrails G1-G5]({abs_url(domain, base_path, 'methodology')})",
+        f"- [About & Developer]({abs_url(domain, base_path, 'about')})",
+        "",
+        "## Audited US Cruise Ports",
+    ]
+    for p in data["ports"]:
+        if report["ports"][p["slug"]]["passed"]:
+            lines.append(f"- [{p['name']}, {p['state']}]({abs_url(domain, base_path, 'ports', p['slug'])}): {p['quick_answer']}")
+    return "\n".join(lines) + "\n"
+
+
+def build_cf_headers() -> str:
+    return """/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cache-Control: public, max-age=300, s-maxage=3600
+
+/api/*
+  Cache-Control: no-store
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+"""
+
+
+def main() -> None:
+    strict = "--strict" in sys.argv
+    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    site = data["site"]
+    domain = site["domain"].rstrip("/")
+    base_path = site.get("base_path", "").strip("/")
+    base_path = f"/{base_path}" if base_path else ""
+    products_by_id = {p["id"]: p for p in data["dossiers"]["products"]}
+
+    report = evaluate_ports_quality(data["ports"])
+    DIST_DIR.mkdir(parents=True, exist_ok=True)
+
+    if ROOT_INDEX_SRC.exists():
+        shutil.copy2(ROOT_INDEX_SRC, DIST_DIR / "index.html")
+    else:
+        raise FileNotFoundError("Missing index.html in project root")
+
+    urls = [
+        abs_url(domain, base_path),
+        abs_url(domain, base_path, "ports"),
+        abs_url(domain, base_path, "luggage-valet"),
+        abs_url(domain, base_path, "accessibility"),
+        abs_url(domain, base_path, "for-travel-agents"),
+        abs_url(domain, base_path, "dossiers"),
+        abs_url(domain, base_path, "data-export"),
+        abs_url(domain, base_path, "methodology"),
+        abs_url(domain, base_path, "about"),
+    ]
+    failed = []
+
+    for folder, html_out in [
+        ("ports", render_ports_hub(site, base_path, data["ports"], report)),
+        ("luggage-valet", render_luggage_valet_page(site, base_path, data["luggage_valet_guide"])),
+        ("accessibility", render_accessibility_page(site, base_path, data["accessibility_page"])),
+        ("for-travel-agents", render_travel_agents_page(site, base_path, data["travel_agents_page"])),
+        ("dossiers", render_dossiers_page(site, base_path, data["dossiers"])),
+        ("data-export", render_data_export_page(site, base_path, data["data_export_page"], data["ports"])),
+        ("methodology", render_methodology_page(site, base_path, data["editorial_firewall"], data["community_guardrails"])),
+        ("about", render_about_page(site, base_path, data["about"])),
+    ]:
+        (DIST_DIR / folder).mkdir(parents=True, exist_ok=True)
+        (DIST_DIR / folder / "index.html").write_text(html_out, encoding="utf-8")
+
+    # Emit standalone print-to-PDF Dossier HTML for ALL 6 audited US ports
+    for dp in data["ports"]:
+        (DIST_DIR / "dossiers" / f"{dp['slug']}-dossier-2026-12.html").write_text(
+            render_printable_port_dossier(site, dp), encoding="utf-8"
+        )
+
+    for p in data["ports"]:
+        slug = p["slug"]
+        passed = report["ports"][slug]["passed"]
+        if passed:
+            urls.append(abs_url(domain, base_path, "ports", slug))
+        else:
+            failed.append((f"/ports/{slug}/", report["ports"][slug]["reasons"]))
+        others = [x for x in data["ports"] if x["slug"] != slug and report["ports"][x["slug"]]["passed"]]
+        pdir = DIST_DIR / "ports" / slug
+        pdir.mkdir(parents=True, exist_ok=True)
+        (pdir / "index.html").write_text(
+            render_port_page(site, base_path, p, data["suitability_scenarios"], products_by_id, others, passed),
+            encoding="utf-8",
+        )
+
+    export_cds_files(DIST_DIR, site, data["ports"])
+    (DIST_DIR / "sitemap.xml").write_text(build_sitemap_xml(site, urls), encoding="utf-8")
+    (DIST_DIR / "robots.txt").write_text(build_robots_txt(domain), encoding="utf-8")
+    (DIST_DIR / "llms.txt").write_text(build_llms_txt(data, base_path, report), encoding="utf-8")
+    (DIST_DIR / "_headers").write_text(build_cf_headers(), encoding="utf-8")
+
+    forbidden_hits = audit_forbidden_copy(DIST_DIR)
+    report["forbidden_copy_hits"] = forbidden_hits
+    (DIST_DIR / "quality_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    print(f"Built Port Exit Atlas v2 into: {DIST_DIR}")
+    print(f"Pages built -> Ports: {len(data['ports'])}, Core/P4/P5/Dossier Pages: 9, Printable PDF Dossiers: 6, CDS Exports: CSV + JSON")
+    print(f"Indexable URLs in sitemap.xml: {len(urls)}")
+    print(f"Guardrail G4 / v2 forbidden copy violations: {len(forbidden_hits)}")
+
+    if forbidden_hits:
+        for h in forbidden_hits:
+            print(f"  - COPY VIOLATION: {h}")
+        if strict:
+            sys.exit(1)
+
+    if failed:
+        print("QUALITY GATE FAILURES:")
+        for path, reasons in failed:
+            print(f"  - {path}: {', '.join(reasons)}")
+        if strict:
+            sys.exit(1)
+    else:
+        print("All pages PASSED Anti-Doorway, XML, Guardrail G4 & Provenance Quality Gates.")
+
+
+if __name__ == "__main__":
+    main()

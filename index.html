@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US Cruise Port Same-Day Flight, Parking &amp; Exit Audit (2026) | Port Exit Atlas</title>
+<meta name="description" content="Calculate US cruise disembarkation timing (3 clocks), exact 8-day garage billing ($20 Canaveral / $28-$35 Miami), Luggage Valet rules &amp; WAV access across 6 major homeports.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://cruise.webmaster-kazu.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Port Exit Atlas">
+<meta property="og:title" content="Port Exit Atlas (2026): US Cruise Disembarkation, Same-Day Flight &amp; Parking Audit">
+<meta property="og:description" content="Back-calculate same-day airport flights, compare 8-day garage billing vs shuttles, check Luggage Valet contradictions &amp; log 3 disembarkation timestamps.">
+<meta property="og:url" content="https://cruise.webmaster-kazu.com/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Port Exit Atlas","url":"https://cruise.webmaster-kazu.com/","dateModified":"2026-12-16","applicationCategory":"TravelApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Independent US cruise port disembarkation, same-day flight back-calculator, 8-day parking math & Luggage Valet decision tool."},{"@type":"Dataset","name":"US Cruise Port Disembarkation, Parking & Luggage Valet Audit Dataset","url":"https://cruise.webmaster-kazu.com/","dateModified":"2026-12-16","description":"Audited 6-port US cruise logistics matrix separating official tariffs (Tier A) from cruiser 3-timestamp logs (Tier B) and unverified gaps (Tier D)."}]}
+</script>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#0b5d7a;--accent-2:#09475e;--soft:#ecfeff;--ta-bg:#dcfce7;--ta-ink:#166534;--tb-bg:#e0f2fe;--tb-ink:#075985;--tc-bg:#fef3c7;--tc-ink:#92400e;--td-bg:#fee2e2;--td-ink:#991b1b;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:#0b2538;color:#fff;padding:13px 18px;position:sticky;top:0;z-index:1000}
+header nav{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header a{color:#e2e8f0;text-decoration:none;font-size:13.5px}
+header a:hover{color:#fff;text-decoration:underline}
+header a.brand{font-weight:800;color:#fff;font-size:16px}
+.nav-links{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+main{max-width:1120px;margin:0 auto;padding:22px 18px 64px}
+h1{font-size:clamp(24px,3.6vw,34px);line-height:1.18;margin:0 0 8px}
+h2{font-size:21px;margin:32px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h3{font-size:16px;margin:0 0 6px}
+.subtitle{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.answer-box{background:var(--soft);border-left:4px solid var(--accent);padding:13px 16px;border-radius:8px;margin:0 0 14px;font-size:14px}
+.answer-box strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-bottom:3px}
+.toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:14px}
+.port-btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+.port-btn.active{background:#0b2538;color:#fff;border-color:#0b2538}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px;align-items:end}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+input[type="text"],input[type="number"],input[type="time"],select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+.controls-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.vot-box{display:inline-flex;align-items:center;gap:8px;background:#f1f5f9;padding:5px 10px;border-radius:8px;font-size:12.5px}
+.btn-pri{border:none;background:var(--accent);color:#fff;padding:9px 16px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn-pri:hover{background:var(--accent-2)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 5px 5px 0}
+.tier-a{background:var(--ta-bg);color:var(--ta-ink)}
+.tier-b{background:var(--tb-bg);color:var(--tb-ink)}
+.tier-c{background:var(--tc-bg);color:var(--tc-ink)}
+.tier-d{background:var(--td-bg);color:var(--td-ink)}
+.flight-verdict{padding:13px 16px;border-radius:10px;margin-bottom:14px;font-size:13.5px;border:1px solid var(--line)}
+.fv-safe{background:#f0fdf4;border-color:#bbf7d0;color:#14532d}
+.fv-tight{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.fv-risky{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px}
+.opt-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;flex-direction:column;justify-content:space-between}
+.opt-card.winner{border:2px solid var(--accent);box-shadow:0 4px 16px rgba(11,93,122,.1)}
+.opt-price{font-size:23px;font-weight:800;line-height:1.15;margin:4px 0}
+.d2d-box{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;margin:7px 0}
+.ws-muted{opacity:.82;border:1px dashed #cbd5e1;border-radius:8px;padding:6px 8px;background:#f8fafc;font-size:11.5px;margin-top:8px}
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px}
+.ws-cell{background:#f8fafc;border-radius:6px;padding:5px;text-align:center}
+.ws-cell b{display:block;font-size:13px;color:var(--ink)}
+.firewall-box{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;padding:14px 16px;border-radius:10px;margin:16px 0 20px}
+.dossier-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.dossier-mini{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:12px 13px;font-size:12.5px}
+.dossier-mini a{display:inline-block;margin-top:7px;background:#0b2538;color:#fff;padding:6px 11px;border-radius:6px;text-decoration:none;font-weight:700;font-size:12px}
+.dossier-mini a:hover{background:var(--accent)}
+.map-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e2e8f0;height:370px;margin-bottom:18px}
+#map{width:100%;height:370px}
+.map-tools{position:absolute;top:10px;right:10px;z-index:450;display:flex;gap:6px}
+.map-tools button{border:1px solid #cbd5e1;background:rgba(255,255,255,.94);color:#0f172a;padding:5px 9px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer}
+.p-pin-reset{background:transparent!important;border:none!important}
+.p-pin{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.35);font-weight:800;font-size:12px;position:relative}
+.p-pin.t-terminal{background:#0b5d7a}.p-pin.t-transit{background:#1d4ed8}.p-pin.t-shift{background:#d97706}
+.p-pin-tag{position:absolute;top:29px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(15,23,42,.88);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;pointer-events:none}
+.report-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:24px}
+.report-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;border-bottom:1px solid var(--line);padding-bottom:10px}
+.rtab{border:1px solid #cbd5e1;background:#f8fafc;color:var(--ink);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer}
+.rtab.active{background:#0b2538;color:#fff;border-color:#0b2538}
+.rtab-pane{display:none}.rtab-pane.active{display:block}
+.report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px;margin:10px 0}
+.fac-summary{margin-top:14px;padding:12px 14px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;font-size:12.5px}
+.fac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.fac-tile{background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+.fac-tile b{display:block;font-size:16px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;font-size:13px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f5f9;font-weight:600}
+footer{max-width:1120px;margin:0 auto;padding:24px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:720px){table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Primary">
+    <a class="brand" href="/">Port Exit Atlas</a>
+    <div class="nav-links">
+      <a href="/">Calculator</a>
+      <a href="/ports/">6 Ports</a>
+      <a href="/luggage-valet/">Luggage Valet</a>
+      <a href="/accessibility/">Accessibility (WAV)</a>
+      <a href="/for-travel-agents/">Travel Agents</a>
+      <a href="/dossiers/">PDF Dossiers ($9)</a>
+      <a href="/data-export/">CDS Data</a>
+      <a href="/methodology/">Methodology</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <h1>US Cruise Disembarkation, Same-Day Flight &amp; 8-Day Parking Audit</h1>
+  <p class="subtitle">Model the 3 disembarkation clocks (Self-Assist / Tags / Suite), verify exact arrival + departure day garage math ($20 Canaveral, $28-$35 Miami), check Luggage Valet conflicts &amp; log 3 real timestamps.</p>
+
+  <div class="answer-box" id="portStatusBox">
+    <strong>Audited 6-Port Snapshot (Dec 16, 2026)</strong>
+    Select your cruise homeport below to back-calculate your same-day flight window, compare 8-day garage billing vs. transfers, and check Luggage Valet &amp; WAV status.
+  </div>
+
+  <div class="toolbar" role="tablist" aria-label="Audited US Cruise Ports">
+    <button class="port-btn active" data-port="port-canaveral">Port Canaveral ($20/d · MCO)</button>
+    <button class="port-btn" data-port="port-everglades">Port Everglades (Valet · FLL)</button>
+    <button class="port-btn" data-port="portmiami">PortMiami ($28-$35/d · MIA)</button>
+    <button class="port-btn" data-port="seattle-pier-91">Seattle (FREE Valet · SEA)</button>
+    <button class="port-btn" data-port="port-of-galveston">Galveston (HOU/IAH)</button>
+    <button class="port-btn" data-port="long-beach-los-angeles">Long Beach / LA (LGB/LAX)</button>
+  </div>
+
+  <section class="panel" aria-label="Same-Day Flight &amp; Disembarkation Calculator">
+    <div class="form-grid">
+      <div>
+        <label for="flightSelect">Return Flight Time</label>
+        <select id="flightSelect">
+          <option value="10:45">10:45 AM (Very Early)</option>
+          <option value="11:30">11:30 AM (Tight)</option>
+          <option value="12:30" selected>12:30 PM (Common)</option>
+          <option value="14:00">2:00 PM (Afternoon)</option>
+          <option value="16:30">4:30 PM (Late / Sightseeing)</option>
+          <option value="drive">Driving Home (No Flight)</option>
+        </select>
+      </div>
+      <div>
+        <label for="debarkSelect">Disembarkation Clock</label>
+        <select id="debarkSelect">
+          <option value="self">Self-Assist Walk-Off (6:30-7:00 AM)</option>
+          <option value="priority">Suite / Priority Exit (7:30-8:00 AM)</option>
+          <option value="peak" selected>Standard Luggage Tags (8:30-9:30 AM)</option>
+          <option value="valet">Luggage Valet (Where Offered)</option>
+        </select>
+      </div>
+      <div>
+        <label for="travelersSelect">Party Size</label>
+        <select id="travelersSelect">
+          <option value="1">1 Cruiser</option>
+          <option value="2" selected>2 Cruisers</option>
+          <option value="3">3 Cruisers</option>
+          <option value="4">4 Cruisers</option>
+          <option value="5">5 Cruisers</option>
+          <option value="7">7 Cruisers (Van Req.)</option>
+        </select>
+      </div>
+      <div>
+        <label for="nightsSelect">Cruise Nights (Parking = N+1 Days)</label>
+        <select id="nightsSelect">
+          <option value="4">4 Nights (5 Billable Days)</option>
+          <option value="7" selected>7 Nights (8 Billable Days)</option>
+          <option value="10">10 Nights (11 Billable Days)</option>
+          <option value="14">14 Nights (15 Billable Days)</option>
+        </select>
+      </div>
+    </div>
+    <div class="controls-row">
+      <div class="vot-box">
+        <span>Your Time Value:</span>
+        <input id="votSlider" type="range" min="15" max="120" step="5" value="35" style="width:95px">
+        <strong id="votLabel">$35/hr</strong>
+      </div>
+      <div id="portMetaLine" style="font-weight:600;color:var(--muted)"></div>
+    </div>
+  </section>
+
+  <!-- Need #1: Same-Day Flight Back-Calculation Verdict -->
+  <div id="flightVerdict" class="flight-verdict fv-safe" role="status"></div>
+
+  <section id="optionsGrid" class="opt-grid" aria-label="Objective Transfer &amp; Parking Comparison"></section>
+
+  <!-- T0 Direct Payhip PDF Dossiers (Strictly BELOW Objective Comparison Cards per Firewall F2) -->
+  <section id="dossierBox" class="firewall-box" aria-label="Printable Port Exit Dossiers (Payhip Direct)"></section>
+
+  <div class="map-wrap">
+    <div class="map-tools">
+      <button id="tileBtn" type="button">Esri Map</button>
+      <button id="recenterBtn" type="button">Recenter</button>
+    </div>
+    <div id="map" aria-label="Interactive Cruise Terminal, Garage &amp; Airport Corridor Map"></div>
+  </div>
+
+  <!-- 3-Timestamp Disembarkation Clock + 2-Track KV Reporter -->
+  <section id="reportSection" class="report-panel" aria-label="3-Timestamp Disembarkation &amp; Facility Reporter">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+      <div>
+        <h2 style="margin:0;border:none;padding:0;font-size:18px">Log 3 Disembarkation Timestamps (Help Build Live P50/P90)</h2>
+        <div style="font-size:12.5px;color:var(--muted)">Drop your 3 actual timestamps (walked off ship / bags in hand / shuttle or car left). Samples n&lt;5 are shown strictly as reference counts—never inflated into %.</div>
+      </div>
+      <span id="apiModeBadge" class="badge tier-b">Checking /api/reports...</span>
+    </div>
+
+    <div class="report-tabs" role="tablist">
+      <button id="tabBtnRider" class="rtab active" type="button" role="tab">1. Three Disembarkation Timestamps</button>
+      <button id="tabBtnFacility" class="rtab" type="button" role="tab">2. Garage / Shuttle / WAV / Valet Friction Log</button>
+    </div>
+
+    <div id="paneRider" class="rtab-pane active">
+      <form id="riderForm">
+        <div class="report-grid">
+          <div>
+            <label for="repDebark">Disembarkation Clock</label>
+            <select id="repDebark">
+              <option value="self_assist">Self-Assist (Carried All Bags)</option>
+              <option value="standard_tag">Standard Numbered Luggage Tag</option>
+              <option value="priority_suite">Suite / Priority Disembarkation</option>
+              <option value="luggage_valet">Luggage Valet (Ship-to-Airport)</option>
+            </select>
+          </div>
+          <div>
+            <label for="repMode">Transfer / Parking Used</label>
+            <select id="repMode">
+              <option value="shared_shuttle">Shared Airport Shuttle (Go Port / Cortrans)</option>
+              <option value="cruise_coach">Cruise Line Coach</option>
+              <option value="private_suv">Private SUV / Van (4-7 Pax)</option>
+              <option value="rideshare">Uber / Lyft Rideshare</option>
+              <option value="taxi">Port Metered / Flat Taxi</option>
+              <option value="wav_accessible">WAV / Wheelchair-Accessible Van or Taxi</option>
+              <option value="official_garage">Official Terminal Garage / Lot</option>
+              <option value="offsite_parking">Off-Site Parking + Shuttle</option>
+              <option value="rail_transit">Rail / Transit (Brightline / Link)</option>
+            </select>
+          </div>
+          <div>
+            <label for="repWalkedOff">1. Walked Off Ship (HH:MM)</label>
+            <input id="repWalkedOff" type="time" value="07:15" required>
+          </div>
+          <div>
+            <label for="repBags">2. Bags in Hand / Cleared CBP</label>
+            <input id="repBags" type="time" value="07:40" required>
+          </div>
+          <div>
+            <label for="repDeparted">3. Shuttle / Car Actually Left</label>
+            <input id="repDeparted" type="time" value="08:05" required>
+          </div>
+          <div>
+            <label for="repOutcome">What Happened?</label>
+            <select id="repOutcome">
+              <option value="smooth">Smooth exit as expected</option>
+              <option value="shuttle_held_full">Shared shuttle waited until full</option>
+              <option value="long_wait">Longer wait than quoted</option>
+              <option value="surge_shock">Heavy rideshare surge / cancels</option>
+              <option value="curb_confusion">Garage / pickup curb signage unclear</option>
+              <option value="valet_conflict">Luggage Valet rule conflict</option>
+            </select>
+          </div>
+          <div>
+            <label for="repTerminal">Terminal / Garage (optional)</label>
+            <input id="repTerminal" type="text" maxlength="40" placeholder="e.g. CT1, Terminal A, Pier 91">
+          </div>
+          <div>
+            <label for="repNote">Short Factual Note (optional)</label>
+            <input id="repNote" type="text" maxlength="180" placeholder="e.g. Paid $25 Cortrans; bus waited 25m to fill">
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button class="btn-pri" type="submit">Submit 3-Timestamp Report</button>
+          <span id="riderStatus" style="font-size:13px;font-weight:600;color:var(--accent)"></span>
+        </div>
+      </form>
+    </div>
+
+    <div id="paneFacility" class="rtab-pane">
+      <form id="facilityForm">
+        <div class="report-grid">
+          <div>
+            <label for="facTerminal">Terminal / Garage Name</label>
+            <input id="facTerminal" type="text" maxlength="40" required placeholder="e.g. PortMiami Garage AA, CT3">
+          </div>
+          <div>
+            <label for="facType">Friction Observed</label>
+            <select id="facType">
+              <option value="garage_billing_signage">Garage billing / card rule / floor signage trap</option>
+              <option value="shuttle_held_full">Shuttle held until full (&gt;30 min)</option>
+              <option value="rideshare_gridlock">Severe rideshare pickup curb gridlock</option>
+              <option value="luggage_valet_conflict">Luggage Valet official vs. phone conflict</option>
+              <option value="wav_access_gap">WAV / wheelchair access or waiver friction</option>
+              <option value="other_facility">Other port exit bottleneck</option>
+            </select>
+          </div>
+          <div>
+            <label for="facNote">Factual Note (optional, no personal info)</label>
+            <input id="facNote" type="text" maxlength="180" placeholder="e.g. PortMiami gate refused debit card; $28/day charged">
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button class="btn-pri" type="submit">Submit Facility Log</button>
+          <span id="facilityStatus" style="font-size:13px;font-weight:600;color:var(--accent)"></span>
+        </div>
+      </form>
+      <div id="facilitySummary" class="fac-summary"></div>
+    </div>
+  </section>
+
+  <h2>6-Port Audited Summary: 8-Day Parking, Valet &amp; High-Value Guides</h2>
+  <table>
+    <thead>
+      <tr><th>Cruise Port</th><th>Primary Airport</th><th>Official Parking (7nt = 8d)</th><th>Luggage Valet</th><th>Audited Guide</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Port Canaveral, FL</strong></td><td>MCO (45 mi · 45-60m)</td><td><strong>$20/day + tax</strong> ($160+ · Card only)</td><td><span class="badge tier-d">Not Offered</span></td><td><a href="/ports/port-canaveral/">Port Canaveral Audit &rarr;</a></td></tr>
+      <tr><td><strong>Port Everglades, FL</strong></td><td>FLL (3.2 mi · 10-18m)</td><td><strong>~$20/day</strong> (~$160 · ID check)</td><td><span class="badge tier-b">Paid (~$29/pp · 11:20+)</span></td><td><a href="/ports/port-everglades/">Port Everglades Audit &rarr;</a></td></tr>
+      <tr><td><strong>PortMiami, FL</strong></td><td>MIA (8.5 mi · 20-38m)</td><td><strong>$28-$35/day</strong> ($224-$280 · No debit)</td><td><span class="badge tier-d">Not Offered</span></td><td><a href="/ports/portmiami/">PortMiami Audit &rarr;</a></td></tr>
+      <tr><td><strong>Seattle Pier 91/66, WA</strong></td><td>SEA (17.5 mi · 30-55m)</td><td><strong>$30-$38/day</strong> (Seasonal pre-book)</td><td><span class="badge tier-a">FREE (Port Valet · 11:00+)</span></td><td><a href="/ports/seattle-pier-91/">Seattle Audit &rarr;</a></td></tr>
+      <tr><td><strong>Port of Galveston, TX</strong></td><td>HOU (43m) / IAH (70m)</td><td><strong>$15-$24/day</strong> (Covered private $12-$20)</td><td><span class="badge tier-d">Not Offered</span></td><td><a href="/ports/port-of-galveston/">Galveston Audit &rarr;</a></td></tr>
+      <tr><td><strong>Long Beach / San Pedro, CA</strong></td><td>LGB (20-30m) / LAX (35-65m)</td><td><strong>~$22-$23/day</strong> (Verify Carnival vs LA!)</td><td><span class="badge tier-d">Not Offered</span></td><td><a href="/ports/long-beach-los-angeles/">Long Beach / LA Audit &rarr;</a></td></tr>
+    </tbody>
+  </table>
+</main>
+
+<footer>
+  <p><strong>Reader-Funded Editorial Firewall (F1-F4 &amp; G1-G5):</strong> Tier A Official &middot; Tier B Cruiser 3-Timestamp Logs &middot; Tier C Estimate &middot; Tier D Unverified. Zero sponsored rankings. <a href="/methodology/">Methodology &amp; Guardrails &rarr;</a></p>
+  <p>Audited 2026-12-16 &middot; Sister audit: <a href="https://robotaxi.webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">robotaxi.webmaster-kazu.com &nearr;</a> &middot; <a href="/dossiers/">PDF Dossiers</a> &middot; <a href="/data-export/">CDS 1.1 Data</a> &middot; <a href="/sitemap.xml">Sitemap</a></p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var AUDITED_DATE = "2026-12-16";
+  var PAYHIP_URL = "https://payhip.com/portexitatlas";
+  var LOCAL_RIDER_KEY = "port_exit_v2_rider";
+  var LOCAL_FAC_KEY = "port_exit_v2_facility";
+
+  var PORTS = {
+    "port-canaveral": {
+      name: "Port Canaveral, FL",
+      airport: "Orlando (MCO)",
+      distMi: 45,
+      driveMin: 52,
+      tsaMin: 40,
+      valet: "Not Offered",
+      valetOk: false,
+      guideUrl: "/ports/port-canaveral/",
+      dossierTitle: "Port Canaveral Disembarkation Dossier — 2026-12 Edition ($9)",
+      dossierPreview: "/dossiers/port-canaveral-dossier-2026-12.html",
+      center: [28.4105, -80.6160],
+      zoom: 13,
+      markers: [
+        { label: "CT1 ($20/d Garage)", type: "terminal", lat: 28.4097, lng: -80.6305, desc: "South Side CT1 — $20/day + tax (8-day = $160+), card only, gates open 10 AM." },
+        { label: "CT3 (Carnival)", type: "terminal", lat: 28.4083, lng: -80.6018, desc: "South Side CT3 + garage (no reservations)." },
+        { label: "CT8/CT10 (North)", type: "terminal", lat: 28.4148, lng: -80.6258, desc: "North Side Terminals 5/6/8/10 (separate SR 401 ramp)." },
+        { label: "SR 528 to MCO", type: "transit", lat: 28.4050, lng: -80.6520, desc: "45-60 min tollway west to Orlando Airport (MCO)." }
+      ],
+      options: [
+        { id: "shared_shuttle", name: "Shared MCO Shuttle (Cortrans / Go Port)", tier: "B", tierLbl: "Tier B/A Observed", pricing: "per_person", unit: 28, refWait: 28, walk: 3, note: "$25-$29.99/pp one-way; may wait at curb until bus is full." },
+        { id: "private_suv", name: "Private SUV / Van (4-7 Pax)", tier: "B", tierLbl: "Tier B Cruiser Ref", pricing: "vehicle", base: 250, xlBase: 280, refWait: 8, walk: 2, note: "Observed ~$250 for 4 pax (all-in); no waiting for bus to fill." },
+        { id: "rideshare", name: "Uber / Lyft (X or XL)", tier: "C", tierLbl: "Tier C Dynamic Est.", pricing: "vehicle", base: 85, xlBase: 130, refWait: 22, walk: 4, note: "45-mi run surges hard 8:30-10:00 AM on multi-ship mornings." },
+        { id: "official_garage", name: "Official Terminal Garage ($20/day + tax)", tier: "A", tierLbl: "Tier A Official", pricing: "per_day", daily: 20, refWait: 5, walk: 3, note: "Billed arrival + departure day (7nt = 8d = $160+ tax). Card only, no reservations, gates open 10 AM." },
+        { id: "offsite_parking", name: "Off-Site Port Parking + Shuttle", tier: "B", tierLbl: "Tier B Range", pricing: "per_day", daily: 11, refWait: 25, walk: 4, note: "$6-$15/day off-site lots; add 20-35m shuttle wait." }
+      ]
+    },
+    "port-everglades": {
+      name: "Port Everglades, FL",
+      airport: "Fort Lauderdale (FLL)",
+      distMi: 3.2,
+      driveMin: 14,
+      tsaMin: 30,
+      valet: "Paid Vendor (~$29/pp · >=11:20 AM)",
+      valetOk: true,
+      guideUrl: "/ports/port-everglades/",
+      dossierTitle: "US 6-Port Disembarkation Bundle (Includes Port Everglades · $19)",
+      dossierPreview: "/dossiers/port-everglades-dossier-2026-12.html",
+      center: [26.0910, -80.1220],
+      zoom: 13,
+      markers: [
+        { label: "Midport (T18-26)", type: "terminal", lat: 26.0885, lng: -80.1185, desc: "Main Midport terminals + Midport Garage + taxi stand." },
+        { label: "Northport (T2/4)", type: "terminal", lat: 26.0987, lng: -80.1182, desc: "Northport terminals & garage (porters haul to cars/taxis)." },
+        { label: "T29 (Shuttle)", type: "shift", lat: 26.0772, lng: -80.1188, desc: "Southport T29 needs free port shuttle from Midport Garage." },
+        { label: "FLL Airport (3.2m)", type: "transit", lat: 26.0726, lng: -80.1527, desc: "10-18 min (~$16-$25 cab). Avis shuttle reported 45-60m gaps." }
+      ],
+      options: [
+        { id: "taxi", name: "Metered Port Taxi (to FLL)", tier: "B", tierLbl: "Tier B Cruiser Ref", pricing: "vehicle", base: 20, xlBase: 26, refWait: 9, walk: 2, note: "Surge-free 10-15m hop to FLL; faster than rental shuttles (45-60m)." },
+        { id: "rideshare", name: "Uber / Lyft (to FLL)", tier: "C", tierLbl: "Tier C Dynamic Est.", pricing: "vehicle", base: 24, xlBase: 38, refWait: 18, walk: 4, note: "Every adult needs photo ID at security gate; T18/T25 curbs jam at 9 AM." },
+        { id: "official_garage", name: "Midport / Northport Garage (~$20/day)", tier: "A", tierLbl: "Tier A Official Ref", pricing: "per_day", daily: 20, refWait: 6, walk: 4, note: "Billed N+1 days (~$160 for 7nt/8d); verify return berth." },
+        { id: "offsite_parking", name: "Off-Site Eller Dr Parking", tier: "B", tierLbl: "Tier B Range", pricing: "per_day", daily: 13, refWait: 16, walk: 3, note: "Budget alternative for 10-14 night Caribbean cruises." }
+      ]
+    },
+    "portmiami": {
+      name: "PortMiami, FL",
+      airport: "Miami (MIA)",
+      distMi: 8.5,
+      driveMin: 28,
+      tsaMin: 35,
+      valet: "Not Offered",
+      valetOk: false,
+      guideUrl: "/ports/portmiami/",
+      dossierTitle: "US 6-Port Disembarkation Bundle (Includes PortMiami Oct 2026 Hike · $19)",
+      dossierPreview: "/dossiers/portmiami-dossier-2026-12.html",
+      center: [25.7755, -80.1720],
+      zoom: 14,
+      markers: [
+        { label: "Terminals A & B ($35/d)", type: "terminal", lat: 25.7740, lng: -80.1618, desc: "Garage AA/B reported $35/day ($280 for 7nt/8d). No debit cards!" },
+        { label: "Terminals C-G ($28/d)", type: "terminal", lat: 25.7758, lng: -80.1725, desc: "County garages hiked to $28/day Oct 2026 ($224 for 7nt/8d; lost ticket max $275)." },
+        { label: "Terminal V (Virgin)", type: "terminal", lat: 25.7785, lng: -80.1795, desc: "Virgin Voyages Terminal V." },
+        { label: "MiamiCentral Rail", type: "transit", lat: 25.7805, lng: -80.1960, desc: "Brightline rail hub to FLL & downtown bag storage." }
+      ],
+      options: [
+        { id: "taxi", name: "Miami Taxi (to MIA)", tier: "B", tierLbl: "Tier B Cruiser Ref", pricing: "vehicle", base: 36, xlBase: 44, refWait: 10, walk: 3, note: "Surge-free to MIA; Accessible Taxi uses meter rate (no UberWAV)." },
+        { id: "rideshare", name: "Uber / Lyft (to MIA)", tier: "C", tierLbl: "Tier C Dynamic Est.", pricing: "vehicle", base: 34, xlBase: 56, refWait: 22, walk: 4, note: "Dodge Island bridge slows 8:30-10:00 AM; Cybercab fits 2 carry-ons max." },
+        { id: "official_garage", name: "Official PortMiami Garages ($28-$35/d)", tier: "B", tierLbl: "Tier B/A Oct 2026 Hike", pricing: "per_day", daily: 28, refWait: 8, walk: 4, note: "7nt=8d=$224-$280; 14nt=15d=$420. NO debit cards; lost ticket up to $275!" },
+        { id: "offsite_parking", name: "Off-Site Miami Parking ($6-$15/d)", tier: "B", tierLbl: "Tier B Range", pricing: "per_day", daily: 11, refWait: 28, walk: 4, note: "Saves $120-$200+ after Oct 2026 PortMiami garage hike." }
+      ]
+    },
+    "seattle-pier-91": {
+      name: "Seattle (Pier 91 & 66), WA",
+      airport: "Seattle-Tacoma (SEA)",
+      distMi: 17.5,
+      driveMin: 40,
+      tsaMin: 40,
+      valet: "FREE (Port Valet · >=11:00 AM)",
+      valetOk: true,
+      guideUrl: "/ports/seattle-pier-91/",
+      dossierTitle: "US 6-Port Disembarkation Bundle (Includes Seattle FREE Port Valet · $19)",
+      dossierPreview: "/dossiers/seattle-pier-91-dossier-2026-12.html",
+      center: [47.6200, -122.3650],
+      zoom: 13,
+      markers: [
+        { label: "Pier 91 (Smith Cove)", type: "terminal", lat: 47.6305, lng: -122.3815, desc: "Royal/Princess/HAL/Celebrity/Cunard — FREE Port Valet; 5-8m walk to Rideshare lot." },
+        { label: "Pier 66 (Bell St)", type: "terminal", lat: 47.6114, lng: -122.3506, desc: "NCL/Oceania waterfront + skybridge garage." },
+        { label: "Westlake Link Rail", type: "transit", lat: 47.6115, lng: -122.3375, desc: "Link Rail to SEA (~38m, ~$3) — best paired with FREE Port Valet." }
+      ],
+      options: [
+        { id: "rail_transit", name: "FREE Port Valet + Link Light Rail", tier: "A", tierLbl: "Tier A Official FREE", pricing: "per_person", unit: 10, refWait: 12, walk: 10, note: "Send bags free (11:00 AM+ SEA flights), then ride Link Rail ($3)." },
+        { id: "shared_shuttle", name: "Shared Pier-to-SEA Shuttle", tier: "C", tierLbl: "Tier C Ref Est.", pricing: "per_person", unit: 29, refWait: 22, walk: 4, note: "Steady exit from Pier 91 avoiding Magnolia Bridge rideshare surges." },
+        { id: "rideshare", name: "Uber / Lyft / Taxi (to SEA)", tier: "C", tierLbl: "Tier C Dynamic Est.", pricing: "vehicle", base: 72, xlBase: 108, refWait: 26, walk: 7, note: "5-8m walk at Pier 91 (request free mobility golf cart if needed)." },
+        { id: "official_garage", name: "Pier 91 Lot / Bell St Garage (~$34/d)", tier: "A", tierLbl: "Tier A Seasonal", pricing: "per_day", daily: 34, refWait: 10, walk: 4, note: "Must pre-book online ahead of May-Sep Alaska peak sailings." }
+      ]
+    },
+    "port-of-galveston": {
+      name: "Port of Galveston, TX",
+      airport: "Houston Hobby (HOU)",
+      distMi: 43,
+      driveMin: 55,
+      tsaMin: 30,
+      valet: "Not Offered",
+      valetOk: false,
+      guideUrl: "/ports/port-of-galveston/",
+      dossierTitle: "US 6-Port Disembarkation Bundle (Includes Galveston Fog & HOU/IAH · $19)",
+      dossierPreview: "/dossiers/port-of-galveston-dossier-2026-12.html",
+      center: [29.3105, -94.7920],
+      zoom: 14,
+      markers: [
+        { label: "Terminals 25 & 28", type: "terminal", lat: 29.3097, lng: -94.7980, desc: "Carnival/Disney/Princess next to Strand St." },
+        { label: "Terminal 10 (Royal)", type: "terminal", lat: 29.3132, lng: -94.7775, desc: "Royal Caribbean T10 + Pier 10 Lots (1.3 mi east)." },
+        { label: "I-45 Causeway", type: "transit", lat: 29.3025, lng: -94.8220, desc: "45-60m to HOU; 70-95m to IAH (Nov-Mar fog risks)." }
+      ],
+      options: [
+        { id: "shared_shuttle", name: "Shared Airport Shuttle (HOU/IAH)", tier: "C", tierLbl: "Tier C Operator Ref", pricing: "per_person", unit: 38, refWait: 25, walk: 3, note: "Avoids 70-mi IAH rideshare driver cancellations." },
+        { id: "rideshare", name: "Uber / Lyft (to HOU)", tier: "C", tierLbl: "Tier C Dynamic Est.", pricing: "vehicle", base: 85, xlBase: 125, refWait: 20, walk: 4, note: "Add +$45 & +30m if flying from IAH instead of HOU." },
+        { id: "official_garage", name: "Official Port of Galveston Lots", tier: "A", tierLbl: "Tier A Official", pricing: "per_day", daily: 19, refWait: 8, walk: 4, note: "Billed N+1 days; Express & Pier 10 lots sit closest to doors." },
+        { id: "offsite_parking", name: "Covered Private Cruise Lots", tier: "B", tierLbl: "Tier B Local Lots", pricing: "per_day", daily: 15, refWait: 16, walk: 3, note: "Indoor storm/hail protection on 7+ night Texas sailings." }
+      ]
+    },
+    "long-beach-los-angeles": {
+      name: "Long Beach & San Pedro, CA",
+      airport: "LAX (or LGB 25m)",
+      distMi: 22,
+      driveMin: 45,
+      tsaMin: 40,
+      valet: "Not Offered",
+      valetOk: false,
+      guideUrl: "/ports/long-beach-los-angeles/",
+      dossierTitle: "US 6-Port Disembarkation Bundle (Includes Long Beach vs. San Pedro · $19)",
+      dossierPreview: "/dossiers/long-beach-los-angeles-dossier-2026-12.html",
+      center: [33.7480, -118.2320],
+      zoom: 12,
+      markers: [
+        { label: "Long Beach (Carnival ONLY)", type: "terminal", lat: 33.7510, lng: -118.1885, desc: "Carnival Cruise Line ONLY — attached 5-story garage (~$23/day)." },
+        { label: "San Pedro (All Other Lines)", type: "terminal", lat: 33.7460, lng: -118.2770, desc: "Port of LA Berths 91-93 — Princess, NCL, Royal, HAL, Viking." },
+        { label: "LGB Airport", type: "transit", lat: 33.8177, lng: -118.1516, desc: "20-30m vs 35-65m to LAX (Waymo does NOT serve LAX or ports)." }
+      ],
+      options: [
+        { id: "rideshare", name: "Uber / Lyft (to LAX)", tier: "C", tierLbl: "Tier C Dynamic Est.", pricing: "vehicle", base: 62, xlBase: 92, refWait: 18, walk: 4, note: "Verify Long Beach (Carnival) vs San Pedro (all others) before booking." },
+        { id: "taxi", name: "Port Taxi (to LAX)", tier: "B", tierLbl: "Tier B Cruiser Ref", pricing: "vehicle", base: 72, xlBase: 86, refWait: 10, walk: 3, note: "Surge-proof exit during multi-ship San Pedro waves." },
+        { id: "cruise_coach", name: "Cruise Line LAX Coach", tier: "C", tierLbl: "Tier C Est.", pricing: "per_person", unit: 36, refWait: 30, walk: 3, note: "Simple for solo flyers heading straight to LAX." },
+        { id: "official_garage", name: "Official Port Garage / Lot (~$23/d)", tier: "A", tierLbl: "Tier A Official Ref", pricing: "per_day", daily: 23, refWait: 6, walk: 3, note: "Billed N+1 days (~$184 for 7nt/8d); zero off-site shuttle." }
+      ]
+    }
+  };
+
+  var state = {
+    port: "port-canaveral",
+    flight: "12:30",
+    debark: "peak",
+    travelers: 2,
+    nights: 7,
+    vot: 35,
+    tileMode: "osm",
+    apiModesByPort: {},
+    apiFacilityByPort: {}
+  };
+
+  var map = null, tileLayer = null, markerGroup = null, leafletLoading = false;
+
+  function escHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function minsBetween(t1, t2) {
+    if (!t1 || !t2) return null;
+    var a = t1.split(":").map(Number), b = t2.split(":").map(Number);
+    var d = (b[0] * 60 + b[1]) - (a[0] * 60 + a[1]);
+    return d >= 0 && d <= 360 ? d : null;
+  }
+
+  function fmtClock(totalMin) {
+    var h = Math.floor(totalMin / 60), m = totalMin % 60;
+    var ampm = h >= 12 ? "PM" : "AM";
+    var h12 = h % 12 || 12;
+    return h12 + ":" + (m < 10 ? "0" + m : m) + " " + ampm;
+  }
+
+  function percentile(sorted, p) {
+    if (!sorted.length) return null;
+    if (sorted.length === 1) return sorted[0];
+    var idx = (sorted.length - 1) * p;
+    var lo = Math.floor(idx), hi = Math.ceil(idx);
+    return Math.round((sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo)) * 10) / 10;
+  }
+
+  function readLocal(key, portKey) {
+    try {
+      var all = JSON.parse(localStorage.getItem(key) || "{}");
+      return Array.isArray(all[portKey]) ? all[portKey] : [];
+    } catch (e) { return []; }
+  }
+
+  function writeLocal(key, portKey, entry) {
+    try {
+      var all = JSON.parse(localStorage.getItem(key) || "{}");
+      var list = Array.isArray(all[portKey]) ? all[portKey] : [];
+      list.push(entry);
+      all[portKey] = list.slice(-200);
+      localStorage.setItem(key, JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  function getLocalModeStats(portKey) {
+    var now = Date.now(), win = 30 * 86400000;
+    var rows = readLocal(LOCAL_RIDER_KEY, portKey).filter(function (r) { return now - r.ts <= win; });
+    var grp = {};
+    rows.forEach(function (r) { if (!grp[r.mode]) grp[r.mode] = []; grp[r.mode].push(r); });
+    var out = {};
+    Object.keys(grp).forEach(function (m) {
+      var list = grp[m];
+      var waits = list.map(function (r) { return r.wait_min; }).filter(function (v) { return typeof v === "number" && !isNaN(v); }).sort(function (a, b) { return a - b; });
+      var n = list.length, nw = waits.length;
+      var issues = list.filter(function (r) { return r.outcome !== "smooth"; }).length;
+      out[m] = {
+        n: n, trend_reliable: n >= 5, tail_reliable: nw >= 5,
+        median_wait_min: nw >= 1 ? percentile(waits, 0.5) : null,
+        p90_wait_min: nw >= 5 ? percentile(waits, 0.9) : null,
+        issue_count: issues,
+        issue_rate_pct: n >= 5 ? Math.round((issues / n) * 100) : null
+      };
+    });
+    return out;
+  }
+
+  function getLocalFacilityStats(portKey) {
+    var now = Date.now(), win = 30 * 86400000;
+    var rows = readLocal(LOCAL_FAC_KEY, portKey).filter(function (r) { return now - r.ts <= win; });
+    var byType = { garage_billing_signage: 0, shuttle_held_full: 0, rideshare_gridlock: 0, luggage_valet_conflict: 0, wav_access_gap: 0, other_facility: 0 };
+    rows.forEach(function (r) { if (byType[r.issue_type] !== undefined) byType[r.issue_type] += 1; });
+    return {
+      n_total: rows.length,
+      by_type: byType,
+      recent_logs: rows.slice(-5).reverse().map(function (r) {
+        return { date: new Date(r.ts).toISOString().slice(0, 10), terminal: r.terminal || "Unspecified", issue_type: r.issue_type, note: r.note || "" };
+      }),
+      bias_note: "Counts reflect cruiser facility submissions only—never port-wide occurrence percentages."
+    };
+  }
+
+  function getModeStats(portKey, modeId) {
+    var api = state.apiModesByPort[portKey];
+    if (api && api[modeId] && api[modeId].n > 0) return api[modeId];
+    var loc = getLocalModeStats(portKey);
+    return (loc[modeId] && loc[modeId].n > 0) ? loc[modeId] : null;
+  }
+
+  function getFacilityStats(portKey) {
+    var api = state.apiFacilityByPort[portKey];
+    if (api && api.n_total > 0) return api;
+    return getLocalFacilityStats(portKey);
+  }
+
+  function fetchPortReports(portKey) {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
+      document.getElementById("apiModeBadge").textContent = "Local Browser Storage Mode";
+      return;
+    }
+    fetch("/api/reports?port=" + encodeURIComponent(portKey))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j) throw new Error("No API");
+        state.apiModesByPort[portKey] = j.modes || {};
+        if (j.facility) state.apiFacilityByPort[portKey] = j.facility;
+        document.getElementById("apiModeBadge").textContent = j.kv_bound
+          ? "Live Cloudflare KV Connected (3-Timestamp + 2-Track)"
+          : "API Ready (Bind PORT_REPORTS_KV for Global Sync)";
+        renderAll();
+      })
+      .catch(function () {
+        document.getElementById("apiModeBadge").textContent = "Local Browser Storage Mode";
+      });
+  }
+
+  function renderFlightVerdict(p) {
+    var box = document.getElementById("flightVerdict");
+    if (state.flight === "drive") {
+      var days = state.nights + 1;
+      box.className = "flight-verdict fv-safe";
+      box.innerHTML =
+        '<strong>Drive-Home Mode (' + escHtml(p.name) + '):</strong> Remember port garages bill BOTH arrival and departure day — a <strong>' +
+        state.nights + '-night cruise = ' + days + ' billable days</strong>. Check card-only / no-debit &amp; lost-ticket rules below before parking.';
+      return;
+    }
+    if (state.debark === "valet" && !p.valetOk) {
+      box.className = "flight-verdict fv-risky";
+      box.innerHTML =
+        '<strong>Luggage Valet Notice (' + escHtml(p.name) + '):</strong> Official ship-to-airport Luggage Valet is <strong>NOT offered</strong> at ' +
+        escHtml(p.name) + '. Only Seattle (FREE Port Valet) and Port Everglades (paid vendor ~$29/pp) confirm valet—switch to Self-Assist or Standard Tags above.';
+      return;
+    }
+
+    var startMap = { self: 6 * 60 + 50, priority: 7 * 60 + 45, peak: 8 * 60 + 50, valet: 8 * 60 + 15 };
+    var cbpMap = { self: 20, priority: 20, peak: 35, valet: 15 };
+    var curbMap = { self: 12, priority: 15, peak: 28, valet: 20 };
+
+    var walkOffMin = startMap[state.debark] || 530;
+    var cbpMin = cbpMap[state.debark] || 30;
+    var curbMin = curbMap[state.debark] || 20;
+    var airportArrive = walkOffMin + cbpMin + curbMin + p.driveMin;
+    var gateReady = airportArrive + p.tsaMin;
+
+    var fp = state.flight.split(":").map(Number);
+    var flightMin = fp[0] * 60 + fp[1];
+    var margin = flightMin - gateReady;
+
+    if (margin >= 45) {
+      box.className = "flight-verdict fv-safe";
+      box.innerHTML =
+        '<strong>Same-Day Flight Reverse Check (' + escHtml(p.airport) + ' · ' + fmtClock(flightMin) + '): Comfortable Buffer (~' + margin + 'm spare)</strong><br>' +
+        'Est. timeline: Walk off ~' + fmtClock(walkOffMin) + ' + CBP/bags ' + cbpMin + 'm + curb/shuttle ' + curbMin + 'm + drive ' + p.driveMin + 'm &rarr; airport ~' +
+        fmtClock(airportArrive) + ' + bag-drop/TSA ' + p.tsaMin + 'm &rarr; gate ~' + fmtClock(gateReady) + ' (model estimate; confirm live ship &amp; airline cutoffs).';
+    } else if (margin >= 0) {
+      box.className = "flight-verdict fv-tight";
+      box.innerHTML =
+        '<strong>Same-Day Flight Reverse Check (' + escHtml(p.airport) + ' · ' + fmtClock(flightMin) + '): Tight Buffer (~' + margin + 'm spare)</strong><br>' +
+        'Est. gate arrival ~' + fmtClock(gateReady) + ' (walk off ~' + fmtClock(walkOffMin) + ' + CBP ' + cbpMin + 'm + curb ' + curbMin + 'm + drive ' + p.driveMin + 'm + TSA ' + p.tsaMin + 'm). ' +
+        'Avoid shared shuttles that hold until full—switch to Self-Assist walk-off or private transfer/taxi.';
+    } else {
+      box.className = "flight-verdict fv-risky";
+      box.innerHTML =
+        '<strong>Same-Day Flight Reverse Check (' + escHtml(p.airport) + ' · ' + fmtClock(flightMin) + '): High Risk (~' + Math.abs(margin) + 'm short of gate buffer)</strong><br>' +
+        'Under selected clock (' + escHtml(state.debark) + '), estimated gate arrival is ~' + fmtClock(gateReady) + ' (after ' + p.driveMin + 'm drive + ' + p.tsaMin + 'm TSA). ' +
+        'Test switching Disembarkation Clock to Self-Assist (6:30-7:00 AM) or choosing a later flight.';
+    }
+  }
+
+  function renderAll() {
+    var p = PORTS[state.port];
+    var billableDays = state.nights + 1;
+    document.querySelectorAll(".port-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-port") === state.port);
+    });
+    document.getElementById("votLabel").textContent = "$" + state.vot + "/hr";
+    document.getElementById("portMetaLine").textContent =
+      p.airport + " · " + p.distMi + " mi (~" + p.driveMin + "m drive) · Parking billed: " + billableDays + " days";
+
+    document.getElementById("portStatusBox").innerHTML =
+      '<strong>Active Port: ' + escHtml(p.name) + ' (Audited ' + AUDITED_DATE + ')</strong>' +
+      'Airport: <strong>' + escHtml(p.airport) + '</strong> (' + p.distMi + ' mi) &middot; Luggage Valet: <strong>' + escHtml(p.valet) + '</strong>. ' +
+      '<a href="' + p.guideUrl + '" style="color:var(--accent);font-weight:700;text-decoration:underline">Full ' + escHtml(p.name) + ' Audit &rarr;</a>' +
+      ' &middot; <a href="/accessibility/" style="color:var(--accent);font-weight:600;text-decoration:underline">P4 WAV &amp; ADA Audit</a>' +
+      ' &middot; <a href="/for-travel-agents/" style="color:var(--accent);font-weight:600;text-decoration:underline">P5 Travel Advisors</a>';
+
+    renderFlightVerdict(p);
+
+    var needXL = state.travelers >= 4;
+    var surgeMult = state.debark === "peak" ? 1.25 : 1.0;
+    var waitMult = state.debark === "self" ? 0.65 : 1.0;
+
+    var cards = p.options.map(function (o) {
+      var stats = getModeStats(state.port, o.id);
+      var waitMin = (stats && stats.median_wait_min !== null) ? stats.median_wait_min : Math.round(o.refWait * waitMult);
+      var totalCost = 0, costSub = "";
+      if (o.pricing === "per_person") {
+        totalCost = Math.round(o.unit * state.travelers);
+        costSub = "~$" + o.unit + "/person × " + state.travelers + " cruiser" + (state.travelers > 1 ? "s" : "");
+      } else if (o.pricing === "per_day") {
+        totalCost = Math.round(o.daily * billableDays);
+        costSub = "$" + o.daily + "/day × " + billableDays + " billable days (" + state.nights + " nights + debark day)";
+      } else {
+        var cars = state.travelers > 6 ? 2 : (state.travelers > 4 && o.id !== "private_suv" ? 2 : 1);
+        var base = needXL ? o.xlBase : o.base;
+        totalCost = Math.round(base * (o.id === "rideshare" ? surgeMult : 1) * cars);
+        costSub = (state.travelers >= 7 ? "7-pax van / 2 vehicles" : (needXL ? "XL / SUV" : "Standard vehicle")) + (cars > 1 ? " × " + cars : "");
+      }
+      var isPark = o.pricing === "per_day";
+      var totalMin = isPark ? Math.round(waitMin + o.walk) : Math.round(waitMin + o.walk + p.driveMin);
+      var genCost = totalCost + (totalMin / 60) * state.vot;
+      return { o: o, stats: stats, waitMin: waitMin, totalCost: totalCost, costSub: costSub, isPark: isPark, totalMin: totalMin, genCost: genCost };
+    });
+
+    var bestTransfer = null;
+    cards.forEach(function (c) {
+      if (c.isPark) return;
+      if (!bestTransfer || c.genCost < bestTransfer.genCost) bestTransfer = c;
+    });
+
+    document.getElementById("optionsGrid").innerHTML = cards.map(function (c) {
+      var o = c.o, s = c.stats;
+      var trendOk = !!(s && s.trend_reliable);
+      var topBadge = "";
+      if (bestTransfer && o.id === bestTransfer.o.id) {
+        topBadge = trendOk
+          ? '<span class="badge tier-a">Best Transfer Fit (Live n=' + s.n + ')</span>'
+          : '<span class="badge tier-c">Model Est. Transfer Pick (n=' + (s ? s.n : 0) + ' live)</span>';
+      } else if (c.isPark) {
+        topBadge = '<span class="badge tier-b">Drive-to-Port (' + billableDays + ' Billable Days)</span>';
+      }
+
+      var waitHtml = "";
+      if (s && s.trend_reliable) {
+        waitHtml =
+          '<div class="ws-grid">' +
+            '<div class="ws-cell"><span>Live P50</span><b>' + s.median_wait_min + 'm</b></div>' +
+            '<div class="ws-cell"><span>P90 Tail</span><b>' + (s.tail_reliable ? s.p90_wait_min + 'm' : 'n&lt;5') + '</b></div>' +
+            '<div class="ws-cell"><span>30d n</span><b>' + s.n + '</b></div>' +
+          '</div>';
+      } else if (s && s.n > 0) {
+        waitHtml = '<div class="ws-muted"><span class="badge tier-b">Reference Only (n=' + s.n + ')</span> Reported curb wait ref: <strong>' + s.median_wait_min + 'm</strong> · Friction: ' + s.issue_count + '/' + s.n + ' (need n&ge;5 for P90 &amp; %).</div>';
+      } else {
+        waitHtml = '<div class="ws-muted"><span class="badge tier-d">No Live Data (n=0)</span> Reference wait (~' + c.waitMin + 'm)—log your 3 timestamps below!</div>';
+      }
+
+      return (
+        '<article class="opt-card' + (bestTransfer && o.id === bestTransfer.o.id && trendOk ? ' winner' : '') + '">' +
+          '<div>' +
+            '<div>' + topBadge + '<span class="badge tier-' + o.tier.toLowerCase() + '">' + escHtml(o.tierLbl) + '</span></div>' +
+            '<h3>' + escHtml(o.name) + '</h3>' +
+            '<div class="opt-price">~$' + c.totalCost + '</div>' +
+            '<div style="font-size:12px;color:var(--muted)">' + escHtml(c.costSub) + '</div>' +
+            '<div class="d2d-box"><strong>' + (c.isPark ? 'Exit to Car: ~' : 'Curb-to-Airport: ~') + c.totalMin + ' min</strong><br>' +
+              'Wait ~' + c.waitMin + 'm + Walk ' + o.walk + 'm' + (c.isPark ? '' : ' + Drive ' + p.driveMin + 'm') +
+            '</div>' +
+            '<p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">' + escHtml(o.note) + '</p>' +
+            waitHtml +
+          '</div>' +
+        '</article>'
+      );
+    }).join("");
+
+    // Render Strictly Separated T0 Payhip Direct PDF Dossier Box (BELOW objective cards per Firewall F2)
+    document.getElementById("dossierBox").innerHTML =
+      '<div><span class="badge tier-c">Editorial Firewall F2 · Direct Reader-Funded PDFs (Zero Sponsored Rankings)</span></div>' +
+      '<h3 style="margin:5px 0 3px">Printable Port Exit Dossiers — Not a Planner. A Dated, Sourced Port Audit.</h3>' +
+      '<p style="margin:0;font-size:12.5px;color:#92400e">Every audit table on this site is free. If you want an offline 1-page terminal checklist, exact 8-day garage rules &amp; same-day flight back-calculation for your carry-on or clients, grab our Payhip PDFs:</p>' +
+      '<div class="dossier-strip">' +
+        '<div class="dossier-mini"><span class="badge tier-a">$9 · Instant PDF</span><div style="font-weight:700">' + escHtml(p.dossierTitle) + '</div><div style="color:var(--muted);margin-top:2px">7 concise chapters + 1-page printable carry-on checklist.</div><a href="' + PAYHIP_URL + '" target="_blank" rel="noopener noreferrer">Get on Payhip &nearr;</a> <a href="' + p.dossierPreview + '" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Preview</a></div>' +
+        '<div class="dossier-mini"><span class="badge tier-b">$12 · P4 Neutral</span><div style="font-weight:700">Accessible Port &amp; WAV Transfer Worksheet</div><div style="color:var(--muted);margin-top:2px">60-day mobility prep + strict disability parking waiver rules (no provider rankings).</div><a href="/accessibility/" style="background:#0b5d7a">Read Free Audit &rarr;</a></div>' +
+        '<div class="dossier-mini"><span class="badge tier-c">$49-$99 · P5 B2B</span><div style="font-weight:700">Travel Advisor 6-Port Client Handout License</div><div style="color:var(--muted);margin-top:2px">Licensed 1-page Embarkation &amp; Same-Day Flight sheets for booked cruise clients.</div><a href="/for-travel-agents/" style="background:#0b5d7a">Advisor Details &rarr;</a></div>' +
+      '</div>';
+
+    renderFacilitySummary();
+    updateMap();
+  }
+
+  function renderFacilitySummary() {
+    var box = document.getElementById("facilitySummary");
+    var f = getFacilityStats(state.port);
+    var pName = PORTS[state.port].name;
+    var logsHtml = f.recent_logs.length
+      ? '<ul style="margin:6px 0 0;padding-left:18px">' + f.recent_logs.map(function (l) {
+          return '<li><strong>' + escHtml(l.date) + '</strong> [' + escHtml(l.terminal) + ']: ' + escHtml(l.issue_type.replace(/_/g, " ")) + (l.note ? ' — "' + escHtml(l.note) + '"' : '') + '</li>';
+        }).join("") + '</ul>'
+      : '<div style="color:var(--muted);margin-top:4px">No facility/friction logs submitted for ' + escHtml(pName) + ' in the last 30 days.</div>';
+
+    box.innerHTML =
+      '<strong>' + escHtml(pName) + ' Facility, Garage &amp; WAV Friction Log (30d · Total: ' + f.n_total + ')</strong>' +
+      '<div class="fac-grid">' +
+        '<div class="fac-tile"><span>Garage / Card Trap</span><b>' + f.by_type.garage_billing_signage + '</b></div>' +
+        '<div class="fac-tile"><span>Shuttle Held Full</span><b>' + f.by_type.shuttle_held_full + '</b></div>' +
+        '<div class="fac-tile"><span>Rideshare Jam</span><b>' + f.by_type.rideshare_gridlock + '</b></div>' +
+        '<div class="fac-tile"><span>Valet Conflict</span><b>' + f.by_type.luggage_valet_conflict + '</b></div>' +
+        '<div class="fac-tile"><span>WAV Access Gap</span><b>' + f.by_type.wav_access_gap + '</b></div>' +
+      '</div>' + logsHtml +
+      '<div style="margin-top:7px;font-size:11.5px;color:#92400e"><strong>Statistical Guardrail:</strong> ' + escHtml(f.bias_note) + '</div>';
+  }
+
+  function attachTiles() {
+    if (!map || !window.L) return;
+    if (tileLayer) map.removeLayer(tileLayer);
+    var u = state.tileMode === "osm"
+      ? "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+    var a = state.tileMode === "osm" ? "&copy; OpenStreetMap contributors" : "Tiles &copy; Esri";
+    tileLayer = L.tileLayer(u, { maxZoom: 19, attribution: a }).addTo(map);
+  }
+
+  function updateMap() {
+    if (!map || !window.L) return;
+    var p = PORTS[state.port];
+    if (markerGroup) map.removeLayer(markerGroup);
+    markerGroup = L.layerGroup().addTo(map);
+    var glyphs = { terminal: "&#9875;", transit: "&#9992;", shift: "!" };
+    p.markers.forEach(function (mk, i) {
+      var icon = L.divIcon({
+        className: "p-pin-reset",
+        html: '<div class="p-pin t-' + mk.type + '">' + (glyphs[mk.type] || "&#9875;") + '<span class="p-pin-tag">' + escHtml(mk.label) + '</span></div>',
+        iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -16]
+      });
+      var m = L.marker([mk.lat, mk.lng], { icon: icon }).bindPopup('<strong>' + escHtml(mk.label) + '</strong><br>' + escHtml(mk.desc)).addTo(markerGroup);
+      if (i === 0) m.openPopup();
+    });
+    map.setView(p.center, p.zoom, { animate: true });
+  }
+
+  function loadLeaflet() {
+    if (window.L) { initMap(); return; }
+    if (leafletLoading) return;
+    leafletLoading = true;
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+    document.head.appendChild(css);
+    var js = document.createElement("script");
+    js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+    js.onload = initMap;
+    document.head.appendChild(js);
+  }
+
+  function initMap() {
+    if (map || !window.L) return;
+    var p = PORTS[state.port];
+    map = L.map("map", { scrollWheelZoom: false }).setView(p.center, p.zoom);
+    attachTiles();
+    updateMap();
+    setTimeout(function () { if (map) map.invalidateSize(); }, 200);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var h = (window.location.hash || "").replace(/^#\/?/, "").split("/")[0];
+    if (h && PORTS[h]) state.port = h;
+
+    document.querySelectorAll(".port-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.port = b.getAttribute("data-port");
+        renderAll();
+        fetchPortReports(state.port);
+      });
+    });
+    ["flightSelect", "debarkSelect", "travelersSelect", "nightsSelect"].forEach(function (id) {
+      document.getElementById(id).addEventListener("change", function (e) {
+        if (id === "flightSelect") state.flight = e.target.value;
+        if (id === "debarkSelect") state.debark = e.target.value;
+        if (id === "travelersSelect") state.travelers = parseInt(e.target.value, 10);
+        if (id === "nightsSelect") state.nights = parseInt(e.target.value, 10);
+        renderAll();
+      });
+    });
+    document.getElementById("votSlider").addEventListener("input", function (e) {
+      state.vot = parseInt(e.target.value, 10);
+      renderAll();
+    });
+    document.getElementById("tileBtn").addEventListener("click", function (e) {
+      state.tileMode = state.tileMode === "osm" ? "esri" : "osm";
+      e.target.textContent = state.tileMode === "osm" ? "Esri Map" : "OSM Map";
+      attachTiles();
+    });
+    document.getElementById("recenterBtn").addEventListener("click", updateMap);
+
+    var tbR = document.getElementById("tabBtnRider"), tbF = document.getElementById("tabBtnFacility");
+    var pR = document.getElementById("paneRider"), pF = document.getElementById("paneFacility");
+    tbR.addEventListener("click", function () { tbR.classList.add("active"); tbF.classList.remove("active"); pR.classList.add("active"); pF.classList.remove("active"); });
+    tbF.addEventListener("click", function () { tbF.classList.add("active"); tbR.classList.remove("active"); pF.classList.add("active"); pR.classList.remove("active"); });
+
+    // Track 1: 3-Timestamp Cruiser Report
+    document.getElementById("riderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var tOff = document.getElementById("repWalkedOff").value;
+      var tBag = document.getElementById("repBags").value;
+      var tDep = document.getElementById("repDeparted").value;
+      var waitMin = minsBetween(tBag, tDep);
+      var shipToDep = minsBetween(tOff, tDep);
+
+      var payload = {
+        track: "rider", ts: Date.now(), port: state.port,
+        debark_method: document.getElementById("repDebark").value,
+        mode: document.getElementById("repMode").value,
+        walked_off_time: tOff,
+        bags_in_hand_time: tBag,
+        vehicle_departed_time: tDep,
+        wait_min: waitMin,
+        ship_to_depart_min: shipToDep,
+        outcome: document.getElementById("repOutcome").value,
+        terminal: document.getElementById("repTerminal").value.trim(),
+        note: document.getElementById("repNote").value.trim()
+      };
+      writeLocal(LOCAL_RIDER_KEY, state.port, payload);
+      var st = document.getElementById("riderStatus");
+      st.textContent = "Saved locally (curb wait ~" + (waitMin !== null ? waitMin + "m" : "N/A") + "); syncing to /api/reports...";
+      renderAll();
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        fetch("/api/reports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+          .then(function (res) {
+            if (res.ok && res.body && res.body.saved) {
+              state.apiModesByPort[state.port] = res.body.modes || {};
+              st.textContent = "Synced 3 timestamps to live Cloudflare KV!";
+              document.getElementById("repNote").value = "";
+              renderAll();
+            } else if (res.status === 429) {
+              st.textContent = "Rate limit: 1 report per mode every 15m (saved locally).";
+            } else {
+              st.textContent = "Saved locally (bind PORT_REPORTS_KV in Cloudflare for global sync).";
+            }
+          }).catch(function () { st.textContent = "Saved in browser storage."; });
+      }
+    });
+
+    // Track 2: Facility / Friction Log
+    document.getElementById("facilityForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var payload = {
+        track: "facility", ts: Date.now(), port: state.port,
+        terminal: document.getElementById("facTerminal").value.trim(),
+        issue_type: document.getElementById("facType").value,
+        note: document.getElementById("facNote").value.trim()
+      };
+      writeLocal(LOCAL_FAC_KEY, state.port, payload);
+      var st = document.getElementById("facilityStatus");
+      st.textContent = "Saved locally; syncing to /api/reports...";
+      renderFacilitySummary();
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        fetch("/api/reports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+          .then(function (res) {
+            if (res.ok && res.body && res.body.saved) {
+              state.apiFacilityByPort[state.port] = res.body.facility;
+              st.textContent = "Synced facility log to live Cloudflare KV!";
+              document.getElementById("facNote").value = "";
+              renderFacilitySummary();
+            } else if (res.status === 429) {
+              st.textContent = "Rate limit: 1 facility log per issue every 15m (saved locally).";
+            } else {
+              st.textContent = "Saved locally (bind PORT_REPORTS_KV in Cloudflare for global sync).";
+            }
+          }).catch(function () { st.textContent = "Saved in browser storage."; });
+      }
+    });
+
+    renderAll();
+    fetchPortReports(state.port);
+    loadLeaflet();
+  });
+})();
+</script>
+</body>
+</html>
