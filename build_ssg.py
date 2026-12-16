@@ -258,7 +258,7 @@ def render_shell(*, site: dict, base_path: str, title: str, desc: str, canonical
       <a href="{esc(rel_url(base_path, 'luggage-valet'))}">Luggage Valet</a>
       <a href="{esc(rel_url(base_path, 'accessibility'))}">Accessibility</a>
       <a href="{esc(rel_url(base_path, 'for-travel-agents'))}">Travel Advisors</a>
-      <a href="{esc(rel_url(base_path, 'research', 'us-cruise-port-benchmark-2026'))}">Data Study</a>
+      <a href="{esc(rel_url(base_path, 'research'))}">Data Studies</a>
       <a href="{esc(rel_url(base_path, 'dossiers'))}">PDF Dossiers</a>
       <a href="{esc(rel_url(base_path, 'methodology'))}">Methodology</a>
     </div>
@@ -1013,7 +1013,7 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
     )
 
     body = f"""
-<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Research &rsaquo; 2026 US Cruise Port Benchmark</div>
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; <a href="{esc(rel_url(base_path, 'research'))}">Data Studies</a> &rsaquo; 2026 US Cruise Port Benchmark</div>
 <h1>{esc(study['h1'])}</h1>
 <div class="meta">
   <span class="badge tier-a">Published &amp; Audited {esc(study['published_date'])}</span>
@@ -1084,7 +1084,8 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
   <div><span class="badge tier-c">Independent &amp; Reader-Funded · Optional Printable PDFs</span></div>
   <h3 style="margin:6px 0 4px">Want Printable 1-Page Checklists &amp; Same-Day Flight Worksheets for These 6 Ports?</h3>
   <p style="margin:0;font-size:13px;color:#92400e">This benchmark study and CSV remain 100% free. Optional printable PDF dossiers ($9 single port / $19 6-port bundle / $49 travel advisor license) fund independent port audits with zero sponsored rankings.</p>
-  <p style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:10px"><a class="cta" style="margin:0" href="{esc(site.get('payhip_urls', {}).get('us-6port-bundle', rel_url(base_path, 'dossiers')))}" target="_blank" rel="sponsored noopener noreferrer">Get 6-Port Bundle PDF on Payhip ($19) &nearr;</a><a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect All 4 Dossiers ($9–$49) &rarr;</a></p>
+  <p style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:10px"><a class="cta" style="margin:0" href="{esc(site.get('payhip_urls', {}).get('us-6port-bundle', rel_url(base_path, 'dossiers')))}" target="_blank" rel="sponsored noopener noreferrer">Get 6-Port Bundle PDF on Payhip ($19) &nearr;</a><a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'research', 'parking-vs-airport-cost-per-mile-2027'))}">Read Study #2: 8-Day Parking vs. Airport $/Mile &rarr;</a>
+    <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect All 4 Dossiers ($9–$49) &rarr;</a></p>
 </section>
 
 <h2>Frequently Asked Questions</h2>
@@ -1149,6 +1150,377 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
                     {"@type": "ListItem", "position": 2, "name": "2026 US Cruise Port Benchmark", "item": url},
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in study["faqs"]]
+            }
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=study["seo_title"], desc=study["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def export_cost_per_mile_csv(dist_dir: Path, study: dict) -> None:
+    out_dir = dist_dir / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fieldnames = [
+        "port_slug", "port_name", "primary_airport", "airport_distance_mi", "typical_drive_min",
+        "official_daily_parking_std_usd", "official_daily_parking_max_usd",
+        "standardized_7nt_8day_parking_std_usd", "standardized_7nt_8day_parking_max_usd",
+        "typical_offsite_8day_usd", "rideshare_one_way_low_usd", "rideshare_one_way_mid_usd",
+        "rideshare_one_way_high_usd", "rideshare_cost_per_mile_mid_usd", "rideshare_round_trip_mid_usd",
+        "best_budget_2pax_mode", "best_budget_2pax_one_way_usd", "best_budget_2pax_round_trip_usd",
+        "best_budget_2pax_cost_per_mile_usd", "parking_to_rideshare_rt_ratio", "primary_source_url"
+    ]
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=fieldnames)
+    w.writeheader()
+    for r in study["rows"]:
+        w.writerow({
+            "port_slug": r["slug"],
+            "port_name": r["port"],
+            "primary_airport": r["airport"],
+            "airport_distance_mi": r["dist_mi"],
+            "typical_drive_min": r["drive_min"],
+            "official_daily_parking_std_usd": r["daily_std"],
+            "official_daily_parking_max_usd": r["daily_max"],
+            "standardized_7nt_8day_parking_std_usd": r["eight_day_std"],
+            "standardized_7nt_8day_parking_max_usd": r["eight_day_max"],
+            "typical_offsite_8day_usd": r["offsite_8d"] if r["offsite_8d"] is not None else "",
+            "rideshare_one_way_low_usd": r["rideshare_ow_low"],
+            "rideshare_one_way_mid_usd": r["rideshare_ow_mid"],
+            "rideshare_one_way_high_usd": r["rideshare_ow_high"],
+            "rideshare_cost_per_mile_mid_usd": r["rideshare_cpm_mid"],
+            "rideshare_round_trip_mid_usd": r["rideshare_rt_mid"],
+            "best_budget_2pax_mode": r["budget_mode"],
+            "best_budget_2pax_one_way_usd": r["budget_2pax_ow"],
+            "best_budget_2pax_round_trip_usd": r["budget_2pax_rt"],
+            "best_budget_2pax_cost_per_mile_usd": r["budget_cpm_2pax"],
+            "parking_to_rideshare_rt_ratio": r["park_rs_ratio"],
+            "primary_source_url": r["source_url"],
+        })
+    (out_dir / "us-cruise-parking-vs-airport-cost-per-mile-2027.csv").write_text(buf.getvalue(), encoding="utf-8")
+
+
+def render_research_hub_page(site: dict, base_path: str, s1: dict, s2: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "research")
+    title = f"US Cruise Port Open-Data Studies & Benchmarks (2027) | {site['name']}"
+    desc = "Original same-ruler US cruise port data studies with CC-BY 4.0 charts and CSV downloads: 8-day parking vs. airport cost per mile ($/mi) & normalized seasonal congestion."
+
+    s1_href = rel_url(base_path, "research", s1["slug"])
+    s2_href = rel_url(base_path, "research", s2["slug"])
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Open-Data Studies</div>
+<h1>US Cruise Port Open-Data Studies &amp; Benchmarks</h1>
+<div class="meta"><span class="badge tier-a">Audited {esc(site['updated_date'])}</span> <span class="badge tier-b">CC-BY 4.0 Charts &amp; CSVs · Free to Cite with Attribution Link</span></div>
+<div class="answer-box"><strong>Same-Ruler Methodology</strong>Every study below normalizes fragmented US port authority tariffs, BTS federal baselines, and audited transfer ranges onto one standardized ruler—published with high-resolution charts, open CSV downloads, and transparent caveats.</div>
+
+<div class="grid">
+  <article class="card" style="border-top:4px solid #0b5d7a">
+    <span class="badge tier-a">New · 2027 Cost Study</span>
+    <span class="badge tier-b">3 Charts + Interactive Break-Even + CSV</span>
+    <h3><a href="{esc(s2_href)}">{esc(s2['h1'])}</a></h3>
+    <p>{esc(s2['quick_answer'])}</p>
+    <p><a class="cta" href="{esc(s2_href)}">Read Cost-per-Mile &amp; 8-Day Parking Study &rarr;</a></p>
+  </article>
+  <article class="card" style="border-top:4px solid #0f766e">
+    <span class="badge tier-b">Volume &amp; Congestion Study</span>
+    <span class="badge tier-b">3 Charts + CSV</span>
+    <h3><a href="{esc(s1_href)}">{esc(s1['h1'])}</a></h3>
+    <p>{esc(s1['quick_answer'])}</p>
+    <p><a class="cta" style="background:#0f766e" href="{esc(s1_href)}">Read Volume &amp; Seasonal Congestion Benchmark &rarr;</a></p>
+  </article>
+</div>
+
+<div class="card" style="background:#f8fafc">
+  <strong>Also Available:</strong> Download all four open CSV/JSON files (CDS 1.1 Curb Audit, 6-Port Congestion Benchmark, Cost-per-Mile Dataset, and 2027 Source Conflict Ledger) on our <a href="{esc(rel_url(base_path, 'data-export'))}">Open Data Export page &rarr;</a>.
+</div>
+"""
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "CollectionPage", "name": title, "description": desc, "url": url, "dateModified": site["updated_date"]},
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                    {"@type": "ListItem", "position": 2, "name": "Open-Data Studies", "item": url},
+                ]
+            }
+        ]
+    }
+    return render_shell(site=site, base_path=base_path, title=title, desc=desc, canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_cost_per_mile_study_page(site: dict, base_path: str, study: dict) -> str:
+    domain = site["domain"].rstrip("/")
+    slug = study["slug"]
+    url = abs_url(domain, base_path, "research", slug)
+    csv_href = rel_url(base_path, "data", "us-cruise-parking-vs-airport-cost-per-mile-2027.csv", trailing_slash=False)
+    c4_src = rel_url(base_path, "charts", "chart-4-airport-cost-per-mile-2027.png", trailing_slash=False)
+    c5_src = rel_url(base_path, "charts", "chart-5-8day-parking-vs-roundtrip-transfer-2027.png", trailing_slash=False)
+    c6_src = rel_url(base_path, "charts", "chart-6-parking-to-transfer-ratio-2027.png", trailing_slash=False)
+
+    findings_html = "\n".join(
+        f'<section class="finding-card"><span class="badge tier-a">{esc(f["num"])}</span>'
+        f'<h3 style="margin:4px 0">{esc(f["title"])}</h3><p style="margin:0">{esc(f["body"])}</p></section>'
+        for f in study["findings"]
+    )
+
+    table_rows = []
+    for r in study["rows"]:
+        eight_lbl = f"${r['eight_day_std']}" if r["eight_day_max"] == r["eight_day_std"] else f"${r['eight_day_std']}–${r['eight_day_max']}"
+        ratio_cls = "tier-a" if r["park_rs_ratio"] < 1.0 else "tier-d"
+        table_rows.append(
+            f"<tr>"
+            f"<td><strong><a href=\"{esc(rel_url(base_path, 'ports', r['slug']))}\">{esc(r['port'])}</a></strong><br><small>{esc(r['airport'])} · {r['dist_mi']} mi (~{r['drive_min']}m)</small></td>"
+            f"<td><strong>{eight_lbl}</strong><br><small>${r['daily_std']}/day × 8d</small></td>"
+            f"<td><strong>${r['rideshare_cpm_mid']:.2f}/mi</strong><br><small>${r['rideshare_ow_low']}–${r['rideshare_ow_high']} OW (${r['rideshare_rt_mid']} RT)</small></td>"
+            f"<td><strong>${r['budget_cpm_2pax']:.2f}/mi</strong><br><small>{esc(r['budget_mode'])} (${r['budget_2pax_rt']} RT)</small></td>"
+            f"<td><span class=\"badge {ratio_cls}\">{r['park_rs_ratio']:.2f}x</span><br><small>{esc(r['verdict'])}</small></td>"
+            f"<td><a href=\"{esc(r['source_url'])}\" target=\"_blank\" rel=\"noopener noreferrer\">{esc(r['source_name'])} &nearr;</a></td>"
+            f"</tr>"
+        )
+
+    caveat_items = "".join(f"<li>{esc(c)}</li>" for c in study["methodology_caveats"])
+    faqs_html = "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in study["faqs"])
+
+    embed_snippet = (
+        f'<figure>\n'
+        f'  <img src="{domain}/charts/chart-6-parking-to-transfer-ratio-2027.png" alt="The 30-Mile Break-Even Rule: 8-Day Official Cruise Parking vs. Round-Trip Airport Rideshare Ratio Across 6 US Ports" loading="lazy" style="max-width:100%;height:auto">\n'
+        f'  <figcaption>Chart by <a href="{url}">Port Exit Atlas (2027 US Cruise Parking vs. Airport Cost-per-Mile Study)</a> using official port tariffs &amp; audited Dec 2026 transfer ranges.</figcaption>\n'
+        f'</figure>'
+    )
+
+    calc_rows_json = json.dumps([
+        {
+            "name": r["port"],
+            "slug": r["slug"],
+            "airport": r["airport"],
+            "dist": r["dist_mi"],
+            "daily": r["daily_std"],
+            "rsOw": r["rideshare_ow_mid"],
+            "budgetMode": r["budget_mode"],
+            "budgetOw2": r["budget_2pax_ow"],
+            "isPerPerson": r["slug"] in ("port-canaveral", "port-of-galveston", "seattle-pier-91")
+        }
+        for r in study["rows"]
+    ], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; <a href="{esc(rel_url(base_path, 'research'))}">Data Studies</a> &rsaquo; 8-Day Parking vs. Airport Cost per Mile (2027)</div>
+<h1>{esc(study['h1'])}</h1>
+<div class="meta">
+  <span class="badge tier-a">Audited {esc(study['published_date'])}</span>
+  <span class="badge tier-b">Next review: {esc(site.get('next_review_date', '2027-03-16'))}</span>
+  <span class="badge tier-b">CC-BY 4.0 · Free to Cite with Attribution Link</span>
+  <a href="{esc(csv_href)}" download style="color:var(--accent);font-weight:700">Download Cleaned CSV &darr;</a>
+</div>
+
+<div class="answer-box"><strong>Executive Summary (Same-Ruler Comparison)</strong>{esc(study['quick_answer'])}</div>
+
+<h2>3 Key Findings From Comparing 8-Day Parking vs. Airport Cost per Mile</h2>
+{findings_html}
+
+<h2>1. The Short-Hop Paradox: Airport Transfer Cost per Mile ($/mi)</h2>
+<p>Looking only at total dollars hides how steeply short urban port transfers charge per mile. Dividing one-way transfer fares by airport distance reveals that <strong>Port Everglades ($9.38/mi rideshare, $6.25/mi taxi)</strong> costs over <strong>4x more per mile</strong> than <strong>Galveston ($2.09/mi)</strong> or <strong>Port Canaveral ($2.40/mi)</strong>, while <strong>Seattle's Free Port Valet + Link Light Rail ($1.14/mi for 2 cruisers)</strong> delivers the lowest per-mile cost in America.</p>
+<figure class="chart-fig">
+  <img src="{esc(c4_src)}" alt="Grouped horizontal bar chart comparing one-way airport transfer cost per mile across 6 US cruise homeports for rideshare vs lowest-cost 2-cruiser alternatives" loading="eager">
+  <figcaption><strong>Chart 1:</strong> Standardized one-way airport transfer cost per mile ($/mi) for 2 cruisers (pre-tip). Sources: Port authority distances &amp; audited Dec 16, 2026 transfer ranges. Free to republish with attribution link.</figcaption>
+</figure>
+
+<h2>2. 7-Night Showdown: 8-Day Official Parking vs. Round-Trip Transfers</h2>
+<p>Because US cruise garages charge for <strong>both embarkation and disembarkation days</strong>, a 7-night cruise equals <strong>8 billable calendar days</strong>. Plotting 8-day official garage totals side by side with round-trip airport transfers shows why driving and parking is a money-loser at Miami ($224–$280 vs. $74 RT taxi), Seattle ($272–$304 vs. $40 RT rail), and Fort Lauderdale ($160 vs. $40 RT taxi), yet beats Uber/Lyft at Port Canaveral ($160 vs. $216 RT) and Galveston ($152 vs. $180 RT).</p>
+<figure class="chart-fig">
+  <img src="{esc(c5_src)}" alt="Bar chart comparing 8-day official cruise port parking against round-trip Uber/Lyft and best budget airport transfers for 2 cruisers on a 7-night cruise" loading="lazy">
+  <figcaption><strong>Chart 2:</strong> Total 7-night round-trip ground cost (8 billable parking days vs. 2x one-way rideshare midpoint and best 2-cruiser alternative, pre-tax/pre-tip). PortMiami reflects the Oct 1, 2026 hike ($28/day standard; $35/day Garage AA/B).</figcaption>
+</figure>
+
+<h2>3. The 30-Mile Break-Even Rule (Parking-to-Rideshare Ratio)</h2>
+<p>Dividing <strong>8-Day Official Parking by Round-Trip Airport Rideshare</strong> produces a single ratio: below <strong>1.0x</strong>, official port parking beats round-trip Uber/Lyft; above <strong>1.0x</strong>, taking rideshare, taxi, or rail saves money.</p>
+<figure class="chart-fig">
+  <img src="{esc(c6_src)}" alt="Scatter plot showing the 30-mile break-even rule: 8-day official cruise parking divided by round-trip rideshare ratio plotted against miles to the primary airport" loading="lazy">
+  <figcaption><strong>Chart 3:</strong> Ratio of standardized 8-day official parking to round-trip Uber/Lyft midpoint vs. airport distance (miles). Every short/mid-corridor port (&lt;25 mi) sits above 1.0x; both 40+ mile ports (Galveston 0.84x, Port Canaveral 0.74x) fall below 1.0x.</figcaption>
+</figure>
+
+<h2>Interactive Break-Even Tester: Adjust Cruise Nights &amp; Party Size</h2>
+<section class="card" aria-label="Interactive N+1 Day Parking vs Transfer Break-Even Tester">
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:12px">
+    <div>
+      <label for="cpmNights" style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px">Cruise Length (Parking = N+1 Days)</label>
+      <select id="cpmNights" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px">
+        <option value="4">4 Nights (5 Billable Days)</option>
+        <option value="7" selected>7 Nights (8 Billable Days)</option>
+        <option value="10">10 Nights (11 Billable Days)</option>
+        <option value="14">14 Nights (15 Billable Days)</option>
+      </select>
+    </div>
+    <div>
+      <label for="cpmPax" style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px">Travelers in Party</label>
+      <select id="cpmPax" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px">
+        <option value="1">1 Cruiser</option>
+        <option value="2" selected>2 Cruisers</option>
+        <option value="4">4 Cruisers (XL / Family)</option>
+        <option value="6">6 Cruisers (Van / 2 Cars)</option>
+      </select>
+    </div>
+    <div id="cpmCalcNote" style="font-size:12.5px;color:var(--muted);font-weight:600"></div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Port (Airport · Miles)</th>
+        <th>Official Parking (N+1 Days)</th>
+        <th>Est. RT Rideshare (Your Party)</th>
+        <th>Est. RT Best Budget (Your Party)</th>
+        <th>Cheaper Choice (Model Est.)</th>
+      </tr>
+    </thead>
+    <tbody id="cpmCalcBody"></tbody>
+  </table>
+</section>
+
+<h2>Complete Standardized Dataset (6 US Cruise Ports · Dec 2026)</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Cruise Port &amp; Airport</th>
+      <th>8-Day Official Parking</th>
+      <th>Rideshare $/mi (Mid)</th>
+      <th>Best 2-Pax Alt $/mi</th>
+      <th>Park ÷ RS Ratio &amp; Verdict</th>
+      <th>Official Source</th>
+    </tr>
+  </thead>
+  <tbody>{''.join(table_rows)}</tbody>
+</table>
+<p><a class="cta" href="{esc(csv_href)}" download>Download Normalized CSV (us-cruise-parking-vs-airport-cost-per-mile-2027.csv)</a></p>
+
+<h2>Methodology &amp; Normalization Caveats</h2>
+<div class="card"><ul style="margin:4px 0 0">{caveat_items}</ul></div>
+
+<h2>Embed &amp; Cite This Study (Free Under CC-BY 4.0)</h2>
+<div class="card">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+    <strong>HTML Embed Code (Chart 3 — The 30-Mile Break-Even Rule)</strong>
+    <button type="button" class="copy-btn" id="copyCpmEmbedBtn">Copy Embed Code</button>
+  </div>
+  <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">Journalists, cruise bloggers, and travel advisors may republish any chart or table with a visible attribution link to <span class="mono">{esc(url)}</span>.</p>
+  <pre class="embed-pre" id="cpmEmbedPre">{esc(embed_snippet)}</pre>
+</div>
+
+<section class="firewall-box" aria-label="Optional Printable Port Exit Dossiers">
+  <div><span class="badge tier-c">Independent &amp; Reader-Funded · Optional Printable PDFs</span></div>
+  <h3 style="margin:6px 0 4px">Want All 6 Audited Port Dossiers + Group Cost-Split Worksheet Offline?</h3>
+  <p style="margin:0;font-size:13px;color:#92400e">This study and CSV remain 100% free. Optional printable PDF dossiers ($9 single port / $19 6-port bundle / $49 travel advisor license) fund independent tariff audits with zero sponsored rankings.</p>
+  <p style="margin:8px 0 0;display:flex;flex-wrap:wrap;gap:10px">
+    <a class="cta" style="margin:0" href="{esc(site.get('payhip_urls', {}).get('us-6port-bundle', rel_url(base_path, 'dossiers')))}" target="_blank" rel="sponsored noopener noreferrer">Get 6-Port Bundle PDF on Payhip ($19) &nearr;</a>
+    <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'research', 'us-cruise-port-benchmark-2026'))}">Read Study #1: Seasonal Congestion Benchmark &rarr;</a>
+  </p>
+</section>
+
+<h2>Frequently Asked Questions</h2>
+{faqs_html}
+<script>
+(function(){{
+  "use strict";
+  var rows = {calc_rows_json};
+  var nSel = document.getElementById("cpmNights");
+  var pSel = document.getElementById("cpmPax");
+  var tbody = document.getElementById("cpmCalcBody");
+  var noteEl = document.getElementById("cpmCalcNote");
+  function esc(s){{return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}}
+  function renderCalc(){{
+    var nights = parseInt(nSel.value, 10) || 7;
+    var pax = parseInt(pSel.value, 10) || 2;
+    var days = nights + 1;
+    var xlMult = pax >= 4 ? 1.42 : 1.0;
+    var cars = pax > 4 ? 2 : 1;
+    noteEl.textContent = nights + " nights = " + days + " billable parking days · " + pax + " traveler" + (pax > 1 ? "s" : "");
+    tbody.innerHTML = rows.map(function(r){{
+      var park = r.daily * days;
+      var rsRt = Math.round(r.rsOw * 2 * xlMult * cars);
+      var budgetRt = r.isPerPerson ? Math.round((r.budgetOw2 / 2) * pax * 2) : Math.round(r.budgetOw2 * 2 * (pax > 4 ? 2 : 1));
+      var best = Math.min(park, rsRt, budgetRt);
+      var win = best === park
+        ? '<span class="badge tier-a">Drive &amp; Park ($' + park + ')</span>'
+        : (best === budgetRt
+            ? '<span class="badge tier-b">Budget Alt ($' + budgetRt + ')</span>'
+            : '<span class="badge tier-c">Rideshare ($' + rsRt + ')</span>');
+      return '<tr>'
+        + '<td><strong><a href="/ports/' + esc(r.slug) + '/">' + esc(r.name) + '</a></strong><br><small>' + esc(r.airport) + ' · ' + r.dist + ' mi</small></td>'
+        + '<td><strong>$' + park + '</strong> <small>(' + days + 'd × $' + r.daily + ')</small></td>'
+        + '<td>$' + rsRt + ' <small>($' + (rsRt / (r.dist * 2)).toFixed(2) + '/mi)</small></td>'
+        + '<td>$' + budgetRt + ' <small>($' + (budgetRt / (r.dist * 2)).toFixed(2) + '/mi)</small></td>'
+        + '<td>' + win + '</td>'
+        + '</tr>';
+    }}).join("");
+  }}
+  if(nSel && pSel && tbody){{
+    nSel.addEventListener("change", renderCalc);
+    pSel.addEventListener("change", renderCalc);
+    renderCalc();
+  }}
+  var btn = document.getElementById("copyCpmEmbedBtn");
+  var pre = document.getElementById("cpmEmbedPre");
+  if(btn && pre){{
+    btn.addEventListener("click", function(){{
+      if(navigator.clipboard && navigator.clipboard.writeText){{
+        navigator.clipboard.writeText(pre.textContent || "").then(function(){{
+          btn.textContent = "Copied Embed HTML!";
+          setTimeout(function(){{ btn.textContent = "Copy Embed Code"; }}, 1800);
+        }});
+      }}
+    }});
+  }}
+}})();
+</script>
+"""
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": study["h1"],
+                "description": study["meta_description"],
+                "url": url,
+                "datePublished": study["published_date"],
+                "dateModified": study["published_date"],
+                "image": [
+                    abs_url(domain, base_path, "charts", "chart-4-airport-cost-per-mile-2027.png", trailing_slash=False),
+                    abs_url(domain, base_path, "charts", "chart-5-8day-parking-vs-roundtrip-transfer-2027.png", trailing_slash=False),
+                    abs_url(domain, base_path, "charts", "chart-6-parking-to-transfer-ratio-2027.png", trailing_slash=False),
+                ],
+                "author": {"@type": "Person", "name": "Kazutaka Kobayashi", "url": "https://webmaster-kazu.com/"},
+                "publisher": {"@type": "Organization", "name": site["name"], "url": abs_url(domain, base_path)},
+            },
+            {
+                "@type": "Dataset",
+                "name": "2027 US Cruise Port 8-Day Parking vs. Airport Cost-per-Mile Dataset",
+                "description": study["meta_description"],
+                "url": url,
+                "dateModified": study["published_date"],
+                "temporalCoverage": "2026/2027",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "creator": {"@type": "Organization", "name": site["name"]},
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-parking-vs-airport-cost-per-mile-2027.csv", trailing_slash=False)}
+                ],
+                "variableMeasured": [
+                    "Standardized 8-Day Official Parking Cost (USD)",
+                    "Airport Transfer Cost per Mile (USD/mile)",
+                    "8-Day Parking to Round-Trip Rideshare Ratio"
+                ]
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                    {"@type": "ListItem", "position": 2, "name": "Data Studies", "item": abs_url(domain, base_path, "research")},
+                    {"@type": "ListItem", "position": 3, "name": "8-Day Parking vs. Airport Cost per Mile", "item": url},
                 ]
             },
             {
@@ -1328,6 +1700,7 @@ def render_conflicts_ledger_page(site: dict, base_path: str, ledger: dict) -> st
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "creator": {"@type": "Organization", "name": site["name"]},
                 "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-parking-vs-airport-cost-per-mile-2027.csv", trailing_slash=False)},
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "source-conflict-ledger-2027.csv", trailing_slash=False)}
                 ],
                 "variableMeasured": ["Cruise App Value", "Website Value", "Port Authority Value", "Final Onboard Authority"]
@@ -1378,6 +1751,11 @@ def render_data_export_page(site: dict, base_path: str, de: dict, ports: list[di
     <h3>2026 6-Port Costs &amp; Congestion Benchmark (CSV)</h3>
     <p>Normalized 8-day parking math, FY25/CY25 movements per terminal-month, and moves per ship call (CC-BY 4.0 with attribution link).</p>
     <a class="cta" href="/data/us-cruise-ports-benchmark-2026.csv" download>Download us-cruise-ports-benchmark-2026.csv</a>
+  </section>
+  <section class="card">
+    <h3>2027 8-Day Parking vs. Airport $/Mile Study (CSV)</h3>
+    <p>Standardized 8-day official parking totals, one-way airport transfer $/mile, and 30-mile break-even ratios across 6 US ports (CC-BY 4.0).</p>
+    <a class="cta" href="/data/us-cruise-parking-vs-airport-cost-per-mile-2027.csv" download>Download us-cruise-parking-vs-airport-cost-per-mile-2027.csv</a>
   </section>
   <section class="card">
     <h3>2027 Source Conflict Ledger (CSV)</h3>
@@ -1617,6 +1995,8 @@ def build_llms_txt(data: dict, base_path: str, report: dict) -> str:
         f"- [Accessible Cruise Port Transfers & WAV Audit (P4 Neutral)]({abs_url(domain, base_path, 'accessibility')})",
         f"- [For Travel Advisors: Client-Ready Port Handouts (P5 B2B)]({abs_url(domain, base_path, 'for-travel-agents')})",
         f"- [Printable Port Exit Dossiers ($9 / $19 / $12 / $49 on Payhip)]({abs_url(domain, base_path, 'dossiers')})",
+        f"- [US Cruise Port Open-Data Studies Hub]({abs_url(domain, base_path, 'research')})",
+        f"- [2027 8-Day Parking vs. Airport Cost-per-Mile Study (3 Charts + Interactive Break-Even + CSV)]({abs_url(domain, base_path, 'research', 'parking-vs-airport-cost-per-mile-2027')}): Short-Hop Paradox ($9.38/mi FLL vs. $2.09/mi Galveston) & 30-Mile Drive-vs-Rideshare Break-Even Rule.",
         f"- [2026 US Cruise Port Costs & Congestion Benchmark (3 Charts + CSV)]({abs_url(domain, base_path, 'research', 'us-cruise-port-benchmark-2026')}): Standardized 8-day parking totals & normalized seasonal terminal congestion across 6 major US ports.",
         f"- [Open Curb Data Export (CDS 1.1 CSV / JSON)]({abs_url(domain, base_path, 'data-export')})",
         f"- [Methodology, Firewall F1-F4 & Guardrails G1-G5]({abs_url(domain, base_path, 'methodology')})",
@@ -1721,6 +2101,14 @@ def main() -> None:
         for img in charts_src.glob("*.png"):
             shutil.copy2(img, charts_dst / img.name)
 
+    if "research_study" in data and "parking_vs_airport_study" in data:
+        (DIST_DIR / "research").mkdir(parents=True, exist_ok=True)
+        (DIST_DIR / "research" / "index.html").write_text(
+            render_research_hub_page(site, base_path, data["research_study"], data["parking_vs_airport_study"]),
+            encoding="utf-8",
+        )
+        urls.append(abs_url(domain, base_path, "research"))
+
     if "research_study" in data:
         rs = data["research_study"]
         rdir = DIST_DIR / "research" / rs["slug"]
@@ -1730,6 +2118,16 @@ def main() -> None:
         )
         export_benchmark_csv(DIST_DIR, rs)
         urls.append(abs_url(domain, base_path, "research", rs["slug"]))
+
+    if "parking_vs_airport_study" in data:
+        ps2 = data["parking_vs_airport_study"]
+        p2dir = DIST_DIR / "research" / ps2["slug"]
+        p2dir.mkdir(parents=True, exist_ok=True)
+        (p2dir / "index.html").write_text(
+            render_cost_per_mile_study_page(site, base_path, ps2), encoding="utf-8"
+        )
+        export_cost_per_mile_csv(DIST_DIR, ps2)
+        urls.append(abs_url(domain, base_path, "research", ps2["slug"]))
 
     if "changes_2027_hub" in data:
         c27_dir = DIST_DIR / "changes" / "2027"

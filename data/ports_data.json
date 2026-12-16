@@ -2002,5 +2002,207 @@
         "a": "Third-party aggregators pull early port-authority berth reservations that may not refresh immediately when a cruise line swaps port days or adjusts an itinerary months later."
       }
     ]
+  },
+  "parking_vs_airport_study": {
+    "slug": "parking-vs-airport-cost-per-mile-2027",
+    "seo_title": "US Cruise Parking (8-Day) vs. Airport Cost per Mile (2027)",
+    "h1": "2027 US Cruise Port Cost-per-Mile Study: 8-Day Parking vs. Airport Transfers",
+    "meta_description": "Same-ruler comparison of 6 US cruise ports (checked Dec 16, 2026): standardized 7-night (8-day) official parking vs. airport transfer cost per mile ($/mi) & 30-mile break-even flip.",
+    "published_date": "2026-12-16",
+    "quick_answer": "Putting official 7-night cruise parking (standardized to N+1 = 8 billable calendar days) and airport transfer fares ($/mile) on a single ruler across America's six busiest cruise ports exposes two counterintuitive rules: (1) The Short-Hop Paradox—Port Everglades (3.2 mi to FLL) has the lowest total taxi fare ($20) yet the highest rideshare cost per mile ($9.38/mi), over 4x higher per mile than Galveston ($2.09/mi); and (2) The 30-Mile Break-Even Flip—at ports under 25 miles from the airport (Everglades, Miami, Seattle, LA), 8-day official parking costs 1.33x to 2.73x MORE than round-trip Uber/Lyft, whereas at 40+ mile ports (Port Canaveral 0.74x, Galveston 0.84x), driving and parking in the official garage actually beats round-trip rideshare.",
+    "findings": [
+      {
+        "num": "Finding 1",
+        "title": "The Short-Hop Paradox: FLL Rideshares Cost $9.38/Mile vs. $2.09/Mile at Galveston",
+        "body": "Base fares, port/airport access fees, and debarkation surge compress into tiny distances at urban airports. A 3.2-mile Port Everglades-to-FLL rideshare midpoint ($30) equals $9.38/mile (and a $20 metered taxi still runs $6.25/mile), while PortMiami-to-MIA (8.5 mi, $41 midpoint) runs $4.82/mile and Seattle Pier 91-to-SEA (17.5 mi, $85 midpoint) runs $4.86/mile. By contrast, 43–45 mile highway corridors at Galveston ($2.09/mi to HOU) and Port Canaveral ($2.40/mi to MCO) cost less than one-third as much per mile."
+      },
+      {
+        "num": "Finding 2",
+        "title": "The 30-Mile Break-Even Flip: Official 8-Day Parking Only Beats Rideshare Past ~40 Miles",
+        "body": "Comparing standardized 8-day official garage totals (pre-tax) against 2x one-way rideshare midpoints splits America's top 6 cruise ports cleanly across the 1.0x break-even line. At Port Canaveral ($160 parking vs. $216 RT Uber = 0.74x) and Galveston ($152 vs. $180 RT HOU Uber = 0.84x; or $280 RT IAH Uber = 0.54x), driving and parking saves money immediately—and saves even more for families of 4+ compared with per-person shuttles. At PortMiami ($224–$280 vs. $82 RT Uber = 2.73x–3.41x) and Port Everglades ($160 vs. $60 RT Uber = 2.67x, or 4.00x vs. $40 RT cabs), 8-day port garages cost roughly 3x to 4x more than round-trip taxis."
+      },
+      {
+        "num": "Finding 3",
+        "title": "Sub-$1.25/Mile Alternatives: Seattle's Free Port Valet + Link Rail ($1.14/mi) & Canaveral Shuttles ($1.22/mi)",
+        "body": "For two travelers without a personal car, two specific options break well under $1.25/mile for the entire party: Seattle's FREE Port Valet paired with Link Light Rail (~$20 total for 2 riders including a short Pier 91 hop = $1.14/mi, or $0.57/mi per person) and Port Canaveral's shared MCO shuttles (~$55 for 2 riders at $25–$29.99/pp = $1.22/mi, or $0.61/mi per person—remembering shared buses may wait until full)."
+      }
+    ],
+    "rows": [
+      {
+        "slug": "port-everglades",
+        "port": "Port Everglades, FL",
+        "airport": "FLL",
+        "dist_mi": 3.2,
+        "drive_min": 14,
+        "daily_std": 20,
+        "daily_max": 20,
+        "eight_day_std": 160,
+        "eight_day_max": 160,
+        "offsite_8d": 104,
+        "rideshare_ow_low": 18,
+        "rideshare_ow_mid": 30,
+        "rideshare_ow_high": 42,
+        "rideshare_cpm_mid": 9.38,
+        "rideshare_rt_mid": 60,
+        "budget_2pax_ow": 20,
+        "budget_2pax_rt": 40,
+        "budget_cpm_2pax": 6.25,
+        "budget_mode": "Metered Taxi (2 pax)",
+        "park_rs_ratio": 2.67,
+        "verdict": "Taxi / Rideshare wins sharply (4.0x cheaper than garage)",
+        "source_name": "Port Everglades Official Cruise Parking",
+        "source_url": "https://www.porteverglades.net/cruise/"
+      },
+      {
+        "slug": "portmiami",
+        "port": "PortMiami, FL",
+        "airport": "MIA",
+        "dist_mi": 8.5,
+        "drive_min": 28,
+        "daily_std": 28,
+        "daily_max": 35,
+        "eight_day_std": 224,
+        "eight_day_max": 280,
+        "offsite_8d": 88,
+        "rideshare_ow_low": 25,
+        "rideshare_ow_mid": 41,
+        "rideshare_ow_high": 58,
+        "rideshare_cpm_mid": 4.82,
+        "rideshare_rt_mid": 82,
+        "budget_2pax_ow": 37,
+        "budget_2pax_rt": 74,
+        "budget_cpm_2pax": 4.35,
+        "budget_mode": "Metered Taxi (2 pax)",
+        "park_rs_ratio": 2.73,
+        "verdict": "Taxi / Off-Site Lot wins (Oct 2026 hike puts AA/B at $280)",
+        "source_name": "Miami-Dade County PortMiami Parking",
+        "source_url": "https://www.miamidade.gov/portmiami/parking-transportation.asp"
+      },
+      {
+        "slug": "seattle-pier-91",
+        "port": "Seattle (Pier 91 & 66), WA",
+        "airport": "SEA",
+        "dist_mi": 17.5,
+        "drive_min": 40,
+        "daily_std": 34,
+        "daily_max": 38,
+        "eight_day_std": 272,
+        "eight_day_max": 304,
+        "offsite_8d": null,
+        "rideshare_ow_low": 55,
+        "rideshare_ow_mid": 85,
+        "rideshare_ow_high": 115,
+        "rideshare_cpm_mid": 4.86,
+        "rideshare_rt_mid": 170,
+        "budget_2pax_ow": 20,
+        "budget_2pax_rt": 40,
+        "budget_cpm_2pax": 1.14,
+        "budget_mode": "Free Port Valet + Link Rail (2 pax)",
+        "park_rs_ratio": 1.6,
+        "verdict": "Free Port Valet + Link Rail ($1.14/mi) beats garage by $230+",
+        "source_name": "Port of Seattle Official Port Valet & Parking",
+        "source_url": "https://www.portseattle.org/page/port-valet-enjoy-seattle-luggage-free"
+      },
+      {
+        "slug": "long-beach-los-angeles",
+        "port": "Long Beach & San Pedro, CA",
+        "airport": "LAX",
+        "dist_mi": 22.0,
+        "drive_min": 48,
+        "daily_std": 23,
+        "daily_max": 23,
+        "eight_day_std": 184,
+        "eight_day_max": 184,
+        "offsite_8d": null,
+        "rideshare_ow_low": 48,
+        "rideshare_ow_mid": 69,
+        "rideshare_ow_high": 90,
+        "rideshare_cpm_mid": 3.14,
+        "rideshare_rt_mid": 138,
+        "budget_2pax_ow": 69,
+        "budget_2pax_rt": 138,
+        "budget_cpm_2pax": 3.14,
+        "budget_mode": "Uber/Lyft to LAX (2 pax)",
+        "park_rs_ratio": 1.33,
+        "verdict": "Rideshare beats 7-nt garage; garage wins on 3-4 nt cruises",
+        "source_name": "Port of Los Angeles World Cruise Center",
+        "source_url": "https://www.portoflosangeles.org/recreation/cruise-center"
+      },
+      {
+        "slug": "port-of-galveston",
+        "port": "Port of Galveston, TX",
+        "airport": "HOU",
+        "dist_mi": 43.0,
+        "drive_min": 52,
+        "daily_std": 19,
+        "daily_max": 24,
+        "eight_day_std": 152,
+        "eight_day_max": 192,
+        "offsite_8d": 120,
+        "rideshare_ow_low": 65,
+        "rideshare_ow_mid": 90,
+        "rideshare_ow_high": 115,
+        "rideshare_cpm_mid": 2.09,
+        "rideshare_rt_mid": 180,
+        "budget_2pax_ow": 76,
+        "budget_2pax_rt": 152,
+        "budget_cpm_2pax": 1.77,
+        "budget_mode": "Shared Shuttle to HOU (2 pax)",
+        "park_rs_ratio": 0.84,
+        "verdict": "DRIVE & PARK WINS vs. Rideshare (and beats IAH 70 mi by $128!)",
+        "source_name": "Port of Galveston Official Cruise Parking",
+        "source_url": "https://www.portofgalveston.com/91/Cruise-Parking-General-Information"
+      },
+      {
+        "slug": "port-canaveral",
+        "port": "Port Canaveral, FL",
+        "airport": "MCO",
+        "dist_mi": 45.0,
+        "drive_min": 52,
+        "daily_std": 20,
+        "daily_max": 20,
+        "eight_day_std": 160,
+        "eight_day_max": 160,
+        "offsite_8d": 88,
+        "rideshare_ow_low": 75,
+        "rideshare_ow_mid": 108,
+        "rideshare_ow_high": 140,
+        "rideshare_cpm_mid": 2.4,
+        "rideshare_rt_mid": 216,
+        "budget_2pax_ow": 55,
+        "budget_2pax_rt": 110,
+        "budget_cpm_2pax": 1.22,
+        "budget_mode": "Shared Shuttle to MCO (2 pax)",
+        "park_rs_ratio": 0.74,
+        "verdict": "Shared Shuttle wins for 1-2 pax ($110 RT); Garage beats Uber & 4-pax shuttles",
+        "source_name": "Port Canaveral Official Directions & Parking",
+        "source_url": "https://www.portcanaveral.com/cruise/directions-parking"
+      }
+    ],
+    "methodology_caveats": [
+      "Standardized N+1 Day Parking Formula: All official port parking totals are computed as (Cruise Nights + 1) x Official Daily Rate (pre-tax), reflecting arrival + departure calendar-day billing at US ports (7 nights = 8 billable days). Taxes, private terminal premiums (e.g., PortMiami Garage AA/B at $35/day), and fuel/tolls for driving your own car are noted separately.",
+      "Cost-per-Mile Definition ($/mi): Computed as One-Way Transfer Cost (Midpoint for 2 Cruisers, pre-tip) divided by highway miles to the primary airport. Because rideshare prices fluctuate dynamically (Tier C Model Estimates), every row and chart states both the midpoint and the observed/estimated Low–High band.",
+      "Secondary Airports Excluded from Primary Axis: Galveston also serves Houston Bush Intercontinental (IAH, 70 mi, ~$110–$170 OW = $2.00/mi) and Long Beach/San Pedro also serves Long Beach Airport (LGB, ~11.5 mi, ~$30–$48 OW). Using primary airports (HOU, LAX) keeps cross-port comparisons transparent; secondary airports are noted explicitly.",
+      "Curb Wait & Hold-Till-Full Penalty: Shared shuttles at Port Canaveral ($1.22/mi for 2 pax) and Galveston ($1.77/mi) minimize dollar cost per mile but often wait until full—factor in time-of-flight buffers before choosing purely by $/mile.",
+      "Zero Live Rideshare API: Transfer ranges combine published shuttle rates (Tier A/B), cruiser-reported taxi ranges (Tier B), and model estimates (Tier C). Confirm binding quotes in-app on sailing day."
+    ],
+    "faqs": [
+      {
+        "q": "Why is the airport cost per mile highest at Port Everglades (FLL) when it is the shortest ride?",
+        "a": "Because Port Everglades is only 3.2 miles from FLL, fixed minimum fares, airport pickup fees, and turnaround curb congestion spread over just 3.2 miles—pushing a $30 rideshare to $9.38/mile ($6.25/mile for a $20 taxi). Even with the highest $/mile, its total round-trip cost ($40–$60) is still the cheapest in America and 2.7x–4.0x cheaper than 8-day port parking ($160)."
+      },
+      {
+        "q": "At which US cruise ports is 8-day official parking cheaper than round-trip Uber or Lyft?",
+        "a": "Among America's six busiest cruise homeports, official 8-day parking is cheaper than round-trip Uber/Lyft ONLY at the two 40+ mile ports: Port Canaveral ($160 official garage vs. ~$216 RT Uber to MCO = 0.74x) and Port of Galveston ($152 official lot vs. ~$180 RT Uber to HOU = 0.84x, or ~$280 RT to IAH = 0.54x)."
+      },
+      {
+        "q": "What changes when traveling as a family of 4 instead of a couple?",
+        "a": "Per-person shared shuttles double in cost for 4 travelers (e.g., Port Canaveral rises from ~$110 RT for 2 cruisers to ~$220 RT for 4 cruisers), flipping the advantage decisively to driving and parking in the official terminal garage ($160+ for 8 days) or booking a flat-rate private SUV/van."
+      },
+      {
+        "q": "Can bloggers, journalists, or travel advisors embed these charts and CSV?",
+        "a": "Yes. All three charts and the cleaned CSV dataset are published under CC-BY 4.0 and are free to quote or embed with a visible attribution link to https://cruise.webmaster-kazu.com/research/parking-vs-airport-cost-per-mile-2027/."
+      }
+    ]
   }
 }

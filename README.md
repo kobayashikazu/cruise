@@ -44,3 +44,10 @@ Output lands in `dist/` (15 indexable URLs in `sitemap.xml` + `dist/dossiers/por
 
 ### Template C — 3-Timestamp Data Call (No Links, No Solicitation)
 > If you sailed out of Port Canaveral this month, could you drop three timestamps: (1) when you walked off, (2) when you had your bags, (3) when your shuttle/car actually left? I'm aggregating the spread by departure method because the app only shows one assigned time. Happy to post the summary back in this thread next week. No links, no sign-ups.
+
+## Open-Data Studies Included (Linkable Assets · CC-BY 4.0)
+
+- `/research/` — Hub page for all original US cruise port data studies.
+- `/research/parking-vs-airport-cost-per-mile-2027/` — Standardized 7-night (8-day) parking vs. airport transfer cost per mile ($/mi), 30-mile break-even rule, 3 high-res charts (`chart-4` to `chart-6`), interactive N+1 day break-even tester, and downloadable CSV.
+- `/research/us-cruise-port-benchmark-2026/` — Volume, normalized seasonal congestion per terminal-month, and 8-day parking benchmark (`chart-1` to `chart-3` + CSV).
+- `/changes/2027/` & `/conflicts/` — Wave Season 2027 rule tracker and neutral Source Conflict Ledger (CSV).
