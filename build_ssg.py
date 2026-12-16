@@ -216,6 +216,33 @@ def audit_forbidden_copy(dist_dir: Path) -> list[str]:
     return hits
 
 
+def audit_dataset_jsonld(dist_dir: Path) -> list[str]:
+    """Enforce Google Search Console Dataset structured-data requirements (creator, license, name, description, isAccessibleForFree)."""
+    violations = []
+    ld_pat = re.compile(r'<script\s+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S | re.I)
+    for html_file in sorted(dist_dir.rglob("*.html")):
+        rel = str(html_file.relative_to(dist_dir))
+        text = html_file.read_text(encoding="utf-8", errors="ignore")
+        for m in ld_pat.finditer(text):
+            try:
+                obj = json.loads(m.group(1))
+            except json.JSONDecodeError as exc:
+                violations.append(f"{rel}: invalid JSON-LD ({exc})")
+                continue
+            nodes = obj.get("@graph", [obj]) if isinstance(obj, dict) else []
+            for node in nodes:
+                if isinstance(node, dict) and node.get("@type") == "Dataset":
+                    for req_key in ("name", "description", "url", "creator", "license"):
+                        if not node.get(req_key):
+                            violations.append(f"{rel}: Dataset missing required/recommended field '{req_key}'")
+                    creator = node.get("creator")
+                    if isinstance(creator, dict) and not creator.get("name"):
+                        violations.append(f"{rel}: Dataset creator missing 'name'")
+                    if node.get("isAccessibleForFree") is None:
+                        violations.append(f"{rel}: Dataset missing 'isAccessibleForFree'")
+    return violations
+
+
 def status_badge(status: str) -> str:
     m = {
         "official": ("tier-a", "Official Confirmed"),
@@ -442,7 +469,12 @@ def render_ports_hub(site: dict, base_path: str, ports: list[dict], report: dict
                 "dateModified": site["updated_date"],
                 "temporalCoverage": "2025/2027",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
-                "creator": {"@type": "Organization", "name": site["name"]},
+                "creator": {"@type": "Organization", "name": site["name"], "url": abs_url(domain, base_path)},
+                "isAccessibleForFree": True,
+                "distribution": [
+                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.csv", trailing_slash=False)},
+                    {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.json", trailing_slash=False)}
+                ],
                 "variableMeasured": ["Airport Distance", "8-Day Parking Cost", "Luggage Valet Status", "Disembarkation Timing"]
             },
             {
@@ -1135,7 +1167,8 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
                 "dateModified": study["published_date"],
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "temporalCoverage": "2025/2026",
-                "creator": {"@type": "Organization", "name": site["name"]},
+                "isAccessibleForFree": True,
+                "creator": {"@type": "Organization", "name": site["name"], "url": abs_url(domain, base_path)},
                 "distribution": [
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-ports-benchmark-2026.csv", trailing_slash=False)}
                 ],
@@ -1505,7 +1538,8 @@ def render_cost_per_mile_study_page(site: dict, base_path: str, study: dict) -> 
                 "dateModified": study["published_date"],
                 "temporalCoverage": "2026/2027",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
-                "creator": {"@type": "Organization", "name": site["name"]},
+                "isAccessibleForFree": True,
+                "creator": {"@type": "Organization", "name": site["name"], "url": abs_url(domain, base_path)},
                 "distribution": [
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-parking-vs-airport-cost-per-mile-2027.csv", trailing_slash=False)}
                 ],
@@ -1698,9 +1732,9 @@ def render_conflicts_ledger_page(site: dict, base_path: str, ledger: dict) -> st
                 "dateModified": site["updated_date"],
                 "temporalCoverage": "2026/2027",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
-                "creator": {"@type": "Organization", "name": site["name"]},
+                "isAccessibleForFree": True,
+                "creator": {"@type": "Organization", "name": site["name"], "url": abs_url(domain, base_path)},
                 "distribution": [
-                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-parking-vs-airport-cost-per-mile-2027.csv", trailing_slash=False)},
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "source-conflict-ledger-2027.csv", trailing_slash=False)}
                 ],
                 "variableMeasured": ["Cruise App Value", "Website Value", "Port Authority Value", "Final Onboard Authority"]
@@ -1782,11 +1816,19 @@ def render_data_export_page(site: dict, base_path: str, de: dict, ports: list[di
                 "dateModified": site["updated_date"],
                 "temporalCoverage": "2025/2027",
                 "license": "https://creativecommons.org/licenses/by/4.0/",
-                "creator": {"@type": "Organization", "name": site["name"]},
+                "isAccessibleForFree": True,
+                "creator": {"@type": "Organization", "name": site["name"], "url": abs_url(domain, base_path)},
+                "variableMeasured": [
+                    "Cruise Curb Zone Coordinates (CDS 1.1)",
+                    "Standardized 8-Day Official Parking Cost (USD)",
+                    "Airport Transfer Cost per Mile (USD/mile)",
+                    "Schedule Source Conflict Status"
+                ],
                 "distribution": [
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.csv", trailing_slash=False)},
                     {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": abs_url(domain, base_path, "data", "curb-audit-cds-v1.json", trailing_slash=False)},
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-ports-benchmark-2026.csv", trailing_slash=False)},
+                    {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "us-cruise-parking-vs-airport-cost-per-mile-2027.csv", trailing_slash=False)},
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": abs_url(domain, base_path, "data", "source-conflict-ledger-2027.csv", trailing_slash=False)}
                 ]
             },
@@ -2153,17 +2195,22 @@ def main() -> None:
     (DIST_DIR / "_headers").write_text(build_cf_headers(), encoding="utf-8")
 
     forbidden_hits = audit_forbidden_copy(DIST_DIR)
+    dataset_violations = audit_dataset_jsonld(DIST_DIR)
     report["forbidden_copy_hits"] = forbidden_hits
+    report["dataset_jsonld_violations"] = dataset_violations
     (DIST_DIR / "quality_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"Built Port Exit Atlas v2 into: {DIST_DIR}")
-    print(f"Pages built -> Ports: {len(data['ports'])}, Core/P4/P5/Dossier Pages: 9, Printable PDF Dossiers: 6, CDS Exports: CSV + JSON")
+    print(f"Built Port Exit Atlas into: {DIST_DIR}")
+    print(f"Pages built -> Ports: {len(data['ports'])}, Core/Research/Trackers: 13, Printable PDF Dossiers: 6, Open Data Files: 5")
     print(f"Indexable URLs in sitemap.xml: {len(urls)}")
-    print(f"Guardrail G4 / v2 forbidden copy violations: {len(forbidden_hits)}")
+    print(f"Guardrail G4 / internal code violations: {len(forbidden_hits)}")
+    print(f"Dataset JSON-LD violations (creator/license/schema): {len(dataset_violations)}")
 
-    if forbidden_hits:
+    if forbidden_hits or dataset_violations:
         for h in forbidden_hits:
             print(f"  - COPY VIOLATION: {h}")
+        for v in dataset_violations:
+            print(f"  - DATASET JSON-LD VIOLATION: {v}")
         if strict:
             sys.exit(1)
 
