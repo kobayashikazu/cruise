@@ -110,7 +110,7 @@ th{background:#f1f5f9;font-weight:600}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#f1f5f9;padding:2px 6px;border-radius:4px}
 footer{max-width:1080px;margin:0 auto;padding:24px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer a{color:var(--accent);text-decoration:none}
-.chart-fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0}.chart-fig img{width:100%;height:auto;display:block;border-radius:6px}.chart-fig figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}.finding-card{background:var(--card);border:1px solid var(--line);border-left:4px solid #0b5d7a;border-radius:9px;padding:14px 16px;margin:12px 0}.embed-pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;overflow-x:auto;white-space:pre-wrap}.copy-btn{border:1px solid var(--accent);background:#fff;color:var(--accent);padding:6px 12px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer}.copy-btn:hover{background:var(--accent);color:#fff}@media (max-width:720px){table{display:block;overflow-x:auto}}
+.chart-fig{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0}.chart-fig img{width:100%;height:auto;display:block;border-radius:6px}.chart-fig figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}.finding-card{background:var(--card);border:1px solid var(--line);border-left:4px solid #0b5d7a;border-radius:9px;padding:14px 16px;margin:12px 0}.embed-pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;overflow-x:auto;white-space:pre-wrap}.copy-btn{border:1px solid var(--accent);background:#fff;color:var(--accent);padding:6px 12px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer}.copy-btn:hover{background:var(--accent);color:#fff}.alert-box{background:#f0fdfa;border:1px solid #99f6e4;border-left:4px solid #0f766e;border-radius:10px;padding:15px 17px;margin:20px 0}.alert-form{display:grid;grid-template-columns:2fr 1.2fr 1.2fr auto;gap:9px;align-items:end;margin-top:10px}.alert-form label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px}.alert-form input,.alert-form select{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff;color:var(--ink)}.alert-msg{margin-top:8px;font-size:12.5px;font-weight:700;color:#0f766e}.dossier-card.featured{border:2px solid #0b5d7a;box-shadow:0 4px 16px rgba(11,93,122,.10)}.diff-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0;font-size:12.5px}.diff-pill{background:#fff;border:1px solid #fde68a;border-radius:7px;padding:7px 9px;color:#0f172a}@media (max-width:760px){.alert-form{grid-template-columns:1fr}}@media (max-width:720px){table{display:block;overflow-x:auto}}
 """.strip()
 
 
@@ -241,6 +241,130 @@ def audit_dataset_jsonld(dist_dir: Path) -> list[str]:
                     if node.get("isAccessibleForFree") is None:
                         violations.append(f"{rel}: Dataset missing 'isAccessibleForFree'")
     return violations
+
+
+PREVIEW_LEAK_PATTERNS = [
+    re.compile(r"Payhip PDF Export Ready", re.IGNORECASE),
+    re.compile(r"window\.print\s*\(", re.IGNORECASE),
+    re.compile(r"Print / Save PDF", re.IGNORECASE),
+]
+
+
+def audit_preview_leak(dist_dir: Path) -> list[str]:
+    """Prevent paid PDF full text or print-to-PDF giveaway banners from leaking onto public preview pages."""
+    leaks = []
+    dossiers_dir = dist_dir / "dossiers"
+    if not dossiers_dir.exists():
+        return leaks
+    for f in sorted(dossiers_dir.glob("*-dossier-*.html")):
+        txt = f.read_text(encoding="utf-8", errors="ignore")
+        rel = str(f.relative_to(dist_dir))
+        for pat in PREVIEW_LEAK_PATTERNS:
+            if pat.search(txt):
+                leaks.append(f"{rel}: matched forbidden giveaway pattern {pat.pattern}")
+        if '<meta name="robots" content="noindex, follow">' not in txt:
+            leaks.append(f"{rel}: missing noindex, follow")
+        if '<link rel="canonical"' not in txt:
+            leaks.append(f"{rel}: missing canonical to parent /ports/ page")
+    return leaks
+
+
+def render_email_alert_box(default_port: str, source_page: str, default_role: str = "cruiser", heading: str = "", subcopy: str = "") -> str:
+    """Firewall-compliant 2027 Tariff Change Alert signup wired to POST /api/subscribe (Cloudflare KV)."""
+    title = heading or "Free 2027 Cruise Port Tariff & Rule Change Alert"
+    sub = subcopy or (
+        "Get a short email when any of these 6 US ports hikes garage rates, opens a new terminal "
+        "(like Port Canaveral CT6 East), or changes Luggage Valet rules. Quarterly updates only — zero spam."
+    )
+    ports_opts = [
+        ("all_6", "All 6 US Cruise Ports"),
+        ("port-canaveral", "Port Canaveral (MCO)"),
+        ("portmiami", "PortMiami (MIA)"),
+        ("port-everglades", "Port Everglades (FLL)"),
+        ("seattle-pier-91", "Seattle Pier 91/66 (SEA)"),
+        ("port-of-galveston", "Galveston (HOU/IAH)"),
+        ("long-beach-los-angeles", "Long Beach / San Pedro (LA)"),
+    ]
+    p_html = "".join(
+        f'<option value="{esc(v)}"{" selected" if v == default_port else ""}>{esc(lbl)}</option>'
+        for v, lbl in ports_opts
+    )
+    r_cruiser = " selected" if default_role != "travel_advisor" else ""
+    r_adv = " selected" if default_role == "travel_advisor" else ""
+    btn_txt = "Request Advisor Alerts" if default_role == "travel_advisor" else "Get Free 2027 Alerts"
+    return f"""
+<section class="alert-box" aria-label="{esc(title)}">
+  <div><span class="badge tier-a">Free Email Alert · Quarterly &amp; Tariff Hikes Only</span></div>
+  <h3 style="margin:5px 0 3px">{esc(title)}</h3>
+  <p style="margin:0;font-size:13px;color:var(--muted)">{esc(sub)}</p>
+  <form class="alert-form" data-alert-form="1" data-source-page="{esc(source_page)}">
+    <div>
+      <label for="alertEmail">Email Address</label>
+      <input id="alertEmail" name="email" type="email" required maxlength="120" placeholder="you@example.com">
+    </div>
+    <div>
+      <label for="alertPort">Port Watch</label>
+      <select id="alertPort" name="port_interest">{p_html}</select>
+    </div>
+    <div>
+      <label for="alertRole">I Am A...</label>
+      <select id="alertRole" name="role">
+        <option value="cruiser"{r_cruiser}>Cruiser / Family</option>
+        <option value="travel_advisor"{r_adv}>Travel Advisor (B2B)</option>
+      </select>
+    </div>
+    <div>
+      <button class="cta" type="submit" style="margin:0;border:none;cursor:pointer;white-space:nowrap">{esc(btn_txt)}</button>
+    </div>
+  </form>
+  <div class="alert-msg" data-alert-msg="1" role="status"></div>
+</section>
+<script>
+(function(){{
+  "use strict";
+  var form = document.querySelector('form[data-alert-form="1"]');
+  if(!form || form.dataset.bound) return;
+  form.dataset.bound = "1";
+  var msgEl = form.parentNode.querySelector('[data-alert-msg="1"]');
+  form.addEventListener("submit", function(e){{
+    e.preventDefault();
+    var fd = new FormData(form);
+    var payload = {{
+      email: String(fd.get("email") || "").trim(),
+      port_interest: String(fd.get("port_interest") || "all_6"),
+      role: String(fd.get("role") || "cruiser"),
+      source_page: form.getAttribute("data-source-page") || window.location.pathname
+    }};
+    msgEl.style.color = "#0b5d7a";
+    msgEl.textContent = "Saving your 2027 alert subscription...";
+    if(window.location.protocol !== "http:" && window.location.protocol !== "https:"){{
+      msgEl.textContent = "Saved in preview mode (connects to /api/subscribe on cruise.webmaster-kazu.com).";
+      return;
+    }}
+    fetch("/api/subscribe", {{
+      method: "POST",
+      headers: {{"Content-Type": "application/json"}},
+      body: JSON.stringify(payload)
+    }})
+      .then(function(r){{ return r.json().then(function(j){{ return {{ok: r.ok, status: r.status, body: j}}; }}); }})
+      .then(function(res){{
+        if(res.ok && res.body){{
+          msgEl.style.color = "#166534";
+          msgEl.textContent = res.body.message || "Subscribed to 2027 Tariff Alerts!";
+          form.reset();
+        }} else {{
+          msgEl.style.color = "#991b1b";
+          msgEl.textContent = (res.body && res.body.error) || "Could not save right now. Please try again.";
+        }}
+      }})
+      .catch(function(){{
+        msgEl.style.color = "#991b1b";
+        msgEl.textContent = "Network error — please try again in a moment.";
+      }});
+  }});
+}})();
+</script>
+"""
 
 
 def status_badge(status: str) -> str:
@@ -556,7 +680,13 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
             f'</section>'
         )
 
-    dossier = products_by_id.get(port.get("dossier_ref", ""), products_by_id["us-6port-bundle"])
+    bundle_prod = products_by_id["us-6port-bundle"]
+    dossier = products_by_id.get(port.get("dossier_ref", ""), bundle_prod)
+    single_port_btn = (
+        f'<a class="cta-sec" style="margin:0" href="{esc(dossier["payhip_url"])}" target="_blank" rel="sponsored noopener noreferrer">Single Port Only: {esc(port["name"])} ({esc(dossier["price"])}) &nearr;</a>'
+        if dossier["id"] != "us-6port-bundle" else ""
+    )
+    port_alert_html = render_email_alert_box(port["slug"], f"/ports/{port['slug']}/")
     sister_html = ""
     sr = port.get("sister_robotaxi_link")
     if isinstance(sr, dict):
@@ -606,13 +736,18 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
 <p><small><strong>Official Port Source ({esc(port['verified_date'])}):</strong> <a href="{esc(port['official_source_url'])}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600">{esc(port['official_source_name'])} &nearr;</a> &middot; <strong>Lost-Ticket Policy:</strong> {esc(port['lost_ticket_max'])}</small></p>
 
 <section class="firewall-box" aria-label="Optional Printable Dossier (Strictly Below Objective Table)">
-  <div><span class="badge tier-c">Independent &amp; Reader-Funded · Optional Printable PDF</span></div>
-  <h3 style="margin:6px 0 4px">Need a Printable 1-Page Sheet for {esc(port['name'])}? — {esc(dossier['title'])} ({esc(dossier['price'])})</h3>
-  <p style="margin:0;font-size:13px;color:#92400e">Not a generic planner: a concise, dated audit with disembarkation timing, 8-day garage billing math, same-day flight back-calculation, and a 1-page offline terminal checklist. All core facts on this page remain free to read.</p>
+  <div><span class="badge tier-c">Independent &amp; Reader-Funded · Optional Offline PDF</span></div>
+  <h3 style="margin:6px 0 4px">Want the Printable 1-Page Carry-On Checklist for {esc(port['name'])}?</h3>
+  <p style="margin:0;font-size:13px;color:#92400e">All verified port facts on this page stay 100% free. The downloadable Payhip PDF adds three offline tools not on the free webpage:</p>
+  <div class="diff-strip">
+    <div class="diff-pill"><strong>1. Tear-Out 1-Page Checklist:</strong> Carry-on sheet with ship, flight &amp; garage blanks (offline).</div>
+    <div class="diff-pill"><strong>2. Fill-In Flight &amp; Group Math:</strong> Back-calculation &amp; 3–8 pax cost-split worksheets.</div>
+    <div class="diff-pill"><strong>3. Free v1.x Tariff Refreshes:</strong> Updated PDFs via Payhip if port rates change.</div>
+  </div>
   <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px">
-    <a class="cta" style="margin:0" href="{esc(dossier['payhip_url'])}" target="_blank" rel="sponsored noopener noreferrer">{esc(dossier['cta_label'])} &nearr;</a>
-    <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers', port['slug'] + '-dossier-2026-12.html', trailing_slash=False))}">Preview Printable PDF Sheet</a>
-    <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">All 4 Payhip Dossiers &rarr;</a>
+    <a class="cta" style="margin:0" href="{esc(bundle_prod['payhip_url'])}" target="_blank" rel="sponsored noopener noreferrer">Best Value: All 6 Ports Bundle ($19) &nearr;</a>
+    {single_port_btn}
+    <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers', port['slug'] + '-dossier-2026-12.html', trailing_slash=False))}">See Teaser Preview</a>
   </div>
 </section>
 
@@ -643,6 +778,7 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
 
 <h2>Frequently Asked Questions: {esc(port['name'])}</h2>
 {faq_html}
+{port_alert_html}
 
 <div class="card" style="margin-top:20px;background:#f8fafc">
   <strong>Compare Other Audited US Cruise Ports</strong>
@@ -693,6 +829,7 @@ def render_luggage_valet_page(site: dict, base_path: str, lv: dict) -> str:
         for r in lv["comparison_rows"]
     )
     faqs = "\n".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in lv["faqs"])
+    lv_alert_html = render_email_alert_box("all_6", "/luggage-valet/")
     body = f"""
 <div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Luggage Valet Audit</div>
 <h1>{esc(lv['h1'])}</h1>
@@ -705,6 +842,7 @@ def render_luggage_valet_page(site: dict, base_path: str, lv: dict) -> str:
 </table>
 <h2>Frequently Asked Questions</h2>
 {faqs}
+{lv_alert_html}
 """
     json_ld = {
         "@context": "https://schema.org",
@@ -772,6 +910,11 @@ def render_travel_agents_page(site: dict, base_path: str, ta: dict) -> str:
         f'<section class="card"><span class="badge tier-b">{esc(s["code"])}</span><h3>{esc(s["title"])}</h3><p style="margin:0">{esc(s["desc"])}</p></section>'
         for s in ta["included_sheets"]
     )
+    ta_alert_html = render_email_alert_box(
+        "all_6", "/for-travel-agents/", default_role="travel_advisor",
+        heading="Travel Advisors: Get Quarterly 6-Port Tariff Change Alerts &amp; Agency Updates",
+        subcopy="Join our free advisor alert list for quarterly US port parking &amp; Luggage Valet changes, plus $99 multi-advisor &amp; $199 white-label release notices."
+    )
     faqs = "\n".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in ta["faqs"])
     body = f"""
 <div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; For Travel Advisors</div>
@@ -790,6 +933,8 @@ def render_travel_agents_page(site: dict, base_path: str, ta: dict) -> str:
     <a class="cta-sec" style="margin:0" href="{esc(rel_url(base_path, 'dossiers'))}">Inspect Single-Port Sample &rarr;</a>
   </p>
 </div>
+
+{ta_alert_html}
 
 <h2>Frequently Asked Questions</h2>
 {faqs}
@@ -811,8 +956,9 @@ def render_dossiers_page(site: dict, base_path: str, doss: dict) -> str:
     cards = []
     for p in doss["products"]:
         ch_list = "".join(f"<li>{esc(c)}</li>" for c in p["chapters"])
+        feat_cls = " featured" if p["id"] == "us-6port-bundle" else ""
         cards.append(
-            f'<article class="dossier-card" id="{esc(p["id"])}">'
+            f'<article class="dossier-card{feat_cls}" id="{esc(p["id"])}">'
             f'<div>'
             f'<span class="badge {esc(p["badge_cls"])}">{esc(p["badge_label"])}</span>'
             f'<h3 style="margin-top:4px">{esc(p["title"])}</h3>'
@@ -822,24 +968,41 @@ def render_dossiers_page(site: dict, base_path: str, doss: dict) -> str:
             f'</div>'
             f'<div style="display:flex;flex-wrap:wrap;gap:8px">'
             f'<a class="cta" style="margin:0" href="{esc(p["payhip_url"])}" target="_blank" rel="sponsored noopener noreferrer">{esc(p["cta_label"])} &nearr;</a>'
-            f'<a class="cta-sec" style="margin:0" href="{esc(p["preview_url"])}">Preview Contents</a>'
+            f'<a class="cta-sec" style="margin:0" href="{esc(p["preview_url"])}">Teaser Preview</a>'
             f'</div>'
             f'</article>'
         )
+
+    fvp_rows = "".join(
+        f"<tr><td><strong>{esc(r['feature'])}</strong></td><td>{esc(r['free_web'])}</td><td><strong>{esc(r['paid_pdf'])}</strong></td></tr>"
+        for r in doss.get("free_vs_paid", [])
+    )
+    alert_html = render_email_alert_box("all_6", "/dossiers/")
     faqs = "\n".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in doss["faqs"])
     body = f"""
 <div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Printable Port Exit Dossiers (PDF)</div>
 <h1>{esc(doss['h1'])}</h1>
-<div class="meta"><span class="badge tier-a">Direct via Payhip · Instant PDF</span> <span class="badge tier-b">Edition {esc(site['updated_date'])}</span></div>
+<div class="meta"><span class="badge tier-a">Direct via Payhip · Instant PDF Download</span> <span class="badge tier-b">Audited {esc(site['updated_date'])} &middot; Next review: {esc(site.get('next_review_date', '2027-03-16'))}</span></div>
 <div class="answer-box"><strong>Why Not a 45-Page Generic Planner?</strong>{esc(doss['quick_answer'])}</div>
 
+<h2>Choose Your Edition (Value Ladder: $19 Best Value Bundle &rarr; $49 Advisor License &rarr; $9 Entry)</h2>
 <div class="grid">{''.join(cards)}</div>
+
+<h2>Exact Difference: What's Free on This Site vs. What's in the Paid PDFs</h2>
+<p>We believe in complete clarity before checkout—all verified port facts and open CSVs remain free on the web, while paid PDFs provide the printable carry-on checklists, fill-in worksheets, and commercial client rights:</p>
+<table>
+  <thead><tr><th style="width:28%">Feature</th><th style="width:34%">Free Web Port Guides</th><th>Paid Printable PDF Dossiers</th></tr></thead>
+  <tbody>{fvp_rows}</tbody>
+</table>
 
 <section class="card" style="margin:18px 0;border-left:4px solid #0b5d7a;background:#f8fafc">
   <span class="badge tier-b">Recurring Option · Quarterly Tariff Updates ($29/yr)</span>
   <h3 style="margin:4px 0">Sailing Multiple Times in 2027? Quarterly Audit Updates</h3>
-  <p style="margin:0;font-size:13.5px">Port garage rates, Luggage Valet airlines, and terminal openings shift every quarter. All 6-port bundle buyers receive free v1.x minor refreshes; frequent cruisers and agencies wanting scheduled quarterly diff briefs &amp; white-label editions ($199/yr) can inquire via <a href="https://webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">webmaster-kazu.com &nearr;</a>.</p>
+  <p style="margin:0;font-size:13.5px">Port garage rates, Luggage Valet airlines, and terminal openings shift every quarter. All $19 6-port bundle buyers receive free v1.x minor refreshes; frequent cruisers and agencies wanting scheduled quarterly diff briefs ($29/yr) or white-label agency editions ($199/yr) can join the alert list below or inquire via <a href="https://webmaster-kazu.com/" target="_blank" rel="noopener noreferrer">webmaster-kazu.com &nearr;</a>.</p>
 </section>
+
+{alert_html}
+
 <div class="firewall-box">
   <strong>Editorial Independence &amp; Disclosure:</strong> {esc(site['commercial_disclosure'])}
 </div>
@@ -858,105 +1021,125 @@ def render_dossiers_page(site: dict, base_path: str, doss: dict) -> str:
     return render_shell(site=site, base_path=base_path, title=doss["page_title"], desc=doss["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
 
 
-def render_printable_port_dossier(site: dict, port: dict) -> str:
-    """Standalone print-optimized 7-chapter Dossier HTML for any audited port
-    (Browser Print -> Save as PDF -> Upload to Payhip $9 single-port or $19 6-port bundle)."""
-    opt_rows = "".join(
-        f"<tr><td><strong>{esc(o['option'])}</strong></td><td>{esc(o['tier_label'])}</td><td>{esc(o['cost_range'])}</td><td>{esc(o['wait_est'])}</td></tr>"
-        for o in port["transport_options"]
-    )
-    tl_rows = "".join(
-        f"<tr><td><strong>{esc(t['stage'])}</strong></td><td>{esc(t['event'])}</td><td>{esc(t['note'])}</td></tr>"
-        for t in port["timeline_steps"]
-    )
+def render_dossier_teaser_preview(site: dict, port: dict, products_by_id: dict) -> str:
+    """Teaser Preview Sample ONLY (NO full paid chapters, NO print-to-PDF giveaway, NO Chapter 7 checklist text!).
+    Protected by noindex,follow + canonical to /ports/{slug}/ and verified by audit_preview_leak()."""
+    bundle = products_by_id["us-6port-bundle"]
+    single = products_by_id.get(port.get("dossier_ref", ""), bundle)
+    advisor = products_by_id["travel-agent-license"]
     eight_day = port["parking_daily_usd"] * 8
-    qc = port["quick_check"]
+
+    # Show ONLY the first 2 rows of Chapter 1 as a sample excerpt
+    excerpt_rows = "".join(
+        f"<tr><td><strong>{esc(t['stage'])}</strong></td><td>{esc(t['event'])}</td><td>{esc(t['note'])}</td></tr>"
+        for t in port["timeline_steps"][:2]
+    )
+    single_cta = (
+        f'<a class="btn-sec" href="{esc(single["payhip_url"])}" target="_blank" rel="sponsored noopener noreferrer">Single Port PDF ({esc(single["price"])}) &nearr;</a>'
+        if single["id"] != "us-6port-bundle" else ""
+    )
+
     return f"""<!DOCTYPE html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(port['name'])} Disembarkation Dossier — {esc(site['updated_date'])} Edition (Printable PDF)</title>
+<title>{esc(port['name'])} Dossier Preview Sample (2027 Edition) | {esc(site['name'])}</title>
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="{esc(site['domain'].rstrip('/'))}/ports/{esc(port['slug'])}/">
 <style>
 *{{box-sizing:border-box}}
-body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;line-height:1.55;margin:0 auto;padding:28px;max-width:860px;font-size:13.5px}}
-.cover{{border-bottom:3px solid #0b5d7a;padding-bottom:14px;margin-bottom:20px}}
+body{{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#0f172a;background:#f8fafc;line-height:1.58;margin:0;padding:24px 18px 56px}}
+.wrap{{max-width:820px;margin:0 auto}}
+.topbar{{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#0b2538;color:#fff;padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:13.5px}}
+.topbar a{{color:#bae6fd;font-weight:700;text-decoration:none}}
+.topbar a:hover{{text-decoration:underline}}
+.hero{{background:#fff;border:1px solid #cbd5e1;border-top:4px solid #0b5d7a;border-radius:10px;padding:18px 20px;margin-bottom:16px}}
 .eyebrow{{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#0b5d7a}}
-h1{{margin:4px 0 6px;font-size:25px}}
-h2{{font-size:16px;color:#0b2538;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin:20px 0 8px}}
-table{{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}}
-th,td{{border:1px solid #cbd5e1;padding:7px 8px;text-align:left;vertical-align:top}}
-th{{background:#f1f5f9}}
-.box{{background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0b5d7a;padding:10px 12px;margin:10px 0}}
-.warn{{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;padding:10px 12px;margin:10px 0}}
-.checklist{{page-break-before:always;border:2px solid #0b2538;padding:16px 18px;border-radius:8px}}
-.chk li{{list-style:none;margin:6px 0}}
-.chk li::before{{content:"[ ] ";font-family:monospace;font-weight:700}}
-.noprint{{margin-bottom:16px;padding:10px 14px;background:#ecfeff;border:1px solid #99f6e4;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}}
-.noprint button{{background:#0b5d7a;color:#fff;border:none;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer}}
-@media print{{.noprint{{display:none}}body{{padding:0}}}}
+h1{{margin:5px 0 6px;font-size:24px;line-height:1.25}}
+h2{{font-size:17px;color:#0b2538;border-bottom:1.5px solid #cbd5e1;padding-bottom:4px;margin:22px 0 9px}}
+table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #cbd5e1;margin:10px 0;font-size:13px}}
+th,td{{border:1px solid #cbd5e1;padding:8px 9px;text-align:left;vertical-align:top}}
+th{{background:#eef5f9;color:#0b2538}}
+.toc-list{{background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:14px 18px 14px 32px;margin:10px 0;font-size:13.5px}}
+.toc-list li{{margin:5px 0}}
+.tag-free{{display:inline-block;background:#dcfce7;color:#166534;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px}}
+.tag-pdf{{display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px}}
+.locked-box{{position:relative;background:#fff;border:2px dashed #0b5d7a;border-radius:10px;padding:18px;margin:14px 0;overflow:hidden}}
+.blur-mock{{filter:blur(4px);user-select:none;pointer-events:none;opacity:.55;font-size:13px;line-height:1.7}}
+.lock-overlay{{position:relative;z-index:2;background:rgba(255,255,255,.94);border:1px solid #cbd5e1;border-radius:9px;padding:14px 16px;margin-top:-78px;text-align:center;box-shadow:0 6px 20px rgba(15,23,42,.10)}}
+.cta-row{{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:12px}}
+.btn-pri{{display:inline-block;background:#0b5d7a;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13.5px}}
+.btn-pri:hover{{opacity:.92}}
+.btn-sec{{display:inline-block;background:#fff;color:#0b2538;border:1.5px solid #0b2538;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}}
+.btn-sec:hover{{background:#f1f5f9}}
+.note{{font-size:12.5px;color:#475569;margin-top:14px}}
 </style>
 </head>
 <body>
-<div class="noprint">
-  <span><strong>Payhip PDF Export Ready ({esc(port['name'])}):</strong> Click Print &rarr; Save as PDF to export this dated dossier.</span>
-  <button type="button" onclick="window.print()">Print / Save PDF</button>
-</div>
+<div class="wrap">
+  <div class="topbar">
+    <span><strong>Preview Sample Only</strong> &middot; {esc(port['name'])} Dossier ({esc(site['updated_date'])} Edition)</span>
+    <span><a href="/ports/{esc(port['slug'])}/">&larr; Back to Free {esc(port['name'])} Web Guide</a> &middot; <a href="/dossiers/">All 4 PDFs</a></span>
+  </div>
 
-<div class="cover">
-  <div class="eyebrow">Port Exit Atlas · Operational Port Audit · Not a Generic Planner</div>
-  <h1>{esc(port['name'])} ({esc(port['state'])}) Disembarkation Dossier — {esc(site['updated_date'])} Edition</h1>
-  <div>Audited: <strong>{esc(port['verified_date'])}</strong> &middot; Primary Airport: <strong>{esc(port['airport_name'])} ({esc(port['airport_distance_mi'])} mi · {esc(port['airport_drive_min'])})</strong> &middot; Source: {esc(site['domain'])}</div>
-</div>
+  <div class="hero">
+    <div class="eyebrow">Port Exit Atlas · Inside Look (Sample Excerpt)</div>
+    <h1>{esc(port['name'])} ({esc(port['state'])}) Disembarkation Dossier — Sample Preview</h1>
+    <p style="margin:0;font-size:13.5px;color:#475569">
+      Audited <strong>{esc(port['verified_date'])}</strong> &middot; Primary Airport: <strong>{esc(port['airport_name'])}</strong> ({esc(port['airport_distance_mi'])} mi · {esc(port['airport_drive_min'])}) &middot; 7-Night Parking Reference: <strong>${eight_day}</strong> (8 billable days).
+    </p>
+  </div>
 
-<h2>Chapter 1: The Three Disembarkation Clocks ({esc(port['name'])})</h2>
-<table><thead><tr><th>Window</th><th>Clock / Milestone</th><th>Operational Notes</th></tr></thead><tbody>{tl_rows}</tbody></table>
+  <h2>What's Free on the Web vs. Included in the Paid PDF</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Free Web Guide</th><th>Paid Downloadable PDF</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Verified Port Facts &amp; 8-Day Tariffs</strong></td><td>100% Free at /ports/{esc(port['slug'])}/</td><td>Formatted offline US Letter audit tables</td></tr>
+      <tr><td><strong>Tear-Out 1-Page Carry-On Checklist (Ch. 7)</strong></td><td>Not included on web pages</td><td><strong>Included</strong> (print 1 page for carry-on pouch)</td></tr>
+      <tr><td><strong>Fill-In Flight &amp; Group Cost-Split Worksheets</strong></td><td>Web calculator only (needs signal)</td><td><strong>Included</strong> + free v1.x Payhip tariff updates</td></tr>
+    </tbody>
+  </table>
 
-<h2>Chapter 2: Luggage Valet Status (Official vs. Reported vs. Gap)</h2>
-<div class="box">
-  <strong>Luggage Valet ({esc(port['name'])}):</strong> {esc(qc['luggage_valet'])}<br>
-  <strong>Debarkation &amp; Bag Strategy:</strong> {esc(port['luggage_and_debarkation_tips'])}
-</div>
+  <h2>7-Chapter Table of Contents (Full PDF Structure)</h2>
+  <ol class="toc-list">
+    <li><strong>Chapter 1:</strong> Disembarkation Clocks &amp; Timeline ({esc(port['name'])}) <span class="tag-free">Excerpt Below</span></li>
+    <li><strong>Chapter 2:</strong> Luggage Valet Audit (Official vs. Reported vs. Contradictions) <span class="tag-pdf">Full PDF</span></li>
+    <li><strong>Chapter 3:</strong> Terminal Layout, 8-Day Garage Billing Math &amp; Payment Rules <span class="tag-pdf">Full PDF</span></li>
+    <li><strong>Chapter 4:</strong> Observed Transfer Ranges &amp; Accessibility / WAV Verification Notes <span class="tag-pdf">Full PDF</span></li>
+    <li><strong>Chapter 5:</strong> Same-Day {esc(port['airport_code'])} Flight Back-Calculation Worksheet <span class="tag-pdf">Full PDF</span></li>
+    <li><strong>Chapter 6:</strong> Primary Sources, Audit Change Log &amp; Open Tier D Gaps <span class="tag-pdf">Full PDF</span></li>
+    <li><strong>Chapter 7:</strong> Tear-Out 1-Page Printable {esc(port['name'])} Carry-On Checklist <span class="tag-pdf">PDF Exclusive</span></li>
+  </ol>
 
-<h2>Chapter 3: Terminal Layout, Parking Math &amp; Payment Rules</h2>
-<div class="warn">
-  <strong>Parking &amp; N+1 Billing ({esc(port['verified_date'])}):</strong> {esc(port['parking_billing_rule'])} (Reference 7-night = 8 billable days &approx; <strong>${eight_day}</strong> before taxes/surcharges).<br>
-  <strong>Lost-Ticket Maximum:</strong> {esc(port['lost_ticket_max'])}<br>
-  <strong>Terminal Layout:</strong> {esc(port['terminal_layout'])}
-</div>
+  <h2>Sample Excerpt — Chapter 1 (First 2 Milestones)</h2>
+  <table>
+    <thead><tr><th style="width:20%">Window</th><th style="width:30%">Milestone</th><th>Operational Reality</th></tr></thead>
+    <tbody>{excerpt_rows}</tbody>
+  </table>
 
-<h2>Chapter 4: Observed Transfer Cost Ranges &amp; Accessibility / WAV Status</h2>
-<table><thead><tr><th>Mode</th><th>Provenance</th><th>Observed / Official Range</th><th>Wait / Walk</th></tr></thead><tbody>{opt_rows}</tbody></table>
-<p><strong>Accessibility / WAV Note (Strictly Neutral · No Provider Rankings):</strong> {esc(qc['ada_wav_note'])}</p>
+  <h2>Locked Preview — Chapter 7: One-Page Printable Carry-On Checklist</h2>
+  <div class="locked-box">
+    <div class="blur-mock" aria-hidden="true">
+      <strong>{esc(port['name'])} ONE-PAGE CARRY-ON SHEET</strong> — Ship: _______ | Terminal: _____ | Flight ({esc(port['airport_code'])}): _____<br>
+      [ ] Confirm exact pier ramp &amp; terminal side 48 hours before arrival...<br>
+      [ ] Pack required payment method for N+1 day garage billing and save entry ticket...<br>
+      [ ] Photograph garage level, row letter, and elevator before check-in...<br>
+      [ ] Lock in Self-Assist vs. Standard Tag clock by Day 5 against airport TSA buffer...<br>
+      [ ] Record your 3 actual timestamps (walked off / bags in hand / curb departure)...
+    </div>
+    <div class="lock-overlay">
+      <div style="font-size:15px;font-weight:800;color:#0b2538">Full 7-Chapter PDF &amp; Printable 1-Page Carry-On Checklist</div>
+      <p style="margin:5px 0 0;font-size:13px;color:#475569">Instant US Letter PDF download via Payhip — zero account signup, direct download, plus free v1.x tariff refresh updates.</p>
+      <div class="cta-row">
+        <a class="btn-pri" href="{esc(bundle['payhip_url'])}" target="_blank" rel="sponsored noopener noreferrer">Best Value: All 6 US Ports Bundle ($19) &nearr;</a>
+        {single_cta}
+        <a class="btn-sec" href="{esc(advisor['payhip_url'])}" target="_blank" rel="sponsored noopener noreferrer">Travel Advisor License ($49) &nearr;</a>
+      </div>
+    </div>
+  </div>
 
-<h2>Chapter 5: Same-Day Flight &amp; Curb Timing Notes</h2>
-<div class="box">
-  <strong>Same-Day Flight Window:</strong> {esc(qc['same_day_flight'])}<br>
-  <strong>Shuttles, Taxis &amp; Rideshare Reality:</strong> {esc(port['shuttle_and_rideshare'])}
-</div>
-
-<h2>Chapter 6: Audit Sources, Edition Log &amp; Open Tier D Gaps</h2>
-<ul>
-  <li><strong>Primary Official Source ({esc(port['verified_date'])}):</strong> {esc(port['official_source_url'])}</li>
-  <li><strong>Edition:</strong> v1.0 ({esc(site['updated_date'])}) — Published at {esc(site['domain'])}/ports/{esc(port['slug'])}/</li>
-  <li><strong>Open Tier D Gaps:</strong> Live P50/P90 3-timestamp logs (n=0 initial release) and private WAV van pricing (confirm in writing 48-72h before sailing).</li>
-</ul>
-
-<div class="checklist">
-  <h2 style="margin-top:0;border-bottom:2px solid #0b2538">Chapter 7: One-Page Printable {esc(port['name'])} Carry-On Checklist</h2>
-  <p style="margin:0 0 8px;font-size:12px">Print this single page for your carry-on pouch. Checked {esc(port['verified_date'])}.</p>
-  <ul class="chk" style="padding-left:4px;margin:0">
-    <li>Confirm exact terminal/berth address before driving or setting rideshare GPS ({esc(port['name'])}).</li>
-    <li>Review official parking payment &amp; N+1 billing rule: {esc(port['parking_billing_rule'])}</li>
-    <li>Photograph garage letter, level, row, and keep entry ticket safe ({esc(port['lost_ticket_max'])}).</li>
-    <li>Confirm Luggage Valet eligibility onboard if available ({esc(port['suitability']['luggage_valet']['fit'])}).</li>
-    <li>Choose disembarkation clock by Day 5 (Self-Assist vs. Standard Tags vs. Suite Priority) against your {esc(port['airport_code'])} flight window.</li>
-    <li>Confirm whether any shared shuttle leaves on a fixed clock or waits until full.</li>
-    <li>If using ADA parking waiver or WAV transfer: carry required state exemption documents or written lift-capacity confirmation.</li>
-    <li>After sailing, log your 3 timestamps (walked off / bags in hand / vehicle left) at {esc(site['domain'])} to help the next cruiser.</li>
-  </ul>
+  <p class="note"><strong>No pressure &amp; full transparency:</strong> Every official port tariff and comparison table remains free to read at <a href="/ports/{esc(port['slug'])}/">/ports/{esc(port['slug'])}/</a>. Only the formatted offline US Letter PDF, tear-out 1-page carry-on checklist, and fill-in worksheets are paid.</p>
 </div>
 </body>
 </html>
@@ -1036,6 +1219,7 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
 
     caveat_items = "".join(f"<li>{esc(c)}</li>" for c in study["methodology_caveats"])
     faqs_html = "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in study["faqs"])
+    s1_alert_html = render_email_alert_box("all_6", f"/research/{slug}/")
 
     embed_snippet = (
         f'<figure>\n'
@@ -1122,6 +1306,7 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
 
 <h2>Frequently Asked Questions</h2>
 {faqs_html}
+{s1_alert_html}
 <script>
 (function(){{
   "use strict";
@@ -1319,6 +1504,7 @@ def render_cost_per_mile_study_page(site: dict, base_path: str, study: dict) -> 
 
     caveat_items = "".join(f"<li>{esc(c)}</li>" for c in study["methodology_caveats"])
     faqs_html = "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in study["faqs"])
+    s2_alert_html = render_email_alert_box("all_6", f"/research/{slug}/")
 
     embed_snippet = (
         f'<figure>\n'
@@ -1456,6 +1642,7 @@ def render_cost_per_mile_study_page(site: dict, base_path: str, study: dict) -> 
 
 <h2>Frequently Asked Questions</h2>
 {faqs_html}
+{s2_alert_html}
 <script>
 (function(){{
   "use strict";
@@ -1609,6 +1796,7 @@ def render_changes_2027_page(site: dict, base_path: str, hub: dict) -> str:
         for g in hub["global_2027_watch"]
     )
     faqs = "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in hub["faqs"])
+    c27_alert_html = render_email_alert_box("all_6", "/changes/2027/")
     body = f"""
 <div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; 2027 Cruise Port Changes</div>
 <h1>{esc(hub['h1'])}</h1>
@@ -1633,6 +1821,7 @@ def render_changes_2027_page(site: dict, base_path: str, hub: dict) -> str:
 
 <h2>Frequently Asked Questions</h2>
 {faqs}
+{c27_alert_html}
 """
     json_ld = {
         "@context": "https://schema.org",
@@ -1679,6 +1868,7 @@ def render_conflicts_ledger_page(site: dict, base_path: str, ledger: dict) -> st
     )
     tie_items = "".join(f"<li>{esc(x)}</li>" for x in ledger["tie_breaker_order"])
     faqs = "".join(f'<div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in ledger["faqs"])
+    cf_alert_html = render_email_alert_box("all_6", "/conflicts/")
     body = f"""
 <div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; Source Conflict Ledger</div>
 <h1>{esc(ledger['h1'])}</h1>
@@ -1710,6 +1900,7 @@ def render_conflicts_ledger_page(site: dict, base_path: str, ledger: dict) -> st
 
 <h2>Frequently Asked Questions</h2>
 {faqs}
+{cf_alert_html}
 """
     json_ld = {
         "@context": "https://schema.org",
@@ -2114,10 +2305,10 @@ def main() -> None:
         (DIST_DIR / folder).mkdir(parents=True, exist_ok=True)
         (DIST_DIR / folder / "index.html").write_text(html_out, encoding="utf-8")
 
-    # Emit standalone print-to-PDF Dossier HTML for ALL 6 audited US ports
+    # Emit Teaser Preview HTML (noindex + canonical; NEVER full paid text or print giveaway!)
     for dp in data["ports"]:
         (DIST_DIR / "dossiers" / f"{dp['slug']}-dossier-2026-12.html").write_text(
-            render_printable_port_dossier(site, dp), encoding="utf-8"
+            render_dossier_teaser_preview(site, dp, products_by_id), encoding="utf-8"
         )
 
     for p in data["ports"]:
@@ -2196,21 +2387,26 @@ def main() -> None:
 
     forbidden_hits = audit_forbidden_copy(DIST_DIR)
     dataset_violations = audit_dataset_jsonld(DIST_DIR)
+    preview_leaks = audit_preview_leak(DIST_DIR)
     report["forbidden_copy_hits"] = forbidden_hits
     report["dataset_jsonld_violations"] = dataset_violations
+    report["preview_leak_violations"] = preview_leaks
     (DIST_DIR / "quality_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"Built Port Exit Atlas into: {DIST_DIR}")
-    print(f"Pages built -> Ports: {len(data['ports'])}, Core/Research/Trackers: 13, Printable PDF Dossiers: 6, Open Data Files: 5")
+    print(f"Pages built -> Ports: {len(data['ports'])}, Core/Research/Trackers: 13, Teaser Previews: 6, Open Data Files: 5")
     print(f"Indexable URLs in sitemap.xml: {len(urls)}")
     print(f"Guardrail G4 / internal code violations: {len(forbidden_hits)}")
     print(f"Dataset JSON-LD violations (creator/license/schema): {len(dataset_violations)}")
+    print(f"Paid-PDF preview leak violations: {len(preview_leaks)}")
 
-    if forbidden_hits or dataset_violations:
+    if forbidden_hits or dataset_violations or preview_leaks:
         for h in forbidden_hits:
             print(f"  - COPY VIOLATION: {h}")
         for v in dataset_violations:
             print(f"  - DATASET JSON-LD VIOLATION: {v}")
+        for l in preview_leaks:
+            print(f"  - PREVIEW LEAK VIOLATION: {l}")
         if strict:
             sys.exit(1)
 

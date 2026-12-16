@@ -51,3 +51,13 @@ Output lands in `dist/` (15 indexable URLs in `sitemap.xml` + `dist/dossiers/por
 - `/research/parking-vs-airport-cost-per-mile-2027/` — Standardized 7-night (8-day) parking vs. airport transfer cost per mile ($/mi), 30-mile break-even rule, 3 high-res charts (`chart-4` to `chart-6`), interactive N+1 day break-even tester, and downloadable CSV.
 - `/research/us-cruise-port-benchmark-2026/` — Volume, normalized seasonal congestion per terminal-month, and 8-day parking benchmark (`chart-1` to `chart-3` + CSV).
 - `/changes/2027/` & `/conflicts/` — Wave Season 2027 rule tracker and neutral Source Conflict Ledger (CSV).
+
+## v5 Monetization & Email Capture Fixes (2026-12-16)
+
+- **Teaser Preview Fix (`audit_preview_leak`):** Public `/dossiers/<port>-dossier-2026-12.html` pages now show a TOC + Chapter 1 excerpt + locked Chapter 7 preview + Free-vs-Paid clarity table (zero full-text or Print-to-PDF giveaway).
+- **Value Ladder Re-Order:** `$19` US 6-Port Bundle (Best Value) and `$49` Travel Advisor B2B License lead the lineup, with `$9` Port Canaveral positioned cleanly as a single-port entry option.
+- **2027 Tariff Change Email Alert (`/api/subscribe`):** Reuses the existing `PORT_REPORTS_KV` binding under key `alerts:subscribers` (separating `cruiser` vs `travel_advisor` leads). To export subscribers:
+  ```bash
+  npx wrangler kv key get "alerts:subscribers" --namespace-id=<YOUR_KV_ID> --remote --text > subscribers.json
+  ```
+- **Optional Automated Welcome Email (Resend):** Add secret `RESEND_API_KEY` (and optional `ALERT_FROM_EMAIL`) in Cloudflare Pages -> Settings -> Environment Variables to automatically send a 2027 Tariff Summary + Dossier/Advisor welcome email upon signup.

@@ -39,9 +39,60 @@
     "quick_answer": "Generic 45-page cruise planners focus on packing lists and journals. Port Exit Dossiers focus strictly on embarkation and disembarkation logistics: the three disembarkation clocks, official vs. reported Luggage Valet rules, exact garage daily math (including arrival + departure day billing), lost-ticket maximums, same-day flight back-calculation, and a single-page printable terminal checklist.",
     "products": [
       {
-        "id": "port-canaveral-dossier",
+        "id": "us-6port-bundle",
         "badge_cls": "tier-a",
-        "badge_label": "Single-Port Audit · 2027 Season Edition",
+        "badge_label": "Best Value · Most Popular (6 Ports)",
+        "title": "US 6-Port Disembarkation Bundle (PDF + Free v1.x Updates)",
+        "price": "$19",
+        "audience": "Frequent cruisers & families comparing Florida, Seattle, Texas & California ports",
+        "chapters": [
+          "All 6 audited port dossiers: Port Canaveral, Port Everglades, PortMiami, Seattle (Pier 91/66), Galveston & Long Beach/San Pedro",
+          "PortMiami Oct 2026 rate-hike breakdown ($28/day, Garage AA/B $35/day, lost ticket up to $275, no debit cards)",
+          "6-Port Luggage Valet Audit Table (Seattle FREE Port Valet vs. Port Everglades paid vendor vs. contradiction notes)",
+          "Group Cost-Split & Post-Cruise Expense Settlement Worksheet (3–8 travelers)"
+        ],
+        "cta_label": "Buy 6-Port Bundle PDF on Payhip ($19)",
+        "payhip_url": "https://payhip.com/b/MS0oX",
+        "preview_url": "/dossiers/portmiami-dossier-2026-12.html"
+      },
+      {
+        "id": "travel-agent-license",
+        "badge_cls": "tier-c",
+        "badge_label": "Travel Advisors · Client Handout License",
+        "title": "Travel Agent 6-Port Client Handout License (PDF + Editable Sheet)",
+        "price": "$49 - $99",
+        "audience": "Independent travel advisors & group cruise planners",
+        "chapters": [
+          "Commercial license to distribute dated 1-page Embarkation & Disembarkation Handouts to booked clients",
+          "Same-Day Flight Cutoff Reference Card to reduce post-cruise client escalations",
+          "Suite & Concierge Priority Escalation and Post-Cruise Billing Checklist",
+          "Quarterly tariff & port-rule audit update notifications (6 US homeports)"
+        ],
+        "cta_label": "Buy Single-Advisor License on Payhip ($49)",
+        "payhip_url": "https://payhip.com/b/3sQ5q",
+        "preview_url": "/for-travel-agents/"
+      },
+      {
+        "id": "accessible-wav-worksheet",
+        "badge_cls": "tier-b",
+        "badge_label": "Wheelchair & WAV · Strictly Neutral",
+        "title": "Accessible Cruise Port & WAV Transfer Worksheet (PDF)",
+        "price": "$12",
+        "audience": "Wheelchair, power-chair & mobility-scooter travelers and companions",
+        "chapters": [
+          "Strict Disability Parking Waiver Rules by Port (e.g., Port Canaveral adapted vehicle / FL Toll Exemption / FL DV plate rules—standard placard alone not listed)",
+          "60-Day Pre-Cruise Mobility Questionnaire & Equipment Dimension Prep Sheet",
+          "Neutral Port-by-Port Accessible Taxi & WAV Verification Log (zero provider rankings or commissions)",
+          "Curb-to-Cabin Porter & Terminal Assistance Checklist (explicitly flags unverified WAV price ranges)"
+        ],
+        "cta_label": "Buy Accessibility Worksheet on Payhip ($12)",
+        "payhip_url": "https://payhip.com/b/z1HdM",
+        "preview_url": "/accessibility/"
+      },
+      {
+        "id": "port-canaveral-dossier",
+        "badge_cls": "tier-b",
+        "badge_label": "Single-Port Entry · Port Canaveral Only",
         "title": "Port Canaveral Disembarkation Dossier (PDF)",
         "price": "$9",
         "audience": "Solo cruisers, couples & families sailing from CT1, CT3, CT5, CT6, CT8, or CT10",
@@ -54,60 +105,9 @@
           "6. One-Page Printable Embarkation & Disembarkation Checklist (carry-on friendly)",
           "7. Audit Date (2026-12-16), Next Review (2027-03-16), Primary Source URLs & Unverified Gaps"
         ],
-        "cta_label": "Get Single-Port PDF on Payhip ($9)",
+        "cta_label": "Buy Single-Port PDF on Payhip ($9)",
         "payhip_url": "https://payhip.com/b/dHWSc",
         "preview_url": "/dossiers/port-canaveral-dossier-2026-12.html"
-      },
-      {
-        "id": "us-6port-bundle",
-        "badge_cls": "tier-b",
-        "badge_label": "Best Value · All 6 Audited US Homeports",
-        "title": "US 6-Port Disembarkation Bundle (PDF + Free v1.x Updates)",
-        "price": "$19",
-        "audience": "Frequent cruisers & families comparing Florida, Seattle, Texas & California ports",
-        "chapters": [
-          "All 6 audited port dossiers: Port Canaveral, Port Everglades, PortMiami, Seattle (Pier 91/66), Galveston & Long Beach/San Pedro",
-          "PortMiami Oct 2026 rate-hike breakdown ($28/day, Garage AA/B $35/day, lost ticket up to $275, no debit cards)",
-          "6-Port Luggage Valet Audit Table (Seattle FREE Port Valet vs. Port Everglades paid vendor vs. contradiction notes)",
-          "Group Cost-Split & Post-Cruise Expense Settlement Worksheet (3–8 travelers)"
-        ],
-        "cta_label": "Get 6-Port Bundle on Payhip ($19)",
-        "payhip_url": "https://payhip.com/b/MS0oX",
-        "preview_url": "/dossiers/portmiami-dossier-2026-12.html"
-      },
-      {
-        "id": "accessible-wav-worksheet",
-        "badge_cls": "tier-c",
-        "badge_label": "Accessibility & WAV · Strictly Neutral",
-        "title": "Accessible Cruise Port & WAV Transfer Worksheet (PDF)",
-        "price": "$12",
-        "audience": "Wheelchair, power-chair & mobility-scooter travelers and companions",
-        "chapters": [
-          "Strict Disability Parking Waiver Rules by Port (e.g., Port Canaveral adapted vehicle / FL Toll Exemption / FL DV plate rules—standard placard alone not listed)",
-          "60-Day Pre-Cruise Mobility Questionnaire & Equipment Dimension Prep Sheet",
-          "Neutral Port-by-Port Accessible Taxi & WAV Verification Log (zero provider rankings or commissions)",
-          "Curb-to-Cabin Porter & Terminal Assistance Checklist (explicitly flags unverified WAV price ranges)"
-        ],
-        "cta_label": "Get Accessibility Worksheet on Payhip ($12)",
-        "payhip_url": "https://payhip.com/b/z1HdM",
-        "preview_url": "/accessibility/"
-      },
-      {
-        "id": "travel-agent-license",
-        "badge_cls": "tier-a",
-        "badge_label": "Travel Advisors · Client Handout License",
-        "title": "Travel Agent 6-Port Client Handout License (PDF + Editable Sheet)",
-        "price": "$49 - $99",
-        "audience": "Independent travel advisors & group cruise planners",
-        "chapters": [
-          "Commercial license to distribute dated 1-page Embarkation & Disembarkation Handouts to booked clients",
-          "Same-Day Flight Cutoff Reference Card to reduce post-cruise client escalations",
-          "Suite & Concierge Priority Escalation and Post-Cruise Billing Checklist",
-          "Quarterly tariff & port-rule audit update notifications (6 US homeports)"
-        ],
-        "cta_label": "License for Your Agency on Payhip ($49+)",
-        "payhip_url": "https://payhip.com/b/3sQ5q",
-        "preview_url": "/for-travel-agents/"
       }
     ],
     "faqs": [
@@ -118,6 +118,32 @@
       {
         "q": "Why do you sell directly on Payhip instead of stuffing pages with affiliate links?",
         "a": "Direct reader funding keeps our Tier A/B/C/D audit tables independent of shuttle or parking commissions. Payhip delivers instant PDF downloads with free minor updates as port tariffs change."
+      },
+      {
+        "q": "What is the exact difference between the free port guides and the paid PDFs?",
+        "a": "All verified port facts, calculators, and CC-BY 4.0 datasets stay 100% free on the website. The paid PDFs are formatted, offline US Letter documents containing the exclusive 1-page printable carry-on checklists, fill-in same-day flight and group cost-split worksheets, and automatic Payhip v1.x tariff refresh downloads."
+      }
+    ],
+    "free_vs_paid": [
+      {
+        "feature": "Official Port Tariffs, 8-Day Math & Benchmark CSVs",
+        "free_web": "100% Free on cruise.webmaster-kazu.com (CC-BY 4.0 data)",
+        "paid_pdf": "Included + formatted into concise offline US Letter tables"
+      },
+      {
+        "feature": "Tear-Out 1-Page Carry-On Terminal Checklist (Chapter 7)",
+        "free_web": "Not included on free pages (teaser preview only)",
+        "paid_pdf": "Included — 1 clean printable page per port with ship/flight/garage fill-in blanks"
+      },
+      {
+        "feature": "Fillable Same-Day Flight, Group Cost-Split & WAV Verification Worksheets",
+        "free_web": "Interactive web calculator (requires pier Wi-Fi/cell)",
+        "paid_pdf": "Included — offline worksheets for carry-on pouch or client email attachments"
+      },
+      {
+        "feature": "Edition Updates & Commercial Client Sharing",
+        "free_web": "Check website manually; personal reading only",
+        "paid_pdf": "Free v1.x Payhip tariff refreshes ($19 bundle); unlimited client distribution ($49 Advisor License)"
       }
     ]
   },

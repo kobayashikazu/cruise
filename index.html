@@ -90,7 +90,7 @@ th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);verti
 th{background:#f1f5f9;font-weight:600}
 footer{max-width:1120px;margin:0 auto;padding:24px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer a{color:var(--accent);text-decoration:none}
-@media(max-width:720px){table{display:block;overflow-x:auto}}
+.alert-box{background:#f0fdfa;border:1px solid #99f6e4;border-left:4px solid #0f766e;border-radius:10px;padding:15px 17px;margin:20px 0}.alert-form{display:grid;grid-template-columns:2fr 1.2fr 1.2fr auto;gap:9px;align-items:end;margin-top:10px}.alert-msg{margin-top:8px;font-size:12.5px;font-weight:700;color:#0f766e}@media(max-width:760px){.alert-form{grid-template-columns:1fr}}@media(max-width:720px){table{display:block;overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -340,6 +340,41 @@ footer a{color:var(--accent);text-decoration:none}
     &middot; <a href="/conflicts/" style="color:var(--accent);font-weight:700;text-decoration:underline">Source Conflict Ledger (App vs. Web vs. Port) &rarr;</a>
     &middot; <a href="/data-export/" style="color:var(--accent);font-weight:700;text-decoration:underline">Download Free CDS 1.1 CSV / JSON &rarr;</a>
   </div>
+
+  <section class="alert-box" aria-label="Free 2027 Cruise Port Tariff Change Alert">
+    <div><span class="badge tier-a">Free Email Alert · Quarterly &amp; Tariff Hikes Only</span></div>
+    <h2 style="margin:5px 0 3px;border:none;padding:0;font-size:18px">Get Free 2027 US Cruise Port Tariff &amp; Rule Change Alerts</h2>
+    <p style="margin:0;font-size:13px;color:var(--muted)">We send a short, factual email when any of these 6 ports raises garage fees, opens a new terminal (like Port Canaveral CT6 East), or changes Luggage Valet rules. Zero spam — unsubscribe anytime.</p>
+    <form id="homeAlertForm" class="alert-form">
+      <div>
+        <label for="homeAlertEmail">Email Address</label>
+        <input id="homeAlertEmail" type="email" required maxlength="120" placeholder="you@example.com">
+      </div>
+      <div>
+        <label for="homeAlertPort">Port Watch</label>
+        <select id="homeAlertPort">
+          <option value="all_6" selected>All 6 US Cruise Ports</option>
+          <option value="port-canaveral">Port Canaveral (MCO)</option>
+          <option value="portmiami">PortMiami (MIA)</option>
+          <option value="port-everglades">Port Everglades (FLL)</option>
+          <option value="seattle-pier-91">Seattle Pier 91/66 (SEA)</option>
+          <option value="port-of-galveston">Galveston (HOU/IAH)</option>
+          <option value="long-beach-los-angeles">Long Beach / San Pedro (LA)</option>
+        </select>
+      </div>
+      <div>
+        <label for="homeAlertRole">I Am A...</label>
+        <select id="homeAlertRole">
+          <option value="cruiser" selected>Cruiser / Family</option>
+          <option value="travel_advisor">Travel Advisor (B2B)</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn-pri" type="submit" style="white-space:nowrap">Get Free 2027 Alerts</button>
+      </div>
+    </form>
+    <div id="homeAlertMsg" class="alert-msg" role="status"></div>
+  </section>
 </main>
 
 <footer>
@@ -794,16 +829,16 @@ footer a{color:var(--accent);text-decoration:none}
       );
     }).join("");
 
-    // Render Strictly Separated Reader-Funded PDF Dossiers (BELOW objective cards; all 4 products visible!)
+    // Render Strictly Separated Reader-Funded PDF Dossiers (BELOW objective cards; Value Ladder: $19 primary -> $49 B2B -> $12 WAV -> $9 entry)
     document.getElementById("dossierBox").innerHTML =
-      '<div><span class="badge tier-c">Independent &amp; Reader-Funded · Optional Printable PDFs (Zero Sponsored Rankings)</span></div>' +
+      '<div><span class="badge tier-c">Independent &amp; Reader-Funded · Optional Offline PDFs (Zero Sponsored Rankings)</span></div>' +
       '<h3 style="margin:5px 0 3px">Printable Port Exit Dossiers — Not a Planner. A Dated, Sourced Port Audit.</h3>' +
-      '<p style="margin:0;font-size:12.5px;color:#92400e">Every audit table on this site is free. Want an offline 1-page carry-on checklist, 8-day garage rules &amp; same-day flight back-calculation? Compare all 4 Payhip PDFs below:</p>' +
+      '<p style="margin:0;font-size:12.5px;color:#92400e"><strong>Free web vs. Paid PDF:</strong> All verified port facts and CSVs stay free here. Paid PDFs unlock the tear-out 1-page carry-on checklists, fill-in flight/group worksheets, offline pier access &amp; free v1.x Payhip tariff refreshes:</p>' +
       '<div class="dossier-strip">' +
-        '<div class="dossier-mini"><span class="badge tier-a">$9 · Single-Port PDF</span><div style="font-weight:700">Port Canaveral Disembarkation Dossier</div><div style="color:var(--muted);margin-top:2px">7 concise chapters + 1-page printable CT1-CT10 &amp; MCO checklist.</div><a href="' + PAYHIP_URLS.portCanaveral + '" target="_blank" rel="sponsored noopener noreferrer">Buy $9 PDF &nearr;</a> <a href="/dossiers/port-canaveral-dossier-2026-12.html" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Preview</a></div>' +
-        '<div class="dossier-mini" style="border:2px solid #0b5d7a"><span class="badge tier-a">$19 · Best Value (6 Ports)</span><div style="font-weight:700">US 6-Port Disembarkation &amp; Parking Bundle</div><div style="color:var(--muted);margin-top:2px">All 6 audited US homeports + Valet audit + Group cost-split worksheet.</div><a href="' + PAYHIP_URLS.sixPortBundle + '" target="_blank" rel="sponsored noopener noreferrer">Buy $19 Bundle &nearr;</a> <a href="' + p.dossierPreview + '" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Preview</a></div>' +
-        '<div class="dossier-mini"><span class="badge tier-b">$12 · Accessible &amp; Neutral</span><div style="font-weight:700">Wheelchair &amp; WAV Transfer Worksheet</div><div style="color:var(--muted);margin-top:2px">60-day mobility prep + strict disability parking waivers (zero rankings).</div><a href="' + PAYHIP_URLS.accessibleWav + '" target="_blank" rel="sponsored noopener noreferrer">Buy $12 PDF &nearr;</a> <a href="/accessibility/" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Free Audit</a></div>' +
-        '<div class="dossier-mini"><span class="badge tier-c">$49 · Travel Advisors</span><div style="font-weight:700">Travel Advisor 6-Port Client Handout Pack</div><div style="color:var(--muted);margin-top:2px">Commercial license to share 1-page port briefs with booked clients.</div><a href="' + PAYHIP_URLS.travelAdvisor + '" target="_blank" rel="sponsored noopener noreferrer">Buy $49 License &nearr;</a> <a href="/for-travel-agents/" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Details</a></div>' +
+        '<div class="dossier-mini" style="border:2px solid #0b5d7a"><span class="badge tier-a">$19 · Best Value (All 6 Ports)</span><div style="font-weight:700">US 6-Port Disembarkation &amp; Parking Bundle</div><div style="color:var(--muted);margin-top:2px">All 6 audited US ports + 6 tear-out carry-on checklists + Group cost-split worksheet + free v1.x refreshes.</div><a href="' + PAYHIP_URLS.sixPortBundle + '" target="_blank" rel="sponsored noopener noreferrer">Buy $19 Bundle &nearr;</a> <a href="' + p.dossierPreview + '" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Teaser</a></div>' +
+        '<div class="dossier-mini"><span class="badge tier-c">$49 · Travel Advisors (B2B)</span><div style="font-weight:700">Travel Advisor 6-Port Client Handout Pack</div><div style="color:var(--muted);margin-top:2px">Commercial license to email/print 1-page port briefs for unlimited booked clients ($99 multi-advisor agency).</div><a href="' + PAYHIP_URLS.travelAdvisor + '" target="_blank" rel="sponsored noopener noreferrer">Buy $49 License &nearr;</a> <a href="/for-travel-agents/" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Details</a></div>' +
+        '<div class="dossier-mini"><span class="badge tier-b">$12 · Accessible &amp; Neutral</span><div style="font-weight:700">Wheelchair &amp; WAV Transfer Worksheet</div><div style="color:var(--muted);margin-top:2px">60-day mobility prep + strict disability parking waivers + written carrier confirmation log (zero rankings).</div><a href="' + PAYHIP_URLS.accessibleWav + '" target="_blank" rel="sponsored noopener noreferrer">Buy $12 PDF &nearr;</a> <a href="/accessibility/" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Free Audit</a></div>' +
+        '<div class="dossier-mini"><span class="badge tier-b">$9 · Single-Port Entry</span><div style="font-weight:700">Port Canaveral Disembarkation Dossier</div><div style="color:var(--muted);margin-top:2px">Sailing Port Canaveral only? 7 concise chapters + tear-out CT1-CT10 &amp; MCO carry-on sheet.</div><a href="' + PAYHIP_URLS.portCanaveral + '" target="_blank" rel="sponsored noopener noreferrer">Buy $9 PDF &nearr;</a> <a href="/dossiers/port-canaveral-dossier-2026-12.html" style="background:#fff;color:#0b5d7a;border:1px solid #0b5d7a;margin-left:4px">Teaser</a></div>' +
       '</div>';
 
     renderFacilitySummary();
@@ -993,6 +1028,46 @@ footer a{color:var(--accent);text-decoration:none}
           }).catch(function () { st.textContent = "Saved in browser storage."; });
       }
     });
+
+    var alertForm = document.getElementById("homeAlertForm");
+    if (alertForm) {
+      alertForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var msg = document.getElementById("homeAlertMsg");
+        var payload = {
+          email: document.getElementById("homeAlertEmail").value.trim(),
+          port_interest: document.getElementById("homeAlertPort").value,
+          role: document.getElementById("homeAlertRole").value,
+          source_page: "/"
+        };
+        msg.style.color = "#0b5d7a";
+        msg.textContent = "Saving your 2027 alert subscription...";
+        if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
+          msg.textContent = "Saved in preview mode (connects to /api/subscribe on live site).";
+          return;
+        }
+        fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); })
+          .then(function (res) {
+            if (res.ok && res.body) {
+              msg.style.color = "#166534";
+              msg.textContent = res.body.message || "Subscribed to 2027 Tariff Alerts!";
+              alertForm.reset();
+            } else {
+              msg.style.color = "#991b1b";
+              msg.textContent = (res.body && res.body.error) || "Could not subscribe right now.";
+            }
+          })
+          .catch(function () {
+            msg.style.color = "#991b1b";
+            msg.textContent = "Network error — please try again.";
+          });
+      });
+    }
 
     renderAll();
     fetchPortReports(state.port);
