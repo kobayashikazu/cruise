@@ -56,6 +56,7 @@ ROBOTS_NOINDEX = "noindex, follow"
 CRITICAL_CSS = """
 :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#0b5d7a;--accent-soft:#ecfeff;--ta-bg:#dcfce7;--ta-ink:#166534;--tb-bg:#e0f2fe;--tb-ink:#075985;--tc-bg:#fef3c7;--tc-ink:#92400e;--td-bg:#fee2e2;--td-ink:#991b1b;}
 *{box-sizing:border-box}
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}.skip-link:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;padding:8px 14px;background:#0b2538;color:#fff;z-index:9999;border-radius:6px;font-weight:700}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
 header{background:#0b2538;color:#fff;padding:14px 20px}
 header nav{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
@@ -269,6 +270,88 @@ def audit_preview_leak(dist_dir: Path) -> list[str]:
     return leaks
 
 
+INVISIBLE_URL_CHARS = ("\u2060", "\u200b", "\u200c", "\u200d", "\ufeff", "\u00ad")
+
+
+def audit_outbound_and_internal_links(dist_dir: Path) -> list[str]:
+    """Scan all generated HTML & JSON for broken internal links, invisible Unicode
+    characters (e.g. U+2060 / %E2%81%A0), or stray trailing punctuation in outbound URLs."""
+    violations = []
+    valid_paths = set()
+    for p in dist_dir.rglob("*"):
+        if p.is_file():
+            rel_p = "/" + p.relative_to(dist_dir).as_posix()
+            valid_paths.add(rel_p)
+            if p.name == "index.html":
+                d_rel = "/" + p.parent.relative_to(dist_dir).as_posix()
+                valid_paths.add("/" if d_rel == "/." else d_rel + "/")
+
+    href_pat = re.compile(r'href\s*=\s*["\']([^"\']+)["\']', re.I)
+    for hf in sorted(dist_dir.rglob("*.html")):
+        rel = str(hf.relative_to(dist_dir))
+        txt = hf.read_text(encoding="utf-8", errors="ignore")
+        for m in href_pat.finditer(txt):
+            href = m.group(1)
+            if href.startswith(("mailto:", "tel:", "javascript:", "#")):
+                continue
+            if any(ch in href for ch in INVISIBLE_URL_CHARS) or "%e2%81%a0" in href.lower() or "%e2%80%8b" in href.lower():
+                violations.append(f"{rel}: invisible Unicode char in href '{href}'")
+            if href.startswith("http"):
+                if href.endswith((".", ",", ";", ")")):
+                    violations.append(f"{rel}: stray trailing punctuation in outbound URL '{href}'")
+                if re.search(r"\s", href):
+                    violations.append(f"{rel}: whitespace in outbound URL '{href}'")
+            elif href.startswith("/") and not href.startswith("//"):
+                clean = href.split("#")[0].split("?")[0]
+                if clean and clean not in valid_paths and not clean.startswith("/api/"):
+                    violations.append(f"{rel}: broken internal link '{href}'")
+    return violations
+
+
+def audit_onpage_seo_and_cwv(dist_dir: Path) -> list[str]:
+    """Enforce 2026 US mainstream SEO & Core Web Vitals checks across all indexable HTML pages:
+    title <= 62 chars, meta description <= 160 chars, og:image, favicon, canonical, single H1,
+    and explicit width/height on every <img> tag to prevent CLS."""
+    violations = []
+    img_pat = re.compile(r"<img\b[^>]*>", re.I)
+    for hf in sorted(dist_dir.rglob("*.html")):
+        rel = str(hf.relative_to(dist_dir))
+        txt = hf.read_text(encoding="utf-8", errors="ignore")
+        # Strip inline <script> blocks so JS template strings don't trigger HTML checks
+        html_only = re.sub(r"<script\b[^>]*>.*?</script>", "", txt, flags=re.S | re.I)
+        m_rob = re.search(r'<meta\s+name="robots"\s+content="([^"]*)"', html_only, re.I)
+        is_noindex = bool(m_rob and "noindex" in m_rob.group(1).lower())
+
+        for im_tag in img_pat.findall(html_only):
+            if "width=" not in im_tag.lower() or "height=" not in im_tag.lower():
+                violations.append(f"{rel}: <img> missing explicit width/height (CLS risk): {im_tag[:80]}")
+
+        if is_noindex:
+            continue
+
+        m_title = re.search(r"<title>(.*?)</title>", html_only, re.S | re.I)
+        title_txt = html.unescape(m_title.group(1).strip()) if m_title else ""
+        if not title_txt or len(title_txt) > 62:
+            violations.append(f"{rel}: title length {len(title_txt)} > 62 ('{title_txt}')")
+
+        m_desc = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', html_only, re.I)
+        desc_txt = html.unescape(m_desc.group(1).strip()) if m_desc else ""
+        if not desc_txt or len(desc_txt) > 160:
+            violations.append(f"{rel}: meta description length {len(desc_txt)} > 160")
+
+        if 'property="og:image"' not in html_only:
+            violations.append(f"{rel}: missing og:image")
+        if 'rel="icon"' not in html_only:
+            violations.append(f"{rel}: missing favicon link")
+        if 'rel="canonical"' not in html_only:
+            violations.append(f"{rel}: missing canonical link")
+
+        h1_count = len(re.findall(r"<h1\b", html_only, re.I))
+        if h1_count != 1:
+            violations.append(f"{rel}: expected exactly 1 <h1>, found {h1_count}")
+    return violations
+
+
 def render_email_alert_box(default_port: str, source_page: str, default_role: str = "cruiser", heading: str = "", subcopy: str = "") -> str:
     """Firewall-compliant 2027 Tariff Change Alert signup wired to POST /api/subscribe (Cloudflare KV)."""
     title = heading or "Free 2027 Cruise Port Tariff & Rule Change Alert"
@@ -377,8 +460,98 @@ def status_badge(status: str) -> str:
     return f'<span class="badge {cls}">{lbl}</span>'
 
 
-def render_shell(*, site: dict, base_path: str, title: str, desc: str, canonical: str, robots: str, json_ld: dict, body: str) -> str:
-    ld_str = json.dumps(json_ld, ensure_ascii=False, separators=(",", ":"))
+def enrich_entity_graph(site: dict, json_ld: dict) -> dict:
+    """Attach canonical Organization, WebSite & Person @id entities to every page's JSON-LD @graph
+    for Google Knowledge Graph / E-E-A-T entity disambiguation."""
+    domain = site["domain"].rstrip("/")
+    org_id = f"{domain}/#organization"
+    web_id = f"{domain}/#website"
+    author_id = f"{domain}/#author"
+    same_as = site.get("author_same_as", [
+        "https://webmaster-kazu.com/",
+        "https://robotaxi.webmaster-kazu.com/",
+    ])
+    org_node = {
+        "@type": "Organization",
+        "@id": org_id,
+        "name": site["name"],
+        "url": f"{domain}/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": site.get("logo_url", f"{domain}/favicon-48.png"),
+            "width": 48,
+            "height": 48,
+        },
+        "sameAs": same_as,
+    }
+    website_node = {
+        "@type": "WebSite",
+        "@id": web_id,
+        "name": site["name"],
+        "alternateName": "cruise.webmaster-kazu.com",
+        "url": f"{domain}/",
+        "publisher": {"@id": org_id},
+    }
+    author_node = {
+        "@type": "Person",
+        "@id": author_id,
+        "name": "Kazutaka Kobayashi",
+        "alternateName": "webmaster-kazu",
+        "url": "https://webmaster-kazu.com/",
+        "sameAs": same_as,
+    }
+
+    if "@graph" in json_ld and isinstance(json_ld["@graph"], list):
+        nodes = list(json_ld["@graph"])
+    else:
+        single = {k: v for k, v in json_ld.items() if k != "@context"}
+        nodes = [single]
+
+    # Link Article / Dataset / WebPage nodes to canonical @id entities & ensure Article has image
+    default_img = site.get("default_og_image", f"{domain}/og-port-exit-atlas-2027.png")
+    for n in nodes:
+        if not isinstance(n, dict):
+            continue
+        t = n.get("@type")
+        if t in ("Article", "WebPage", "CollectionPage", "AboutPage"):
+            n.setdefault("isPartOf", {"@id": web_id})
+        if t == "Article":
+            n["author"] = {"@id": author_id}
+            n["publisher"] = {"@id": org_id}
+            n.setdefault("image", default_img)
+        if t == "Dataset":
+            n["creator"] = {"@type": "Organization", "@id": org_id, "name": site["name"], "url": f"{domain}/"}
+
+    existing_ids = {n.get("@id") for n in nodes if isinstance(n, dict)}
+    prefix = []
+    if org_id not in existing_ids:
+        prefix.append(org_node)
+    if web_id not in existing_ids:
+        prefix.append(website_node)
+    if author_id not in existing_ids:
+        prefix.append(author_node)
+
+    return {"@context": "https://schema.org", "@graph": prefix + nodes}
+
+
+def render_shell(
+    *,
+    site: dict,
+    base_path: str,
+    title: str,
+    desc: str,
+    canonical: str,
+    robots: str,
+    json_ld: dict,
+    body: str,
+    og_image: str = "",
+    og_image_w: int = 1200,
+    og_image_h: int = 630,
+) -> str:
+    domain = site["domain"].rstrip("/")
+    img_url = og_image or site.get("default_og_image", f"{domain}/og-port-exit-atlas-2027.png")
+    enriched_ld = enrich_entity_graph(site, json_ld)
+    ld_str = json.dumps(enriched_ld, ensure_ascii=False, separators=(",", ":"))
     return f"""<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -387,17 +560,30 @@ def render_shell(*, site: dict, base_path: str, title: str, desc: str, canonical
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{esc(robots)}">
+<meta name="theme-color" content="#0b2538">
 <link rel="canonical" href="{esc(canonical)}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="{esc(site['name'])}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canonical)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{esc(img_url)}">
+<meta property="og:image:width" content="{og_image_w}">
+<meta property="og:image:height" content="{og_image_h}">
+<meta property="og:image:alt" content="{esc(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{esc(img_url)}">
 <style>{CRITICAL_CSS}</style>
 <script type="application/ld+json">{ld_str}</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header>
   <nav aria-label="Primary">
     <a class="brand" href="{esc(rel_url(base_path))}">{esc(site['name'])}</a>
@@ -415,7 +601,7 @@ def render_shell(*, site: dict, base_path: str, title: str, desc: str, canonical
     </div>
   </nav>
 </header>
-<main>
+<main id="main-content">
 {body}
 </main>
 <footer>
@@ -425,7 +611,6 @@ def render_shell(*, site: dict, base_path: str, title: str, desc: str, canonical
 </body>
 </html>
 """
-
 
 def render_port_map_embed(port: dict) -> str:
     mc = port["map_config"]
@@ -516,7 +701,7 @@ def render_ports_hub(site: dict, base_path: str, ports: list[dict], report: dict
     domain = site["domain"].rstrip("/")
     url = abs_url(domain, base_path, "ports")
     title = f"6 US Cruise Ports Compared (2027): Parking, Valet & Airports"
-    desc = "Compare 2027 8-day garage billing, same-day airport drive times, Luggage Valet status & accessibility rules across Port Canaveral, Port Everglades, PortMiami, Seattle, Galveston & LA."
+    desc = "Compare 2027 8-day garage billing, airport drive times & Luggage Valet across Port Canaveral, Port Everglades, PortMiami, Seattle, Galveston & LA."
 
     rows = []
     cards = []
@@ -687,6 +872,19 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
         if dossier["id"] != "us-6port-bundle" else ""
     )
     port_alert_html = render_email_alert_box(port["slug"], f"/ports/{port['slug']}/")
+    bench_html = ""
+    bc = port.get("benchmark_callout")
+    if isinstance(bc, dict):
+        bench_html = (
+            f'<section class="card" style="margin:16px 0;border-left:4px solid #0b2538;background:#f8fafc" aria-label="2027 Open-Data Benchmark Context">'
+            f'<span class="badge tier-a">2027 Benchmark Snapshot · {esc(port["name"])}</span>'
+            f'<p style="margin:6px 0 4px;font-size:13.5px"><strong>{esc(bc["stat_line"])}</strong></p>'
+            f'<p style="margin:0 0 8px;font-size:13px;color:var(--muted)">{esc(bc["short_note"])}</p>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px">'
+            f'<a href="{esc(rel_url(base_path, "research", "parking-vs-airport-cost-per-mile-2027"))}">8-Day Parking vs. Airport $/Mile Study &rarr;</a>'
+            f'<a href="{esc(rel_url(base_path, "research", "us-cruise-port-benchmark-2026"))}">Seasonal Terminal Congestion Benchmark &rarr;</a>'
+            f'</div></section>'
+        )
     sister_html = ""
     sr = port.get("sister_robotaxi_link")
     if isinstance(sr, dict):
@@ -774,6 +972,7 @@ def render_port_page(site: dict, base_path: str, port: dict, scenarios: list[dic
   <tbody>{suit_rows}</tbody>
 </table>
 
+{bench_html}
 {sister_html}
 
 <h2>Frequently Asked Questions: {esc(port['name'])}</h2>
@@ -1245,21 +1444,21 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
 <h2>1. Standardized 7-Night (8-Day) Official Parking Costs (Dec 2026)</h2>
 <p>US cruise garages charge for both arrival and departure days, so a 7-night itinerary costs <strong>8 calendar days</strong>. Plotting all six ports on the same 8-day ruler highlights PortMiami's October 1, 2026 increase ($28–$35/day) alongside Seattle's seasonal peak ($34–$38/day).</p>
 <figure class="chart-fig">
-  <img src="{esc(c1_src)}" alt="Bar chart comparing standardized 8-day official parking costs for a 7-night cruise across 6 US homeports as of December 2026" loading="eager">
+  <img src="{esc(c1_src)}" alt="Bar chart comparing standardized 8-day official parking costs for a 7-night cruise across 6 US homeports as of December 2026" width="1632" height="864" loading="eager" fetchpriority="high" decoding="async">
   <figcaption><strong>Chart 1:</strong> Standardized 7-night (8 billable days, pre-tax) official cruise port parking totals vs. typical off-site shuttle lots. Source: Port authority published tariffs audited {esc(study['published_date'])}. Free to republish with attribution link to this page.</figcaption>
 </figure>
 
 <h2>2. Annual Volume vs. Normalized Terminal Congestion Pressure</h2>
 <p>Headline annual totals reward year-round, 10-terminal mega-ports and mask seasonal bottlenecks. Dividing official 2025 passenger movements by active operating months and terminal count puts all six homeports on one operational ruler—revealing why Seattle Pier 91/66 feels intensely congested during its compressed 6.5-month Alaska season.</p>
 <figure class="chart-fig">
-  <img src="{esc(c2_src)}" alt="Two-panel chart comparing raw annual cruise passenger movements against normalized congestion pressure per terminal per operating month across 6 US ports" loading="lazy">
+  <img src="{esc(c2_src)}" alt="Two-panel chart comparing raw annual cruise passenger movements against normalized congestion pressure per terminal per operating month across 6 US ports" width="1792" height="832" loading="lazy" decoding="async">
   <figcaption><strong>Chart 2:</strong> Left panel shows raw 2025 official passenger movements (millions); right panel normalizes by active operating months and terminal count (thousands of movements per terminal per active month). Sources: Official Port Authority FY25/CY25 releases paired with the BTS federal benchmark framework.</figcaption>
 </figure>
 
 <h2>3. Ship Wave Intensity (Moves per Call) vs. Airport Distance</h2>
 <p>Disembarkation morning strategy splits along two physical axes: how many passengers exit each ship call, and how many miles separate the pier from the primary airport. Long-corridor mega-ship ports (Port Canaveral 45 mi to MCO; Galveston 43 mi to HOU) favor drive-in garages or pre-booked shuttles, while short-hop ports (Port Everglades 3.2 mi to FLL; PortMiami 8.5 mi to MIA) favor metered taxis over per-person buses.</p>
 <figure class="chart-fig">
-  <img src="{esc(c3_src)}" alt="Scatter chart plotting average passenger movements per ship call against miles to primary airport for Port Canaveral, Galveston, PortMiami, Seattle, and Port of Los Angeles" loading="lazy">
+  <img src="{esc(c3_src)}" alt="Scatter chart plotting average passenger movements per ship call against miles to primary airport for Port Canaveral, Galveston, PortMiami, Seattle, and Port of Los Angeles" width="1600" height="832" loading="lazy" decoding="async">
   <figcaption><strong>Chart 3:</strong> Average passenger movements per ship call vs. distance to primary airport. Port Everglades is intentionally excluded from the Y-axis because cruise-only ship calls were not published with its preliminary FY2025 total (missing denominators are never guessed).</figcaption>
 </figure>
 
@@ -1376,7 +1575,7 @@ def render_research_study_page(site: dict, base_path: str, study: dict) -> str:
             }
         ]
     }
-    return render_shell(site=site, base_path=base_path, title=study["seo_title"], desc=study["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+    return render_shell(site=site, base_path=base_path, title=study["seo_title"], desc=study["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body, og_image=abs_url(domain, base_path, "charts", "chart-2-congestion-pressure-normalized.png", trailing_slash=False), og_image_w=1792, og_image_h=832)
 
 
 def export_cost_per_mile_csv(dist_dir: Path, study: dict) -> None:
@@ -1424,8 +1623,8 @@ def export_cost_per_mile_csv(dist_dir: Path, study: dict) -> None:
 def render_research_hub_page(site: dict, base_path: str, s1: dict, s2: dict) -> str:
     domain = site["domain"].rstrip("/")
     url = abs_url(domain, base_path, "research")
-    title = f"US Cruise Port Open-Data Studies & Benchmarks (2027) | {site['name']}"
-    desc = "Original same-ruler US cruise port data studies with CC-BY 4.0 charts and CSV downloads: 8-day parking vs. airport cost per mile ($/mi) & normalized seasonal congestion."
+    title = f"US Cruise Port Open-Data Studies (2027) | {site['name']}"
+    desc = "Original US cruise port data studies with CC-BY 4.0 charts & CSVs: 8-day parking vs. airport $/mile and normalized seasonal terminal congestion."
 
     s1_href = rel_url(base_path, "research", s1["slug"])
     s2_href = rel_url(base_path, "research", s2["slug"])
@@ -1546,21 +1745,21 @@ def render_cost_per_mile_study_page(site: dict, base_path: str, study: dict) -> 
 <h2>1. The Short-Hop Paradox: Airport Transfer Cost per Mile ($/mi)</h2>
 <p>Looking only at total dollars hides how steeply short urban port transfers charge per mile. Dividing one-way transfer fares by airport distance reveals that <strong>Port Everglades ($9.38/mi rideshare, $6.25/mi taxi)</strong> costs over <strong>4x more per mile</strong> than <strong>Galveston ($2.09/mi)</strong> or <strong>Port Canaveral ($2.40/mi)</strong>, while <strong>Seattle's Free Port Valet + Link Light Rail ($1.14/mi for 2 cruisers)</strong> delivers the lowest per-mile cost in America.</p>
 <figure class="chart-fig">
-  <img src="{esc(c4_src)}" alt="Grouped horizontal bar chart comparing one-way airport transfer cost per mile across 6 US cruise homeports for rideshare vs lowest-cost 2-cruiser alternatives" loading="eager">
+  <img src="{esc(c4_src)}" alt="Grouped horizontal bar chart comparing one-way airport transfer cost per mile across 6 US cruise homeports for rideshare vs lowest-cost 2-cruiser alternatives" width="1664" height="880" loading="eager" fetchpriority="high" decoding="async">
   <figcaption><strong>Chart 1:</strong> Standardized one-way airport transfer cost per mile ($/mi) for 2 cruisers (pre-tip). Sources: Port authority distances &amp; audited Dec 16, 2026 transfer ranges. Free to republish with attribution link.</figcaption>
 </figure>
 
 <h2>2. 7-Night Showdown: 8-Day Official Parking vs. Round-Trip Transfers</h2>
 <p>Because US cruise garages charge for <strong>both embarkation and disembarkation days</strong>, a 7-night cruise equals <strong>8 billable calendar days</strong>. Plotting 8-day official garage totals side by side with round-trip airport transfers shows why driving and parking is a money-loser at Miami ($224–$280 vs. $74 RT taxi), Seattle ($272–$304 vs. $40 RT rail), and Fort Lauderdale ($160 vs. $40 RT taxi), yet beats Uber/Lyft at Port Canaveral ($160 vs. $216 RT) and Galveston ($152 vs. $180 RT).</p>
 <figure class="chart-fig">
-  <img src="{esc(c5_src)}" alt="Bar chart comparing 8-day official cruise port parking against round-trip Uber/Lyft and best budget airport transfers for 2 cruisers on a 7-night cruise" loading="lazy">
+  <img src="{esc(c5_src)}" alt="Bar chart comparing 8-day official cruise port parking against round-trip Uber/Lyft and best budget airport transfers for 2 cruisers on a 7-night cruise" width="1696" height="896" loading="lazy" decoding="async">
   <figcaption><strong>Chart 2:</strong> Total 7-night round-trip ground cost (8 billable parking days vs. 2x one-way rideshare midpoint and best 2-cruiser alternative, pre-tax/pre-tip). PortMiami reflects the Oct 1, 2026 hike ($28/day standard; $35/day Garage AA/B).</figcaption>
 </figure>
 
 <h2>3. The 30-Mile Break-Even Rule (Parking-to-Rideshare Ratio)</h2>
 <p>Dividing <strong>8-Day Official Parking by Round-Trip Airport Rideshare</strong> produces a single ratio: below <strong>1.0x</strong>, official port parking beats round-trip Uber/Lyft; above <strong>1.0x</strong>, taking rideshare, taxi, or rail saves money.</p>
 <figure class="chart-fig">
-  <img src="{esc(c6_src)}" alt="Scatter plot showing the 30-mile break-even rule: 8-day official cruise parking divided by round-trip rideshare ratio plotted against miles to the primary airport" loading="lazy">
+  <img src="{esc(c6_src)}" alt="Scatter plot showing the 30-mile break-even rule: 8-day official cruise parking divided by round-trip rideshare ratio plotted against miles to the primary airport" width="1632" height="832" loading="lazy" decoding="async">
   <figcaption><strong>Chart 3:</strong> Ratio of standardized 8-day official parking to round-trip Uber/Lyft midpoint vs. airport distance (miles). Every short/mid-corridor port (&lt;25 mi) sits above 1.0x; both 40+ mile ports (Galveston 0.84x, Port Canaveral 0.74x) fall below 1.0x.</figcaption>
 </figure>
 
@@ -1750,7 +1949,7 @@ def render_cost_per_mile_study_page(site: dict, base_path: str, study: dict) -> 
             }
         ]
     }
-    return render_shell(site=site, base_path=base_path, title=study["seo_title"], desc=study["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+    return render_shell(site=site, base_path=base_path, title=study["seo_title"], desc=study["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body, og_image=abs_url(domain, base_path, "charts", "chart-6-parking-to-transfer-ratio-2027.png", trailing_slash=False), og_image_w=1632, og_image_h=832)
 
 
 def export_conflicts_csv(dist_dir: Path, ledger: dict) -> None:
@@ -2037,7 +2236,7 @@ def render_data_export_page(site: dict, base_path: str, de: dict, ports: list[di
 def render_methodology_page(site: dict, base_path: str, firewall: list[str], guardrails: list[str], seo_guardrails: list[str] | None = None) -> str:
     domain = site["domain"].rstrip("/")
     url = abs_url(domain, base_path, "methodology")
-    title = f"Methodology, Editorial Firewall (F1-F4) & Guardrails (G1-G5) | {site['name']}"
+    title = f"Methodology, Provenance Tiers & Firewall | {site['name']}"
     desc = "Transparent Tier A/B/C/D provenance standards, 3-timestamp P50/P90 wait stats (n>=5 guardrail), Editorial Firewall F1-F4 & Community Guardrails G1-G5."
     fw_items = "".join(f"<li>{esc(x)}</li>" for x in firewall)
     g_items = "".join(f"<li>{esc(x)}</li>" for x in guardrails)
@@ -2077,7 +2276,16 @@ def render_methodology_page(site: dict, base_path: str, firewall: list[str], gua
 <h2>5. Global SEO &amp; Source Neutrality Rules (H1 - H3)</h2>
 <div class="card"><ol style="margin:4px 0 0;padding-left:20px">{h_items}</ol></div>
 """
-    json_ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "dateModified": site["updated_date"]}
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "name": title, "description": desc, "url": url, "dateModified": site["updated_date"]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                {"@type": "ListItem", "position": 2, "name": "Methodology", "item": url},
+            ]}
+        ]
+    }
     return render_shell(site=site, base_path=base_path, title=title, desc=desc, canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
 
 
@@ -2099,8 +2307,61 @@ def render_about_page(site: dict, base_path: str, about: dict) -> str:
   </p>
 </div>
 """
-    json_ld = {"@context": "https://schema.org", "@type": "AboutPage", "name": about["page_title"], "url": url, "dateModified": site["updated_date"]}
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "AboutPage",
+                "name": about["page_title"],
+                "description": about["meta_description"],
+                "url": url,
+                "dateModified": site["updated_date"],
+                "mainEntity": {"@id": f"{domain}/#author"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": abs_url(domain, base_path)},
+                    {"@type": "ListItem", "position": 2, "name": "About", "item": url},
+                ]
+            }
+        ]
+    }
     return render_shell(site=site, base_path=base_path, title=about["page_title"], desc=about["meta_description"], canonical=url, robots=ROBOTS_INDEX, json_ld=json_ld, body=body)
+
+
+def render_404_page(site: dict, base_path: str, ports: list[dict]) -> str:
+    domain = site["domain"].rstrip("/")
+    url = abs_url(domain, base_path, "404.html", trailing_slash=False)
+    title = f"Page Not Found (404) | {site['name']}"
+    desc = "The requested cruise port page was not found. Browse our 6 audited US cruise homeports, 2027 rule tracker, or interactive same-day flight calculator."
+    port_links = "".join(
+        f'<li><a href="{esc(rel_url(base_path, "ports", p["slug"]))}">{esc(p["name"])}, {esc(p["state"])}</a> ({esc(p["airport_code"])})</li>'
+        for p in ports
+    )
+    body = f"""
+<div class="crumb"><a href="{esc(rel_url(base_path))}">Home</a> &rsaquo; 404 Not Found</div>
+<h1>Page Not Found (404)</h1>
+<div class="answer-box"><strong>Looking for a Cruise Port Guide?</strong>That URL does not exist or may have moved. Every audited US homeport lives at one permanent URL below.</div>
+<div class="grid">
+  <section class="card">
+    <h2 style="margin-top:0;border:none;padding:0;font-size:18px">6 Audited US Cruise Ports</h2>
+    <ul>{port_links}</ul>
+  </section>
+  <section class="card">
+    <h2 style="margin-top:0;border:none;padding:0;font-size:18px">Popular 2027 Tools &amp; Studies</h2>
+    <ul>
+      <li><a href="{esc(rel_url(base_path))}">Same-Day Flight &amp; 8-Day Parking Calculator</a></li>
+      <li><a href="{esc(rel_url(base_path, 'changes', '2027'))}">2027 Cruise Port Rule Changes Tracker</a></li>
+      <li><a href="{esc(rel_url(base_path, 'conflicts'))}">Cruise Port Source Conflict Ledger</a></li>
+      <li><a href="{esc(rel_url(base_path, 'research'))}">Open-Data Studies &amp; CC-BY CSVs</a></li>
+      <li><a href="{esc(rel_url(base_path, 'luggage-valet'))}">6-Port Luggage Valet Audit</a></li>
+    </ul>
+  </section>
+</div>
+"""
+    json_ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url}
+    return render_shell(site=site, base_path=base_path, title=title, desc=desc, canonical=abs_url(domain, base_path), robots=ROBOTS_NOINDEX, json_ld=json_ld, body=body)
 
 
 def export_cds_files(dist_dir: Path, site: dict, ports: list[dict]) -> None:
@@ -2188,6 +2449,7 @@ def build_sitemap_xml(site: dict, urls: list[str]) -> str:
 def build_robots_txt(domain: str) -> str:
     return f"""User-agent: *
 Allow: /
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -2246,11 +2508,31 @@ def build_llms_txt(data: dict, base_path: str, report: dict) -> str:
 def build_cf_headers() -> str:
     return """/*
   X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(self)
   Cache-Control: public, max-age=300, s-maxage=3600
 
 /api/*
   Cache-Control: no-store
+
+/charts/*
+  Cache-Control: public, max-age=86400, s-maxage=604800
+
+/data/*
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/og-port-exit-atlas-2027.png
+  Cache-Control: public, max-age=86400, s-maxage=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+
+/favicon-48.png
+  Cache-Control: public, max-age=604800, s-maxage=2592000
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, s-maxage=2592000
 
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
@@ -2326,13 +2608,25 @@ def main() -> None:
             encoding="utf-8",
         )
 
+    # Copy root static brand assets (favicon.svg, favicon-48.png, apple-touch-icon.png, og-*.png) -> dist/
+    static_root = BASE_DIR / "static"
+    if static_root.exists():
+        for asset in static_root.iterdir():
+            if asset.is_file():
+                shutil.copy2(asset, DIST_DIR / asset.name)
+
     # Copy static/charts/* -> dist/charts/*
-    charts_src = BASE_DIR / "static" / "charts"
+    charts_src = static_root / "charts"
     if charts_src.exists():
         charts_dst = DIST_DIR / "charts"
         charts_dst.mkdir(parents=True, exist_ok=True)
         for img in charts_src.glob("*.png"):
             shutil.copy2(img, charts_dst / img.name)
+
+    # Emit custom 404.html (noindex, helpful recovery links)
+    (DIST_DIR / "404.html").write_text(
+        render_404_page(site, base_path, data["ports"]), encoding="utf-8"
+    )
 
     if "research_study" in data and "parking_vs_airport_study" in data:
         (DIST_DIR / "research").mkdir(parents=True, exist_ok=True)
@@ -2388,25 +2682,36 @@ def main() -> None:
     forbidden_hits = audit_forbidden_copy(DIST_DIR)
     dataset_violations = audit_dataset_jsonld(DIST_DIR)
     preview_leaks = audit_preview_leak(DIST_DIR)
+    link_violations = audit_outbound_and_internal_links(DIST_DIR)
+    onpage_cwv_violations = audit_onpage_seo_and_cwv(DIST_DIR)
+
     report["forbidden_copy_hits"] = forbidden_hits
     report["dataset_jsonld_violations"] = dataset_violations
     report["preview_leak_violations"] = preview_leaks
+    report["link_hygiene_violations"] = link_violations
+    report["onpage_seo_cwv_violations"] = onpage_cwv_violations
     (DIST_DIR / "quality_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"Built Port Exit Atlas into: {DIST_DIR}")
-    print(f"Pages built -> Ports: {len(data['ports'])}, Core/Research/Trackers: 13, Teaser Previews: 6, Open Data Files: 5")
+    print(f"Pages built -> Ports: {len(data['ports'])}, Core/Research/Trackers: 13, Teaser Previews: 6, Custom 404: 1, Open Data Files: 5")
     print(f"Indexable URLs in sitemap.xml: {len(urls)}")
     print(f"Guardrail G4 / internal code violations: {len(forbidden_hits)}")
     print(f"Dataset JSON-LD violations (creator/license/schema): {len(dataset_violations)}")
     print(f"Paid-PDF preview leak violations: {len(preview_leaks)}")
+    print(f"Link hygiene violations (broken / invisible Unicode / trailing dot): {len(link_violations)}")
+    print(f"On-page SEO & CWV violations (title/meta/og:image/favicon/CLS): {len(onpage_cwv_violations)}")
 
-    if forbidden_hits or dataset_violations or preview_leaks:
+    if forbidden_hits or dataset_violations or preview_leaks or link_violations or onpage_cwv_violations:
         for h in forbidden_hits:
             print(f"  - COPY VIOLATION: {h}")
         for v in dataset_violations:
             print(f"  - DATASET JSON-LD VIOLATION: {v}")
         for l in preview_leaks:
             print(f"  - PREVIEW LEAK VIOLATION: {l}")
+        for lv in link_violations:
+            print(f"  - LINK HYGIENE VIOLATION: {lv}")
+        for ov in onpage_cwv_violations:
+            print(f"  - ON-PAGE SEO / CWV VIOLATION: {ov}")
         if strict:
             sys.exit(1)
 
